@@ -1,0 +1,4834 @@
+{
+"ingredients": {
+"oeuf": {
+"nom": "Œufs",
+"cat": "Frais",
+"emo": "🥚"
+},
+"lait": {
+"nom": "Lait",
+"cat": "Frais",
+"emo": "🥛"
+},
+"beurre": {
+"nom": "Beurre",
+"cat": "Frais",
+"emo": "🧈"
+},
+"creme": {
+"nom": "Crème fraîche",
+"cat": "Frais",
+"emo": "🥛"
+},
+"fromage_rape": {
+"nom": "Fromage râpé",
+"cat": "Frais",
+"emo": "🧀"
+},
+"mozzarella": {
+"nom": "Mozzarella",
+"cat": "Frais",
+"emo": "🧀"
+},
+"chevre": {
+"nom": "Fromage de chèvre",
+"cat": "Frais",
+"emo": "🧀"
+},
+"feta": {
+"nom": "Feta",
+"cat": "Frais",
+"emo": "🧀"
+},
+"parmesan": {
+"nom": "Parmesan",
+"cat": "Frais",
+"emo": "🧀"
+},
+"yaourt": {
+"nom": "Yaourt nature",
+"cat": "Frais",
+"emo": "🥛"
+},
+"lardons": {
+"nom": "Lardons",
+"cat": "Frais",
+"emo": "🥓"
+},
+"jambon": {
+"nom": "Jambon",
+"cat": "Frais",
+"emo": "🍖"
+},
+"pate_feuilletee": {
+"nom": "Pâte feuilletée",
+"cat": "Frais",
+"emo": "🥐"
+},
+"pate_brisee": {
+"nom": "Pâte brisée",
+"cat": "Frais",
+"emo": "🥧"
+},
+"pate_pizza": {
+"nom": "Pâte à pizza",
+"cat": "Frais",
+"emo": "🍕"
+},
+"chorizo": {
+"nom": "Chorizo",
+"cat": "Frais",
+"emo": "🌶️"
+},
+"creme_coco": {
+"nom": "Lait de coco",
+"cat": "Épicerie",
+"emo": "🥥"
+},
+"raclette": {
+"nom": "Fromage à raclette",
+"cat": "Frais",
+"emo": "🧀"
+},
+"reblochon": {
+"nom": "Reblochon",
+"cat": "Frais",
+"emo": "🧀"
+},
+"poulet": {
+"nom": "Poulet (blancs)",
+"cat": "Viandes & poissons",
+"emo": "🍗"
+},
+"boeuf_hache": {
+"nom": "Bœuf haché",
+"cat": "Viandes & poissons",
+"emo": "🥩"
+},
+"saucisse": {
+"nom": "Saucisses",
+"cat": "Viandes & poissons",
+"emo": "🌭"
+},
+"thon": {
+"nom": "Thon en boîte",
+"cat": "Viandes & poissons",
+"emo": "🐟"
+},
+"saumon": {
+"nom": "Saumon",
+"cat": "Viandes & poissons",
+"emo": "🐟"
+},
+"cabillaud": {
+"nom": "Poisson blanc",
+"cat": "Viandes & poissons",
+"emo": "🐟"
+},
+"porc": {
+"nom": "Porc (échine / filet)",
+"cat": "Viandes & poissons",
+"emo": "🥩"
+},
+"crevettes": {
+"nom": "Crevettes",
+"cat": "Viandes & poissons",
+"emo": "🦐"
+},
+"steak": {
+"nom": "Steak",
+"cat": "Viandes & poissons",
+"emo": "🥩"
+},
+"oignon": {
+"nom": "Oignon",
+"cat": "Légumes & fruits",
+"emo": "🧅"
+},
+"ail": {
+"nom": "Ail",
+"cat": "Légumes & fruits",
+"emo": "🧄"
+},
+"tomate": {
+"nom": "Tomates",
+"cat": "Légumes & fruits",
+"emo": "🍅"
+},
+"pomme_de_terre": {
+"nom": "Pommes de terre",
+"cat": "Légumes & fruits",
+"emo": "🥔"
+},
+"carotte": {
+"nom": "Carottes",
+"cat": "Légumes & fruits",
+"emo": "🥕"
+},
+"courgette": {
+"nom": "Courgettes",
+"cat": "Légumes & fruits",
+"emo": "🥒"
+},
+"poivron": {
+"nom": "Poivron",
+"cat": "Légumes & fruits",
+"emo": "🫑"
+},
+"champignon": {
+"nom": "Champignons",
+"cat": "Légumes & fruits",
+"emo": "🍄"
+},
+"salade": {
+"nom": "Salade",
+"cat": "Légumes & fruits",
+"emo": "🥬"
+},
+"concombre": {
+"nom": "Concombre",
+"cat": "Légumes & fruits",
+"emo": "🥒"
+},
+"brocoli": {
+"nom": "Brocoli",
+"cat": "Légumes & fruits",
+"emo": "🥦"
+},
+"epinard": {
+"nom": "Épinards",
+"cat": "Légumes & fruits",
+"emo": "🥬"
+},
+"poireau": {
+"nom": "Poireaux",
+"cat": "Légumes & fruits",
+"emo": "🥬"
+},
+"aubergine": {
+"nom": "Aubergine",
+"cat": "Légumes & fruits",
+"emo": "🍆"
+},
+"citron": {
+"nom": "Citron",
+"cat": "Légumes & fruits",
+"emo": "🍋"
+},
+"pomme": {
+"nom": "Pommes",
+"cat": "Légumes & fruits",
+"emo": "🍎"
+},
+"banane": {
+"nom": "Bananes",
+"cat": "Légumes & fruits",
+"emo": "🍌"
+},
+"avocat": {
+"nom": "Avocat",
+"cat": "Légumes & fruits",
+"emo": "🥑"
+},
+"chou_fleur": {
+"nom": "Chou-fleur",
+"cat": "Légumes & fruits",
+"emo": "🥦"
+},
+"patate_douce": {
+"nom": "Patate douce",
+"cat": "Légumes & fruits",
+"emo": "🍠"
+},
+"potiron": {
+"nom": "Potiron / butternut",
+"cat": "Légumes & fruits",
+"emo": "🎃"
+},
+"fruits_rouges": {
+"nom": "Fruits rouges",
+"cat": "Légumes & fruits",
+"emo": "🍓"
+},
+"persil": {
+"nom": "Persil / herbes",
+"cat": "Légumes & fruits",
+"emo": "🌿"
+},
+"basilic": {
+"nom": "Basilic",
+"cat": "Légumes & fruits",
+"emo": "🌿"
+},
+"pates": {
+"nom": "Pâtes",
+"cat": "Féculents",
+"emo": "🍝"
+},
+"riz": {
+"nom": "Riz",
+"cat": "Féculents",
+"emo": "🍚"
+},
+"semoule": {
+"nom": "Semoule",
+"cat": "Féculents",
+"emo": "🌾"
+},
+"pain": {
+"nom": "Pain",
+"cat": "Féculents",
+"emo": "🍞"
+},
+"pain_mie": {
+"nom": "Pain de mie",
+"cat": "Féculents",
+"emo": "🍞"
+},
+"tortilla": {
+"nom": "Galettes tortilla",
+"cat": "Féculents",
+"emo": "🌯"
+},
+"lentilles": {
+"nom": "Lentilles",
+"cat": "Féculents",
+"emo": "🫘"
+},
+"pois_chiches": {
+"nom": "Pois chiches",
+"cat": "Féculents",
+"emo": "🫘"
+},
+"haricots_rouges": {
+"nom": "Haricots rouges",
+"cat": "Féculents",
+"emo": "🫘"
+},
+"nouilles": {
+"nom": "Nouilles asiatiques",
+"cat": "Féculents",
+"emo": "🍜"
+},
+"gnocchis": {
+"nom": "Gnocchis",
+"cat": "Féculents",
+"emo": "🥟"
+},
+"flocons_avoine": {
+"nom": "Flocons d’avoine",
+"cat": "Féculents",
+"emo": "🌾"
+},
+"pain_burger": {
+"nom": "Pains à burger",
+"cat": "Féculents",
+"emo": "🍔"
+},
+"farine": {
+"nom": "Farine",
+"cat": "Épicerie",
+"emo": "🌾"
+},
+"sucre": {
+"nom": "Sucre",
+"cat": "Épicerie",
+"emo": "🍬"
+},
+"chocolat": {
+"nom": "Chocolat",
+"cat": "Épicerie",
+"emo": "🍫"
+},
+"levure": {
+"nom": "Levure chimique",
+"cat": "Épicerie",
+"emo": "🧁"
+},
+"sauce_tomate": {
+"nom": "Sauce / coulis de tomate",
+"cat": "Épicerie",
+"emo": "🥫"
+},
+"tomates_concassees": {
+"nom": "Tomates concassées (boîte)",
+"cat": "Épicerie",
+"emo": "🥫"
+},
+"mais": {
+"nom": "Maïs (boîte)",
+"cat": "Épicerie",
+"emo": "🌽"
+},
+"sauce_soja": {
+"nom": "Sauce soja",
+"cat": "Épicerie",
+"emo": "🍶"
+},
+"moutarde": {
+"nom": "Moutarde",
+"cat": "Épicerie",
+"emo": "🟡"
+},
+"curry": {
+"nom": "Curry / épices",
+"cat": "Épicerie",
+"emo": "🌶️"
+},
+"bouillon": {
+"nom": "Bouillon cube",
+"cat": "Épicerie",
+"emo": "🧊"
+},
+"miel": {
+"nom": "Miel",
+"cat": "Épicerie",
+"emo": "🍯"
+},
+"vinaigre": {
+"nom": "Vinaigre",
+"cat": "Épicerie",
+"emo": "🫙"
+},
+"olives": {
+"nom": "Olives",
+"cat": "Épicerie",
+"emo": "🫒"
+},
+"pesto": {
+"nom": "Pesto",
+"cat": "Épicerie",
+"emo": "🌿"
+},
+"confiture": {
+"nom": "Confiture",
+"cat": "Épicerie",
+"emo": "🍓"
+},
+"cacao": {
+"nom": "Cacao en poudre",
+"cat": "Épicerie",
+"emo": "🍫"
+},
+"vanille": {
+"nom": "Sucre vanillé",
+"cat": "Épicerie",
+"emo": "🍦"
+},
+"cumin": {
+"nom": "Cumin / paprika",
+"cat": "Épicerie",
+"emo": "🌶️"
+},
+"mayonnaise": {
+"nom": "Mayonnaise",
+"cat": "Épicerie",
+"emo": "🥚"
+},
+"ketchup": {
+"nom": "Ketchup",
+"cat": "Épicerie",
+"emo": "🍅"
+},
+"huile": {
+"nom": "Huile",
+"cat": "Épicerie",
+"emo": "🫒"
+},
+"sel": {
+"nom": "Sel & poivre",
+"cat": "Épicerie",
+"emo": "🧂"
+}
+},
+"base": [
+"huile",
+"sel"
+],
+"recettes": [
+{
+"id": 1,
+"nom": "Pâtes carbonara (à la française)",
+"emo": "🍝",
+"cat": "Plat",
+"temps": 20,
+"diff": "Facile",
+"cout": 1.5,
+"pers": 2,
+"tags": [
+"rapide",
+"pas cher"
+],
+"ing": [
+{
+"k": "pates",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "lardons",
+"q": 150.0,
+"u": "g"
+},
+{
+"k": "creme",
+"q": 15.0,
+"u": "cl"
+},
+{
+"k": "oeuf",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "fromage_rape",
+"q": 40.0,
+"u": "g"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire les pâtes dans une grande casserole d’eau salée (8 à 10 min).",
+"Pendant ce temps, fais dorer les lardons à la poêle sans matière grasse, 5 min.",
+"Hors du feu, mélange la crème, le jaune d’œuf et le fromage râpé.",
+"Égoutte les pâtes, ajoute les lardons et la sauce, mélange bien et poivre."
+],
+"desc": ""
+},
+{
+"id": 2,
+"nom": "Pâtes au thon et à la tomate",
+"emo": "🍝",
+"cat": "Plat",
+"temps": 20,
+"diff": "Facile",
+"cout": 1.2,
+"pers": 2,
+"tags": [
+"rapide",
+"pas cher"
+],
+"ing": [
+{
+"k": "pates",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "thon",
+"q": 1.0,
+"u": "boîte"
+},
+{
+"k": "tomates_concassees",
+"q": 400.0,
+"u": "g"
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "ail",
+"q": 1.0,
+"u": "gousse"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais revenir l’oignon et l’ail émincés dans un filet d’huile, 3 min.",
+"Ajoute les tomates concassées, sale, poivre et laisse mijoter 10 min.",
+"Fais cuire les pâtes dans l’eau salée (10 min).",
+"Ajoute le thon émietté à la sauce, réchauffe 2 min et mélange avec les pâtes."
+],
+"desc": ""
+},
+{
+"id": 3,
+"nom": "Pâtes au pesto et poulet",
+"emo": "🍝",
+"cat": "Plat",
+"temps": 20,
+"diff": "Facile",
+"cout": 2.2,
+"pers": 2,
+"tags": [
+"rapide"
+],
+"ing": [
+{
+"k": "pates",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "poulet",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "pesto",
+"q": 4.0,
+"u": "c. à soupe"
+},
+{
+"k": "parmesan",
+"q": 30.0,
+"u": "g"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire les pâtes dans l’eau salée (10 min).",
+"Coupe le poulet en dés et fais-le dorer 8 min dans un peu d’huile.",
+"Égoutte les pâtes en gardant un fond d’eau de cuisson.",
+"Mélange pâtes, poulet, pesto et un peu d’eau de cuisson. Parsème de parmesan."
+],
+"desc": ""
+},
+{
+"id": 4,
+"nom": "One pot pasta tomate-mozza",
+"emo": "🍝",
+"cat": "Plat",
+"temps": 20,
+"diff": "Facile",
+"cout": 1.6,
+"pers": 2,
+"tags": [
+"rapide",
+"végé",
+"pas cher"
+],
+"ing": [
+{
+"k": "pates",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "tomate",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "ail",
+"q": 1.0,
+"u": "gousse"
+},
+{
+"k": "mozzarella",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "basilic",
+"q": 1.0,
+"u": "poignée"
+},
+{
+"k": "bouillon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Mets dans une grande poêle les pâtes, les tomates coupées, l’oignon et l’ail émincés.",
+"Ajoute 50 cl d’eau, le bouillon émietté et un filet d’huile.",
+"Laisse cuire 12 min à feu moyen en remuant souvent, jusqu’à ce que l’eau soit absorbée.",
+"Ajoute la mozzarella en morceaux et le basilic, couvre 2 min et sers."
+],
+"desc": ""
+},
+{
+"id": 5,
+"nom": "Spaghetti bolognaise",
+"emo": "🍝",
+"cat": "Plat",
+"temps": 35,
+"diff": "Facile",
+"cout": 2.2,
+"pers": 2,
+"tags": [
+"pas cher"
+],
+"ing": [
+{
+"k": "pates",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "boeuf_hache",
+"q": 250.0,
+"u": "g"
+},
+{
+"k": "tomates_concassees",
+"q": 400.0,
+"u": "g"
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "carotte",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "ail",
+"q": 1.0,
+"u": "gousse"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Émince l’oignon, l’ail et râpe la carotte. Fais-les revenir 5 min dans l’huile.",
+"Ajoute la viande et fais-la dorer en l’émiettant, 5 min.",
+"Ajoute les tomates, sale, poivre et laisse mijoter 20 min à feu doux.",
+"Fais cuire les spaghetti et sers-les avec la sauce."
+],
+"desc": ""
+},
+{
+"id": 6,
+"nom": "Gratin de pâtes jambon-fromage",
+"emo": "🧀",
+"cat": "Plat",
+"temps": 35,
+"diff": "Facile",
+"cout": 1.4,
+"pers": 3,
+"tags": [
+"pas cher",
+"four"
+],
+"ing": [
+{
+"k": "pates",
+"q": 250.0,
+"u": "g"
+},
+{
+"k": "jambon",
+"q": 3.0,
+"u": "tranches"
+},
+{
+"k": "creme",
+"q": 20.0,
+"u": "cl"
+},
+{
+"k": "fromage_rape",
+"q": 100.0,
+"u": "g"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Préchauffe le four à 200 °C.",
+"Fais cuire les pâtes 2 min de moins que le temps indiqué.",
+"Mélange pâtes, jambon en lanières, crème, la moitié du fromage, sel et poivre.",
+"Verse dans un plat, couvre du reste de fromage et enfourne 15 min."
+],
+"desc": ""
+},
+{
+"id": 7,
+"nom": "Riz cantonais express",
+"emo": "🍚",
+"cat": "Plat",
+"temps": 20,
+"diff": "Facile",
+"cout": 1.3,
+"pers": 2,
+"tags": [
+"rapide",
+"pas cher",
+"anti-gaspi"
+],
+"ing": [
+{
+"k": "riz",
+"q": 150.0,
+"u": "g"
+},
+{
+"k": "oeuf",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "jambon",
+"q": 2.0,
+"u": "tranches"
+},
+{
+"k": "mais",
+"q": 1.0,
+"u": "petite boîte"
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "sauce_soja",
+"q": 2.0,
+"u": "c. à soupe"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire le riz (ou utilise un reste de riz cuit, c’est encore mieux).",
+"Fais revenir l’oignon émincé dans l’huile, puis ajoute les œufs battus et brouille-les.",
+"Ajoute le riz, le jambon en dés et le maïs. Fais sauter 5 min à feu vif.",
+"Arrose de sauce soja, mélange et sers bien chaud."
+],
+"desc": ""
+},
+{
+"id": 8,
+"nom": "Curry de poulet au lait de coco",
+"emo": "🍛",
+"cat": "Plat",
+"temps": 30,
+"diff": "Facile",
+"cout": 2.5,
+"pers": 2,
+"tags": [],
+"ing": [
+{
+"k": "poulet",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "creme_coco",
+"q": 20.0,
+"u": "cl"
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "curry",
+"q": 2.0,
+"u": "c. à café"
+},
+{
+"k": "riz",
+"q": 150.0,
+"u": "g"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Lance la cuisson du riz.",
+"Coupe le poulet en morceaux et fais-le dorer dans l’huile avec l’oignon émincé, 6 min.",
+"Ajoute le curry, mélange 1 min, puis verse le lait de coco.",
+"Laisse mijoter 15 min à feu doux, sale et sers avec le riz."
+],
+"desc": ""
+},
+{
+"id": 9,
+"nom": "Dahl de lentilles corail",
+"emo": "🍲",
+"cat": "Plat",
+"temps": 30,
+"diff": "Facile",
+"cout": 0.9,
+"pers": 3,
+"tags": [
+"végé",
+"pas cher"
+],
+"ing": [
+{
+"k": "lentilles",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "creme_coco",
+"q": 20.0,
+"u": "cl"
+},
+{
+"k": "tomates_concassees",
+"q": 400.0,
+"u": "g"
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "ail",
+"q": 2.0,
+"u": "gousses"
+},
+{
+"k": "curry",
+"q": 2.0,
+"u": "c. à café"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais revenir l’oignon et l’ail émincés dans l’huile avec le curry, 3 min.",
+"Ajoute les lentilles rincées, les tomates et 40 cl d’eau.",
+"Laisse cuire 20 min à feu doux en remuant de temps en temps.",
+"Ajoute le lait de coco, sale et sers avec du riz ou du pain."
+],
+"desc": ""
+},
+{
+"id": 10,
+"nom": "Chili con carne",
+"emo": "🌶️",
+"cat": "Plat",
+"temps": 40,
+"diff": "Facile",
+"cout": 2.0,
+"pers": 3,
+"tags": [
+"pas cher"
+],
+"ing": [
+{
+"k": "boeuf_hache",
+"q": 300.0,
+"u": "g"
+},
+{
+"k": "haricots_rouges",
+"q": 1.0,
+"u": "boîte"
+},
+{
+"k": "tomates_concassees",
+"q": 400.0,
+"u": "g"
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "poivron",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "cumin",
+"q": 2.0,
+"u": "c. à café"
+},
+{
+"k": "riz",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais revenir l’oignon et le poivron coupés dans l’huile, 5 min.",
+"Ajoute la viande et les épices, fais dorer 5 min.",
+"Ajoute les tomates et les haricots égouttés, laisse mijoter 25 min.",
+"Sers avec du riz."
+],
+"desc": ""
+},
+{
+"id": 11,
+"nom": "Poulet à la crème et aux champignons",
+"emo": "🍗",
+"cat": "Plat",
+"temps": 30,
+"diff": "Facile",
+"cout": 2.6,
+"pers": 2,
+"tags": [],
+"ing": [
+{
+"k": "poulet",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "champignon",
+"q": 250.0,
+"u": "g"
+},
+{
+"k": "creme",
+"q": 20.0,
+"u": "cl"
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "moutarde",
+"q": 1.0,
+"u": "c. à soupe"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Coupe le poulet en morceaux, fais-le dorer 6 min dans l’huile puis réserve.",
+"Dans la même poêle, fais revenir l’oignon et les champignons émincés, 6 min.",
+"Remets le poulet, ajoute la crème et la moutarde, mélange.",
+"Laisse mijoter 10 min, sale, poivre. Bon avec des pâtes ou du riz."
+],
+"desc": ""
+},
+{
+"id": 12,
+"nom": "Hachis parmentier",
+"emo": "🥔",
+"cat": "Plat",
+"temps": 60,
+"diff": "Moyen",
+"cout": 1.8,
+"pers": 4,
+"tags": [
+"four",
+"pas cher"
+],
+"ing": [
+{
+"k": "pomme_de_terre",
+"q": 1000.0,
+"u": "g"
+},
+{
+"k": "boeuf_hache",
+"q": 400.0,
+"u": "g"
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "lait",
+"q": 20.0,
+"u": "cl"
+},
+{
+"k": "beurre",
+"q": 30.0,
+"u": "g"
+},
+{
+"k": "fromage_rape",
+"q": 60.0,
+"u": "g"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire les pommes de terre épluchées 20 min dans l’eau salée.",
+"Fais revenir l’oignon puis la viande 8 min, sale et poivre.",
+"Écrase les pommes de terre avec le lait chaud et le beurre.",
+"Préchauffe le four à 200 °C.",
+"Dans un plat : viande, puis purée, puis fromage. Enfourne 20 min."
+],
+"desc": ""
+},
+{
+"id": 13,
+"nom": "Gratin dauphinois",
+"emo": "🥔",
+"cat": "Plat",
+"temps": 75,
+"diff": "Facile",
+"cout": 1.0,
+"pers": 4,
+"tags": [
+"végé",
+"four",
+"pas cher"
+],
+"ing": [
+{
+"k": "pomme_de_terre",
+"q": 1000.0,
+"u": "g"
+},
+{
+"k": "lait",
+"q": 50.0,
+"u": "cl"
+},
+{
+"k": "creme",
+"q": 20.0,
+"u": "cl"
+},
+{
+"k": "ail",
+"q": 1.0,
+"u": "gousse"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Préchauffe le four à 180 °C.",
+"Épluche et coupe les pommes de terre en fines rondelles.",
+"Fais chauffer le lait et la crème avec l’ail écrasé, sel et poivre.",
+"Range les rondelles dans un plat frotté à l’ail, verse le mélange.",
+"Enfourne 60 min jusqu’à ce que le dessus soit doré."
+],
+"desc": ""
+},
+{
+"id": 14,
+"nom": "Tartiflette",
+"emo": "🧀",
+"cat": "Plat",
+"temps": 50,
+"diff": "Facile",
+"cout": 2.5,
+"pers": 4,
+"tags": [
+"four"
+],
+"ing": [
+{
+"k": "pomme_de_terre",
+"q": 1000.0,
+"u": "g"
+},
+{
+"k": "lardons",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "oignon",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "reblochon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "creme",
+"q": 10.0,
+"u": "cl"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire les pommes de terre 15 min dans l’eau salée, puis coupe-les en rondelles.",
+"Fais revenir les oignons et les lardons 8 min.",
+"Préchauffe le four à 200 °C.",
+"Dans un plat : pommes de terre, lardons, crème. Pose le reblochon coupé en deux dessus.",
+"Enfourne 20 min."
+],
+"desc": ""
+},
+{
+"id": 15,
+"nom": "Omelette aux pommes de terre",
+"emo": "🍳",
+"cat": "Plat",
+"temps": 25,
+"diff": "Facile",
+"cout": 0.9,
+"pers": 2,
+"tags": [
+"végé",
+"pas cher",
+"anti-gaspi"
+],
+"ing": [
+{
+"k": "oeuf",
+"q": 5.0,
+"u": ""
+},
+{
+"k": "pomme_de_terre",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Coupe les pommes de terre en petits dés et l’oignon en lamelles.",
+"Fais-les cuire 15 min à la poêle dans l’huile, en remuant.",
+"Bats les œufs avec sel et poivre, verse dans la poêle.",
+"Laisse cuire 5 min à feu doux, couvert, et sers."
+],
+"desc": ""
+},
+{
+"id": 16,
+"nom": "Quiche lorraine",
+"emo": "🥧",
+"cat": "Plat",
+"temps": 50,
+"diff": "Facile",
+"cout": 1.3,
+"pers": 4,
+"tags": [
+"four"
+],
+"ing": [
+{
+"k": "pate_brisee",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "lardons",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "oeuf",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "creme",
+"q": 20.0,
+"u": "cl"
+},
+{
+"k": "lait",
+"q": 15.0,
+"u": "cl"
+},
+{
+"k": "fromage_rape",
+"q": 60.0,
+"u": "g"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Préchauffe le four à 180 °C et étale la pâte dans un moule.",
+"Fais dorer les lardons 5 min à la poêle.",
+"Bats les œufs avec la crème, le lait, sel et poivre.",
+"Répartis lardons et fromage sur la pâte, verse le mélange.",
+"Enfourne 35 min."
+],
+"desc": ""
+},
+{
+"id": 17,
+"nom": "Quiche poireaux-chèvre",
+"emo": "🥧",
+"cat": "Plat",
+"temps": 55,
+"diff": "Facile",
+"cout": 1.4,
+"pers": 4,
+"tags": [
+"four",
+"végé"
+],
+"ing": [
+{
+"k": "pate_brisee",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "poireau",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "chevre",
+"q": 1.0,
+"u": "bûche"
+},
+{
+"k": "oeuf",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "creme",
+"q": 20.0,
+"u": "cl"
+},
+{
+"k": "beurre",
+"q": 20.0,
+"u": "g"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Émince les poireaux et fais-les fondre 15 min au beurre.",
+"Préchauffe le four à 180 °C et étale la pâte dans un moule.",
+"Bats les œufs avec la crème, sel et poivre.",
+"Répartis les poireaux et le chèvre en rondelles, verse les œufs.",
+"Enfourne 35 min."
+],
+"desc": ""
+},
+{
+"id": 18,
+"nom": "Croque-monsieur",
+"emo": "🥪",
+"cat": "Plat",
+"temps": 15,
+"diff": "Facile",
+"cout": 1.0,
+"pers": 2,
+"tags": [
+"rapide",
+"four",
+"pas cher"
+],
+"ing": [
+{
+"k": "pain_mie",
+"q": 4.0,
+"u": "tranches"
+},
+{
+"k": "jambon",
+"q": 2.0,
+"u": "tranches"
+},
+{
+"k": "fromage_rape",
+"q": 60.0,
+"u": "g"
+},
+{
+"k": "beurre",
+"q": 20.0,
+"u": "g"
+}
+],
+"etapes": [
+"Préchauffe le four à 200 °C (ou utilise un appareil à croque).",
+"Beurre les tranches de pain de mie.",
+"Garnis de jambon et de fromage, referme.",
+"Enfourne 10 min jusqu’à ce que ce soit doré."
+],
+"desc": ""
+},
+{
+"id": 19,
+"nom": "Pizza maison",
+"emo": "🍕",
+"cat": "Plat",
+"temps": 30,
+"diff": "Facile",
+"cout": 1.5,
+"pers": 2,
+"tags": [
+"four"
+],
+"ing": [
+{
+"k": "pate_pizza",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "sauce_tomate",
+"q": 4.0,
+"u": "c. à soupe"
+},
+{
+"k": "mozzarella",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "jambon",
+"q": 2.0,
+"u": "tranches"
+},
+{
+"k": "champignon",
+"q": 100.0,
+"u": "g"
+},
+{
+"k": "olives",
+"q": 10.0,
+"u": ""
+}
+],
+"etapes": [
+"Préchauffe le four à 240 °C.",
+"Étale la pâte sur la plaque et couvre de sauce tomate.",
+"Ajoute jambon, champignons émincés, mozzarella et olives.",
+"Enfourne 12 à 15 min."
+],
+"desc": ""
+},
+{
+"id": 20,
+"nom": "Burgers maison",
+"emo": "🍔",
+"cat": "Plat",
+"temps": 25,
+"diff": "Facile",
+"cout": 2.5,
+"pers": 2,
+"tags": [],
+"ing": [
+{
+"k": "pain_burger",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "boeuf_hache",
+"q": 250.0,
+"u": "g"
+},
+{
+"k": "fromage_rape",
+"q": 40.0,
+"u": "g"
+},
+{
+"k": "tomate",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "salade",
+"q": 2.0,
+"u": "feuilles"
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "ketchup",
+"q": 2.0,
+"u": "c. à soupe"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Forme 2 steaks avec la viande, sale et poivre.",
+"Fais-les cuire 3 min de chaque côté à la poêle, ajoute le fromage à la fin.",
+"Toaste les pains coupés en deux.",
+"Monte : pain, sauce, salade, steak, tomate, oignon, pain."
+],
+"desc": ""
+},
+{
+"id": 21,
+"nom": "Fajitas au poulet",
+"emo": "🌯",
+"cat": "Plat",
+"temps": 25,
+"diff": "Facile",
+"cout": 2.2,
+"pers": 2,
+"tags": [
+"rapide"
+],
+"ing": [
+{
+"k": "tortilla",
+"q": 4.0,
+"u": ""
+},
+{
+"k": "poulet",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "poivron",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "cumin",
+"q": 1.0,
+"u": "c. à café"
+},
+{
+"k": "creme",
+"q": 4.0,
+"u": "c. à soupe"
+},
+{
+"k": "fromage_rape",
+"q": 40.0,
+"u": "g"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Coupe le poulet, le poivron et l’oignon en lanières.",
+"Fais-les sauter 10 min dans l’huile avec les épices.",
+"Réchauffe les tortillas 30 s à la poêle.",
+"Garnis de poulet, d’une cuillère de crème et de fromage, roule."
+],
+"desc": ""
+},
+{
+"id": 22,
+"nom": "Wraps au thon",
+"emo": "🌯",
+"cat": "Plat",
+"temps": 10,
+"diff": "Facile",
+"cout": 1.3,
+"pers": 2,
+"tags": [
+"rapide",
+"sans cuisson"
+],
+"ing": [
+{
+"k": "tortilla",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "thon",
+"q": 1.0,
+"u": "boîte"
+},
+{
+"k": "mayonnaise",
+"q": 2.0,
+"u": "c. à soupe"
+},
+{
+"k": "salade",
+"q": 2.0,
+"u": "feuilles"
+},
+{
+"k": "tomate",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "mais",
+"q": 3.0,
+"u": "c. à soupe"
+}
+],
+"etapes": [
+"Mélange le thon émietté avec la mayonnaise et le maïs.",
+"Étale sur les tortillas, ajoute salade et tomate en dés.",
+"Roule bien serré et coupe en deux."
+],
+"desc": ""
+},
+{
+"id": 23,
+"nom": "Saumon au four et légumes",
+"emo": "🐟",
+"cat": "Plat",
+"temps": 30,
+"diff": "Facile",
+"cout": 3.5,
+"pers": 2,
+"tags": [
+"four"
+],
+"ing": [
+{
+"k": "saumon",
+"q": 2.0,
+"u": "pavés"
+},
+{
+"k": "courgette",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "tomate",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "citron",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Préchauffe le four à 200 °C.",
+"Coupe la courgette et les tomates en rondelles, mets-les dans un plat avec un filet d’huile.",
+"Pose le saumon dessus, sale, poivre et ajoute des rondelles de citron.",
+"Enfourne 20 min."
+],
+"desc": ""
+},
+{
+"id": 24,
+"nom": "Poisson pané et purée",
+"emo": "🐟",
+"cat": "Plat",
+"temps": 35,
+"diff": "Facile",
+"cout": 2.4,
+"pers": 2,
+"tags": [],
+"ing": [
+{
+"k": "cabillaud",
+"q": 2.0,
+"u": "filets"
+},
+{
+"k": "farine",
+"q": 2.0,
+"u": "c. à soupe"
+},
+{
+"k": "oeuf",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "pain",
+"q": 2.0,
+"u": "tranches"
+},
+{
+"k": "pomme_de_terre",
+"q": 600.0,
+"u": "g"
+},
+{
+"k": "lait",
+"q": 15.0,
+"u": "cl"
+},
+{
+"k": "beurre",
+"q": 30.0,
+"u": "g"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire les pommes de terre 20 min dans l’eau salée, écrase-les avec le lait et le beurre.",
+"Mixe le pain rassis en chapelure.",
+"Passe le poisson dans la farine, l’œuf battu puis la chapelure.",
+"Fais-le dorer 4 min de chaque côté dans l’huile."
+],
+"desc": ""
+},
+{
+"id": 25,
+"nom": "Saucisses-lentilles",
+"emo": "🌭",
+"cat": "Plat",
+"temps": 40,
+"diff": "Facile",
+"cout": 1.6,
+"pers": 2,
+"tags": [
+"pas cher"
+],
+"ing": [
+{
+"k": "saucisse",
+"q": 4.0,
+"u": ""
+},
+{
+"k": "lentilles",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "carotte",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "bouillon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Mets les lentilles, la carotte en rondelles, l’oignon et le bouillon dans 60 cl d’eau.",
+"Laisse cuire 25 min à feu doux.",
+"Pendant ce temps, fais dorer les saucisses à la poêle 15 min.",
+"Ajoute les saucisses aux lentilles, laisse 5 min et sers."
+],
+"desc": ""
+},
+{
+"id": 26,
+"nom": "Couscous express aux légumes",
+"emo": "🥘",
+"cat": "Plat",
+"temps": 30,
+"diff": "Facile",
+"cout": 1.4,
+"pers": 3,
+"tags": [
+"végé",
+"pas cher"
+],
+"ing": [
+{
+"k": "semoule",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "pois_chiches",
+"q": 1.0,
+"u": "boîte"
+},
+{
+"k": "courgette",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "carotte",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "tomates_concassees",
+"q": 400.0,
+"u": "g"
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "cumin",
+"q": 2.0,
+"u": "c. à café"
+},
+{
+"k": "bouillon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais revenir l’oignon dans l’huile, ajoute carottes et courgette en morceaux.",
+"Ajoute tomates, pois chiches, épices, bouillon et 30 cl d’eau. Laisse cuire 20 min.",
+"Verse la semoule dans un saladier avec la même quantité d’eau bouillante salée, couvre 5 min.",
+"Égraine la semoule à la fourchette et sers avec les légumes."
+],
+"desc": ""
+},
+{
+"id": 27,
+"nom": "Ratatouille",
+"emo": "🍆",
+"cat": "Plat",
+"temps": 50,
+"diff": "Facile",
+"cout": 1.5,
+"pers": 4,
+"tags": [
+"végé"
+],
+"ing": [
+{
+"k": "aubergine",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "courgette",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "poivron",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "tomate",
+"q": 4.0,
+"u": ""
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "ail",
+"q": 2.0,
+"u": "gousses"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Coupe tous les légumes en dés.",
+"Fais revenir l’oignon et l’ail dans l’huile, puis les poivrons et l’aubergine, 10 min.",
+"Ajoute les courgettes et les tomates, sale et poivre.",
+"Laisse mijoter 30 min à couvert à feu doux."
+],
+"desc": ""
+},
+{
+"id": 28,
+"nom": "Gnocchis poêlés tomate-chorizo",
+"emo": "🥟",
+"cat": "Plat",
+"temps": 15,
+"diff": "Facile",
+"cout": 1.8,
+"pers": 2,
+"tags": [
+"rapide"
+],
+"ing": [
+{
+"k": "gnocchis",
+"q": 400.0,
+"u": "g"
+},
+{
+"k": "chorizo",
+"q": 60.0,
+"u": "g"
+},
+{
+"k": "tomates_concassees",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "mozzarella",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais dorer les gnocchis 5 min dans l’huile, sans les cuire avant.",
+"Ajoute le chorizo en rondelles, 2 min.",
+"Ajoute les tomates et laisse réduire 5 min.",
+"Ajoute la mozzarella en morceaux, laisse fondre et sers."
+],
+"desc": ""
+},
+{
+"id": 29,
+"nom": "Nouilles sautées au poulet",
+"emo": "🍜",
+"cat": "Plat",
+"temps": 20,
+"diff": "Facile",
+"cout": 2.0,
+"pers": 2,
+"tags": [
+"rapide"
+],
+"ing": [
+{
+"k": "nouilles",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "poulet",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "carotte",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "poivron",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "sauce_soja",
+"q": 3.0,
+"u": "c. à soupe"
+},
+{
+"k": "ail",
+"q": 1.0,
+"u": "gousse"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire les nouilles selon le paquet et égoutte.",
+"Fais sauter le poulet en lanières 6 min dans l’huile très chaude.",
+"Ajoute les légumes en julienne et l’ail, 4 min.",
+"Ajoute les nouilles et la sauce soja, mélange 2 min."
+],
+"desc": ""
+},
+{
+"id": 30,
+"nom": "Raclette",
+"emo": "🧀",
+"cat": "Plat",
+"temps": 30,
+"diff": "Facile",
+"cout": 3.5,
+"pers": 4,
+"tags": [],
+"ing": [
+{
+"k": "raclette",
+"q": 800.0,
+"u": "g"
+},
+{
+"k": "pomme_de_terre",
+"q": 1200.0,
+"u": "g"
+},
+{
+"k": "jambon",
+"q": 8.0,
+"u": "tranches"
+},
+{
+"k": "salade",
+"q": 1.0,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire les pommes de terre en robe des champs 25 min dans l’eau salée.",
+"Allume l’appareil à raclette.",
+"Chacun fait fondre son fromage et le verse sur les pommes de terre.",
+"Sers avec la charcuterie et une salade verte."
+],
+"desc": ""
+},
+{
+"id": 31,
+"nom": "Steak haché, frites au four",
+"emo": "🍟",
+"cat": "Plat",
+"temps": 40,
+"diff": "Facile",
+"cout": 1.8,
+"pers": 2,
+"tags": [
+"four"
+],
+"ing": [
+{
+"k": "steak",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "pomme_de_terre",
+"q": 600.0,
+"u": "g"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Préchauffe le four à 220 °C.",
+"Coupe les pommes de terre en bâtonnets, rince et sèche-les bien.",
+"Mélange avec 2 c. à soupe d’huile et du sel, étale sur la plaque. Enfourne 30 min en retournant à mi-cuisson.",
+"Cuis les steaks 2 à 3 min de chaque côté à la poêle."
+],
+"desc": ""
+},
+{
+"id": 32,
+"nom": "Porc au caramel",
+"emo": "🥩",
+"cat": "Plat",
+"temps": 35,
+"diff": "Moyen",
+"cout": 2.2,
+"pers": 2,
+"tags": [],
+"ing": [
+{
+"k": "porc",
+"q": 400.0,
+"u": "g"
+},
+{
+"k": "sucre",
+"q": 3.0,
+"u": "c. à soupe"
+},
+{
+"k": "sauce_soja",
+"q": 3.0,
+"u": "c. à soupe"
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "ail",
+"q": 1.0,
+"u": "gousse"
+},
+{
+"k": "riz",
+"q": 150.0,
+"u": "g"
+}
+],
+"etapes": [
+"Lance la cuisson du riz.",
+"Fais fondre le sucre à sec dans une poêle jusqu’au caramel blond.",
+"Ajoute le porc en dés, l’oignon et l’ail, mélange bien.",
+"Ajoute la sauce soja et 10 cl d’eau, laisse mijoter 20 min jusqu’à ce que la sauce épaississe."
+],
+"desc": ""
+},
+{
+"id": 33,
+"nom": "Crevettes à l’ail",
+"emo": "🦐",
+"cat": "Plat",
+"temps": 15,
+"diff": "Facile",
+"cout": 3.0,
+"pers": 2,
+"tags": [
+"rapide"
+],
+"ing": [
+{
+"k": "crevettes",
+"q": 250.0,
+"u": "g"
+},
+{
+"k": "ail",
+"q": 3.0,
+"u": "gousses"
+},
+{
+"k": "persil",
+"q": 1.0,
+"u": "poignée"
+},
+{
+"k": "citron",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "riz",
+"q": 150.0,
+"u": "g"
+},
+{
+"k": "beurre",
+"q": 20.0,
+"u": "g"
+}
+],
+"etapes": [
+"Lance la cuisson du riz.",
+"Fais fondre le beurre et fais revenir l’ail haché 1 min.",
+"Ajoute les crevettes, 3 à 4 min jusqu’à ce qu’elles soient roses.",
+"Ajoute persil et jus de citron, sers avec le riz."
+],
+"desc": ""
+},
+{
+"id": 34,
+"nom": "Galettes jambon-œuf-fromage",
+"emo": "🥞",
+"cat": "Plat",
+"temps": 20,
+"diff": "Facile",
+"cout": 1.5,
+"pers": 2,
+"tags": [
+"rapide"
+],
+"ing": [
+{
+"k": "farine",
+"q": 125.0,
+"u": "g"
+},
+{
+"k": "oeuf",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "lait",
+"q": 25.0,
+"u": "cl"
+},
+{
+"k": "jambon",
+"q": 2.0,
+"u": "tranches"
+},
+{
+"k": "fromage_rape",
+"q": 60.0,
+"u": "g"
+},
+{
+"k": "beurre",
+"q": 20.0,
+"u": "g"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Mélange la farine, 1 œuf, le lait et une pincée de sel pour faire une pâte lisse.",
+"Fais cuire une crêpe fine dans une poêle beurrée.",
+"Casse un œuf au centre, ajoute jambon et fromage, laisse cuire 3 min.",
+"Replie les bords et sers."
+],
+"desc": ""
+},
+{
+"id": 35,
+"nom": "Soupe de légumes",
+"emo": "🥣",
+"cat": "Plat",
+"temps": 40,
+"diff": "Facile",
+"cout": 0.8,
+"pers": 4,
+"tags": [
+"végé",
+"pas cher",
+"anti-gaspi"
+],
+"ing": [
+{
+"k": "carotte",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "pomme_de_terre",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "poireau",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "bouillon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "creme",
+"q": 5.0,
+"u": "cl"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Épluche et coupe tous les légumes en morceaux.",
+"Mets-les dans une casserole avec le bouillon et 1 L d’eau.",
+"Laisse cuire 30 min.",
+"Mixe, ajoute la crème, sale et poivre."
+],
+"desc": ""
+},
+{
+"id": 36,
+"nom": "Velouté de potiron",
+"emo": "🎃",
+"cat": "Plat",
+"temps": 35,
+"diff": "Facile",
+"cout": 1.0,
+"pers": 4,
+"tags": [
+"végé",
+"pas cher"
+],
+"ing": [
+{
+"k": "potiron",
+"q": 800.0,
+"u": "g"
+},
+{
+"k": "pomme_de_terre",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "bouillon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "creme",
+"q": 10.0,
+"u": "cl"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Coupe le potiron, la pomme de terre et l’oignon en morceaux.",
+"Couvre d’eau avec le bouillon et laisse cuire 25 min.",
+"Mixe, ajoute la crème, sale et poivre."
+],
+"desc": ""
+},
+{
+"id": 37,
+"nom": "Chou-fleur rôti au curry",
+"emo": "🥦",
+"cat": "Plat",
+"temps": 35,
+"diff": "Facile",
+"cout": 1.2,
+"pers": 2,
+"tags": [
+"végé",
+"four"
+],
+"ing": [
+{
+"k": "chou_fleur",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "curry",
+"q": 2.0,
+"u": "c. à café"
+},
+{
+"k": "yaourt",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "citron",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Préchauffe le four à 220 °C.",
+"Détaille le chou-fleur en bouquets, mélange avec l’huile, le curry et le sel.",
+"Étale sur la plaque et enfourne 25 min.",
+"Sers avec le yaourt mélangé au jus de citron."
+],
+"desc": ""
+},
+{
+"id": 38,
+"nom": "Patates douces rôties et feta",
+"emo": "🍠",
+"cat": "Plat",
+"temps": 40,
+"diff": "Facile",
+"cout": 1.8,
+"pers": 2,
+"tags": [
+"végé",
+"four"
+],
+"ing": [
+{
+"k": "patate_douce",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "feta",
+"q": 100.0,
+"u": "g"
+},
+{
+"k": "cumin",
+"q": 1.0,
+"u": "c. à café"
+},
+{
+"k": "miel",
+"q": 1.0,
+"u": "c. à soupe"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Préchauffe le four à 200 °C.",
+"Coupe les patates douces en cubes, mélange avec l’huile, les épices et le sel.",
+"Enfourne 30 min.",
+"Arrose de miel, émiette la feta dessus et sers."
+],
+"desc": ""
+},
+{
+"id": 39,
+"nom": "Buddha bowl pois chiches-avocat",
+"emo": "🥗",
+"cat": "Plat",
+"temps": 25,
+"diff": "Facile",
+"cout": 2.3,
+"pers": 2,
+"tags": [
+"végé"
+],
+"ing": [
+{
+"k": "riz",
+"q": 120.0,
+"u": "g"
+},
+{
+"k": "pois_chiches",
+"q": 1.0,
+"u": "boîte"
+},
+{
+"k": "avocat",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "carotte",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "concombre",
+"q": 0.5,
+"u": ""
+},
+{
+"k": "sauce_soja",
+"q": 2.0,
+"u": "c. à soupe"
+},
+{
+"k": "citron",
+"q": 0.5,
+"u": ""
+},
+{
+"k": "cumin",
+"q": 1.0,
+"u": "c. à café"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire le riz.",
+"Fais dorer les pois chiches égouttés 8 min à la poêle avec l’huile et le cumin.",
+"Râpe la carotte, coupe l’avocat et le concombre.",
+"Dispose tout dans des bols, arrose de sauce soja et de citron."
+],
+"desc": ""
+},
+{
+"id": 40,
+"nom": "Shakshuka (œufs à la tomate)",
+"emo": "🍳",
+"cat": "Plat",
+"temps": 25,
+"diff": "Facile",
+"cout": 1.1,
+"pers": 2,
+"tags": [
+"végé",
+"pas cher"
+],
+"ing": [
+{
+"k": "oeuf",
+"q": 4.0,
+"u": ""
+},
+{
+"k": "tomates_concassees",
+"q": 400.0,
+"u": "g"
+},
+{
+"k": "poivron",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "cumin",
+"q": 1.0,
+"u": "c. à café"
+},
+{
+"k": "pain",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais revenir l’oignon et le poivron émincés 8 min dans l’huile.",
+"Ajoute les tomates et le cumin, laisse mijoter 8 min.",
+"Creuse 4 puits et casse un œuf dans chacun.",
+"Couvre et laisse cuire 6 min. Sers avec du pain."
+],
+"desc": ""
+},
+{
+"id": 41,
+"nom": "Riz au poulet façon paella express",
+"emo": "🥘",
+"cat": "Plat",
+"temps": 35,
+"diff": "Facile",
+"cout": 2.4,
+"pers": 3,
+"tags": [],
+"ing": [
+{
+"k": "riz",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "poulet",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "chorizo",
+"q": 60.0,
+"u": "g"
+},
+{
+"k": "poivron",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "tomates_concassees",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "bouillon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "cumin",
+"q": 1.0,
+"u": "c. à café"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais dorer le poulet en morceaux et le chorizo dans l’huile, 6 min.",
+"Ajoute oignon et poivron, 4 min, puis le riz, mélange 1 min.",
+"Ajoute tomates, épices et 50 cl d’eau avec le bouillon.",
+"Laisse cuire 20 min à feu doux sans trop remuer."
+],
+"desc": ""
+},
+{
+"id": 42,
+"nom": "Tarte fine tomate-moutarde",
+"emo": "🍅",
+"cat": "Plat",
+"temps": 35,
+"diff": "Facile",
+"cout": 1.3,
+"pers": 3,
+"tags": [
+"végé",
+"four"
+],
+"ing": [
+{
+"k": "pate_feuilletee",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "tomate",
+"q": 4.0,
+"u": ""
+},
+{
+"k": "moutarde",
+"q": 2.0,
+"u": "c. à soupe"
+},
+{
+"k": "fromage_rape",
+"q": 50.0,
+"u": "g"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Préchauffe le four à 200 °C.",
+"Étale la pâte, tartine de moutarde.",
+"Couvre de rondelles de tomate, de fromage, d’un filet d’huile, sel et poivre.",
+"Enfourne 25 min."
+],
+"desc": ""
+},
+{
+"id": 43,
+"nom": "Feuilletés saucisse (roulés)",
+"emo": "🥐",
+"cat": "Plat",
+"temps": 30,
+"diff": "Facile",
+"cout": 1.2,
+"pers": 3,
+"tags": [
+"four"
+],
+"ing": [
+{
+"k": "pate_feuilletee",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "saucisse",
+"q": 4.0,
+"u": ""
+},
+{
+"k": "moutarde",
+"q": 1.0,
+"u": "c. à soupe"
+},
+{
+"k": "oeuf",
+"q": 1.0,
+"u": ""
+}
+],
+"etapes": [
+"Préchauffe le four à 200 °C.",
+"Découpe la pâte en bandes, tartine de moutarde.",
+"Enroule chaque saucisse dans une bande, coupe en tronçons.",
+"Dore à l’œuf battu et enfourne 20 min."
+],
+"desc": ""
+},
+{
+"id": 44,
+"nom": "Salade de pâtes",
+"emo": "🥗",
+"cat": "Entrée",
+"temps": 20,
+"diff": "Facile",
+"cout": 1.4,
+"pers": 3,
+"tags": [
+"pas cher",
+"anti-gaspi"
+],
+"ing": [
+{
+"k": "pates",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "thon",
+"q": 1.0,
+"u": "boîte"
+},
+{
+"k": "tomate",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "mais",
+"q": 1.0,
+"u": "petite boîte"
+},
+{
+"k": "oeuf",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "mayonnaise",
+"q": 2.0,
+"u": "c. à soupe"
+},
+{
+"k": "vinaigre",
+"q": 1.0,
+"u": "c. à soupe"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire les pâtes et les œufs (10 min), refroidis-les.",
+"Coupe tomates et œufs, émiette le thon.",
+"Mélange tout avec la mayonnaise, un filet d’huile et de vinaigre.",
+"Garde au frais jusqu’au repas."
+],
+"desc": ""
+},
+{
+"id": 45,
+"nom": "Salade grecque",
+"emo": "🥗",
+"cat": "Entrée",
+"temps": 10,
+"diff": "Facile",
+"cout": 1.8,
+"pers": 2,
+"tags": [
+"végé",
+"rapide",
+"sans cuisson"
+],
+"ing": [
+{
+"k": "tomate",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "concombre",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "feta",
+"q": 100.0,
+"u": "g"
+},
+{
+"k": "olives",
+"q": 12.0,
+"u": ""
+},
+{
+"k": "oignon",
+"q": 0.5,
+"u": ""
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Coupe tomates et concombre en dés, l’oignon en fines lamelles.",
+"Ajoute la feta en cubes et les olives.",
+"Arrose d’huile, sale, poivre et mélange."
+],
+"desc": ""
+},
+{
+"id": 46,
+"nom": "Salade de lentilles",
+"emo": "🥗",
+"cat": "Entrée",
+"temps": 30,
+"diff": "Facile",
+"cout": 0.9,
+"pers": 3,
+"tags": [
+"végé",
+"pas cher"
+],
+"ing": [
+{
+"k": "lentilles",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "carotte",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "oignon",
+"q": 0.5,
+"u": ""
+},
+{
+"k": "persil",
+"q": 1.0,
+"u": "poignée"
+},
+{
+"k": "moutarde",
+"q": 1.0,
+"u": "c. à café"
+},
+{
+"k": "vinaigre",
+"q": 1.0,
+"u": "c. à soupe"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire les lentilles 20 min dans l’eau, égoutte et laisse tiédir.",
+"Râpe la carotte, émince l’oignon et le persil.",
+"Prépare une vinaigrette : moutarde, vinaigre, 3 c. à soupe d’huile, sel.",
+"Mélange tout."
+],
+"desc": ""
+},
+{
+"id": 47,
+"nom": "Taboulé",
+"emo": "🥗",
+"cat": "Entrée",
+"temps": 20,
+"diff": "Facile",
+"cout": 0.9,
+"pers": 4,
+"tags": [
+"végé",
+"pas cher"
+],
+"ing": [
+{
+"k": "semoule",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "tomate",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "concombre",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "citron",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "persil",
+"q": 1.0,
+"u": "bouquet"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Verse la semoule dans un saladier avec 20 cl d’eau bouillante salée, couvre 5 min.",
+"Coupe tomates et concombre en petits dés, hache le persil.",
+"Mélange avec la semoule, le jus de citron et 4 c. à soupe d’huile.",
+"Laisse au frais au moins 30 min."
+],
+"desc": ""
+},
+{
+"id": 48,
+"nom": "Œufs mimosa",
+"emo": "🥚",
+"cat": "Entrée",
+"temps": 20,
+"diff": "Facile",
+"cout": 0.6,
+"pers": 2,
+"tags": [
+"végé",
+"pas cher"
+],
+"ing": [
+{
+"k": "oeuf",
+"q": 4.0,
+"u": ""
+},
+{
+"k": "mayonnaise",
+"q": 3.0,
+"u": "c. à soupe"
+},
+{
+"k": "persil",
+"q": 1.0,
+"u": "pincée"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire les œufs 10 min dans l’eau bouillante, refroidis-les.",
+"Écale-les et coupe-les en deux, retire les jaunes.",
+"Écrase les jaunes avec la mayonnaise, sel et poivre.",
+"Garnis les blancs et décore de persil."
+],
+"desc": ""
+},
+{
+"id": 49,
+"nom": "Guacamole et chips de tortilla",
+"emo": "🥑",
+"cat": "Entrée",
+"temps": 15,
+"diff": "Facile",
+"cout": 1.6,
+"pers": 2,
+"tags": [
+"végé",
+"rapide"
+],
+"ing": [
+{
+"k": "avocat",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "citron",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "tomate",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "oignon",
+"q": 0.5,
+"u": ""
+},
+{
+"k": "tortilla",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Écrase les avocats avec le jus de citron, sel et poivre.",
+"Ajoute la tomate et l’oignon en tout petits dés.",
+"Coupe les tortillas en triangles, badigeonne d’huile et passe-les 6 min au four à 200 °C."
+],
+"desc": ""
+},
+{
+"id": 50,
+"nom": "Houmous",
+"emo": "🫘",
+"cat": "Entrée",
+"temps": 10,
+"diff": "Facile",
+"cout": 0.8,
+"pers": 4,
+"tags": [
+"végé",
+"rapide",
+"pas cher"
+],
+"ing": [
+{
+"k": "pois_chiches",
+"q": 1.0,
+"u": "boîte"
+},
+{
+"k": "citron",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "ail",
+"q": 1.0,
+"u": "gousse"
+},
+{
+"k": "cumin",
+"q": 1.0,
+"u": "c. à café"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Égoutte les pois chiches en gardant un peu de jus.",
+"Mixe avec le jus de citron, l’ail, le cumin, 3 c. à soupe d’huile et un peu de jus.",
+"Sale et sers avec du pain ou des légumes."
+],
+"desc": ""
+},
+{
+"id": 51,
+"nom": "Pancakes",
+"emo": "🥞",
+"cat": "Petit-déj",
+"temps": 20,
+"diff": "Facile",
+"cout": 0.6,
+"pers": 3,
+"tags": [
+"végé",
+"pas cher"
+],
+"ing": [
+{
+"k": "farine",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "oeuf",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "lait",
+"q": 25.0,
+"u": "cl"
+},
+{
+"k": "sucre",
+"q": 2.0,
+"u": "c. à soupe"
+},
+{
+"k": "levure",
+"q": 1.0,
+"u": "sachet"
+},
+{
+"k": "beurre",
+"q": 20.0,
+"u": "g"
+}
+],
+"etapes": [
+"Mélange farine, sucre et levure.",
+"Ajoute les œufs puis le lait petit à petit, et le beurre fondu.",
+"Fais cuire de petites louches dans une poêle chaude, 2 min de chaque côté."
+],
+"desc": ""
+},
+{
+"id": 52,
+"nom": "Crêpes",
+"emo": "🥞",
+"cat": "Dessert",
+"temps": 30,
+"diff": "Facile",
+"cout": 0.4,
+"pers": 4,
+"tags": [
+"végé",
+"pas cher"
+],
+"ing": [
+{
+"k": "farine",
+"q": 250.0,
+"u": "g"
+},
+{
+"k": "oeuf",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "lait",
+"q": 50.0,
+"u": "cl"
+},
+{
+"k": "sucre",
+"q": 1.0,
+"u": "c. à soupe"
+},
+{
+"k": "beurre",
+"q": 30.0,
+"u": "g"
+}
+],
+"etapes": [
+"Mets la farine et le sucre dans un saladier, ajoute les œufs.",
+"Verse le lait petit à petit en fouettant pour éviter les grumeaux.",
+"Ajoute le beurre fondu et laisse reposer 30 min si tu peux.",
+"Fais cuire de fines crêpes dans une poêle chaude beurrée, 1 min de chaque côté."
+],
+"desc": ""
+},
+{
+"id": 53,
+"nom": "Porridge banane",
+"emo": "🥣",
+"cat": "Petit-déj",
+"temps": 10,
+"diff": "Facile",
+"cout": 0.5,
+"pers": 1,
+"tags": [
+"végé",
+"rapide",
+"pas cher"
+],
+"ing": [
+{
+"k": "flocons_avoine",
+"q": 50.0,
+"u": "g"
+},
+{
+"k": "lait",
+"q": 25.0,
+"u": "cl"
+},
+{
+"k": "banane",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "miel",
+"q": 1.0,
+"u": "c. à café"
+}
+],
+"etapes": [
+"Fais chauffer les flocons et le lait 5 min en remuant.",
+"Ajoute la banane en rondelles et le miel."
+],
+"desc": ""
+},
+{
+"id": 54,
+"nom": "Pain perdu",
+"emo": "🍞",
+"cat": "Petit-déj",
+"temps": 15,
+"diff": "Facile",
+"cout": 0.5,
+"pers": 2,
+"tags": [
+"végé",
+"pas cher",
+"anti-gaspi"
+],
+"ing": [
+{
+"k": "pain",
+"q": 6.0,
+"u": "tranches"
+},
+{
+"k": "oeuf",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "lait",
+"q": 20.0,
+"u": "cl"
+},
+{
+"k": "sucre",
+"q": 2.0,
+"u": "c. à soupe"
+},
+{
+"k": "beurre",
+"q": 20.0,
+"u": "g"
+}
+],
+"etapes": [
+"Bats les œufs avec le lait et le sucre.",
+"Trempe les tranches de pain rassis dedans.",
+"Fais-les dorer au beurre 2 min de chaque côté."
+],
+"desc": ""
+},
+{
+"id": 55,
+"nom": "Œufs brouillés et toasts",
+"emo": "🍳",
+"cat": "Petit-déj",
+"temps": 10,
+"diff": "Facile",
+"cout": 0.6,
+"pers": 1,
+"tags": [
+"végé",
+"rapide",
+"pas cher"
+],
+"ing": [
+{
+"k": "oeuf",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "beurre",
+"q": 10.0,
+"u": "g"
+},
+{
+"k": "pain",
+"q": 2.0,
+"u": "tranches"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Bats les œufs avec sel et poivre.",
+"Fais-les cuire à feu doux dans le beurre en remuant sans arrêt, 3 min.",
+"Sers sur du pain grillé."
+],
+"desc": ""
+},
+{
+"id": 56,
+"nom": "Avocado toast",
+"emo": "🥑",
+"cat": "Petit-déj",
+"temps": 10,
+"diff": "Facile",
+"cout": 1.3,
+"pers": 1,
+"tags": [
+"végé",
+"rapide"
+],
+"ing": [
+{
+"k": "pain",
+"q": 2.0,
+"u": "tranches"
+},
+{
+"k": "avocat",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "oeuf",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "citron",
+"q": 0.5,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais griller le pain.",
+"Écrase l’avocat avec un peu de citron, sel et poivre, tartine.",
+"Ajoute un œuf au plat ou mollet dessus."
+],
+"desc": ""
+},
+{
+"id": 57,
+"nom": "Smoothie banane-fruits rouges",
+"emo": "🥤",
+"cat": "Petit-déj",
+"temps": 5,
+"diff": "Facile",
+"cout": 0.9,
+"pers": 2,
+"tags": [
+"végé",
+"rapide",
+"sans cuisson"
+],
+"ing": [
+{
+"k": "banane",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "fruits_rouges",
+"q": 150.0,
+"u": "g"
+},
+{
+"k": "yaourt",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "lait",
+"q": 20.0,
+"u": "cl"
+},
+{
+"k": "miel",
+"q": 1.0,
+"u": "c. à café"
+}
+],
+"etapes": [
+"Mets tout dans le blender.",
+"Mixe 1 min et sers bien frais."
+],
+"desc": ""
+},
+{
+"id": 58,
+"nom": "Croque au thon",
+"emo": "🥪",
+"cat": "Snack",
+"temps": 15,
+"diff": "Facile",
+"cout": 0.9,
+"pers": 2,
+"tags": [
+"rapide",
+"pas cher"
+],
+"ing": [
+{
+"k": "pain_mie",
+"q": 4.0,
+"u": "tranches"
+},
+{
+"k": "thon",
+"q": 1.0,
+"u": "boîte"
+},
+{
+"k": "mayonnaise",
+"q": 1.0,
+"u": "c. à soupe"
+},
+{
+"k": "fromage_rape",
+"q": 40.0,
+"u": "g"
+}
+],
+"etapes": [
+"Mélange le thon avec la mayonnaise.",
+"Garnis le pain de mie, ajoute le fromage, referme.",
+"Fais dorer 5 min à la poêle ou 10 min au four à 200 °C."
+],
+"desc": ""
+},
+{
+"id": 59,
+"nom": "Gâteau au yaourt",
+"emo": "🍰",
+"cat": "Dessert",
+"temps": 45,
+"diff": "Facile",
+"cout": 0.4,
+"pers": 6,
+"tags": [
+"végé",
+"pas cher",
+"four"
+],
+"ing": [
+{
+"k": "yaourt",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "sucre",
+"q": 2.0,
+"u": "pots"
+},
+{
+"k": "farine",
+"q": 3.0,
+"u": "pots"
+},
+{
+"k": "oeuf",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "levure",
+"q": 1.0,
+"u": "sachet"
+}
+],
+"etapes": [
+"Préchauffe le four à 180 °C.",
+"Vide le yaourt dans un saladier et garde le pot pour mesurer.",
+"Ajoute le sucre, les œufs, la farine, la levure et 1/2 pot d’huile.",
+"Verse dans un moule beurré et enfourne 35 min."
+],
+"desc": ""
+},
+{
+"id": 60,
+"nom": "Fondant au chocolat",
+"emo": "🍫",
+"cat": "Dessert",
+"temps": 35,
+"diff": "Facile",
+"cout": 0.8,
+"pers": 6,
+"tags": [
+"végé",
+"four"
+],
+"ing": [
+{
+"k": "chocolat",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "beurre",
+"q": 150.0,
+"u": "g"
+},
+{
+"k": "sucre",
+"q": 120.0,
+"u": "g"
+},
+{
+"k": "oeuf",
+"q": 4.0,
+"u": ""
+},
+{
+"k": "farine",
+"q": 50.0,
+"u": "g"
+}
+],
+"etapes": [
+"Préchauffe le four à 180 °C.",
+"Fais fondre le chocolat et le beurre ensemble.",
+"Ajoute le sucre, puis les œufs un par un, puis la farine.",
+"Verse dans un moule beurré et enfourne 20 min (le cœur doit rester fondant)."
+],
+"desc": ""
+},
+{
+"id": 61,
+"nom": "Mousse au chocolat",
+"emo": "🍫",
+"cat": "Dessert",
+"temps": 20,
+"diff": "Moyen",
+"cout": 0.7,
+"pers": 4,
+"tags": [
+"végé"
+],
+"ing": [
+{
+"k": "chocolat",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "oeuf",
+"q": 6.0,
+"u": ""
+},
+{
+"k": "sucre",
+"q": 1.0,
+"u": "c. à soupe"
+}
+],
+"etapes": [
+"Fais fondre le chocolat et laisse tiédir.",
+"Sépare les blancs des jaunes, ajoute les jaunes au chocolat.",
+"Monte les blancs en neige ferme avec le sucre.",
+"Incorpore délicatement les blancs au chocolat et laisse au frais 3 h."
+],
+"desc": ""
+},
+{
+"id": 62,
+"nom": "Crumble aux pommes",
+"emo": "🍎",
+"cat": "Dessert",
+"temps": 45,
+"diff": "Facile",
+"cout": 0.7,
+"pers": 4,
+"tags": [
+"végé",
+"four",
+"pas cher"
+],
+"ing": [
+{
+"k": "pomme",
+"q": 4.0,
+"u": ""
+},
+{
+"k": "farine",
+"q": 100.0,
+"u": "g"
+},
+{
+"k": "sucre",
+"q": 80.0,
+"u": "g"
+},
+{
+"k": "beurre",
+"q": 80.0,
+"u": "g"
+}
+],
+"etapes": [
+"Préchauffe le four à 180 °C.",
+"Épluche et coupe les pommes en morceaux, mets-les dans un plat.",
+"Mélange du bout des doigts la farine, le sucre et le beurre froid en morceaux pour faire du sable.",
+"Recouvre les pommes et enfourne 30 min."
+],
+"desc": ""
+},
+{
+"id": 63,
+"nom": "Banana bread",
+"emo": "🍌",
+"cat": "Dessert",
+"temps": 60,
+"diff": "Facile",
+"cout": 0.5,
+"pers": 8,
+"tags": [
+"végé",
+"four",
+"anti-gaspi"
+],
+"ing": [
+{
+"k": "banane",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "farine",
+"q": 250.0,
+"u": "g"
+},
+{
+"k": "sucre",
+"q": 100.0,
+"u": "g"
+},
+{
+"k": "oeuf",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "beurre",
+"q": 80.0,
+"u": "g"
+},
+{
+"k": "levure",
+"q": 1.0,
+"u": "sachet"
+}
+],
+"etapes": [
+"Préchauffe le four à 180 °C.",
+"Écrase les bananes bien mûres.",
+"Ajoute le beurre fondu, le sucre, les œufs, puis la farine et la levure.",
+"Verse dans un moule à cake et enfourne 45 min."
+],
+"desc": ""
+},
+{
+"id": 64,
+"nom": "Cookies",
+"emo": "🍪",
+"cat": "Dessert",
+"temps": 25,
+"diff": "Facile",
+"cout": 0.4,
+"pers": 12,
+"tags": [
+"végé",
+"four"
+],
+"ing": [
+{
+"k": "farine",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "beurre",
+"q": 100.0,
+"u": "g"
+},
+{
+"k": "sucre",
+"q": 100.0,
+"u": "g"
+},
+{
+"k": "oeuf",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "chocolat",
+"q": 100.0,
+"u": "g"
+},
+{
+"k": "levure",
+"q": 0.5,
+"u": "sachet"
+}
+],
+"etapes": [
+"Préchauffe le four à 180 °C.",
+"Mélange le beurre mou et le sucre, ajoute l’œuf.",
+"Ajoute la farine, la levure et le chocolat en pépites.",
+"Forme des boules sur une plaque et enfourne 10 min (ils durcissent en refroidissant)."
+],
+"desc": ""
+},
+{
+"id": 65,
+"nom": "Riz au lait",
+"emo": "🍚",
+"cat": "Dessert",
+"temps": 45,
+"diff": "Facile",
+"cout": 0.4,
+"pers": 4,
+"tags": [
+"végé",
+"pas cher"
+],
+"ing": [
+{
+"k": "riz",
+"q": 100.0,
+"u": "g"
+},
+{
+"k": "lait",
+"q": 75.0,
+"u": "cl"
+},
+{
+"k": "sucre",
+"q": 70.0,
+"u": "g"
+},
+{
+"k": "vanille",
+"q": 1.0,
+"u": "sachet"
+}
+],
+"etapes": [
+"Porte le lait à ébullition avec la vanille.",
+"Ajoute le riz et laisse cuire 35 min à feu très doux en remuant souvent.",
+"Ajoute le sucre en fin de cuisson et laisse refroidir."
+],
+"desc": ""
+},
+{
+"id": 66,
+"nom": "Tiramisu aux fruits rouges (sans mascarpone)",
+"emo": "🍓",
+"cat": "Dessert",
+"temps": 20,
+"diff": "Facile",
+"cout": 0.9,
+"pers": 4,
+"tags": [
+"végé",
+"sans cuisson"
+],
+"ing": [
+{
+"k": "yaourt",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "creme",
+"q": 20.0,
+"u": "cl"
+},
+{
+"k": "sucre",
+"q": 50.0,
+"u": "g"
+},
+{
+"k": "fruits_rouges",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "pain_mie",
+"q": 4.0,
+"u": "tranches"
+}
+],
+"etapes": [
+"Fouette la crème bien froide en chantilly avec le sucre, puis mélange avec les yaourts.",
+"Coupe le pain de mie en carrés au fond des verrines.",
+"Alterne crème et fruits rouges.",
+"Laisse 2 h au frais."
+],
+"desc": ""
+},
+{
+"id": 67,
+"nom": "Muffins aux pépites de chocolat",
+"emo": "🧁",
+"cat": "Dessert",
+"temps": 30,
+"diff": "Facile",
+"cout": 0.5,
+"pers": 8,
+"tags": [
+"végé",
+"four"
+],
+"ing": [
+{
+"k": "farine",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "sucre",
+"q": 80.0,
+"u": "g"
+},
+{
+"k": "oeuf",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "lait",
+"q": 12.0,
+"u": "cl"
+},
+{
+"k": "beurre",
+"q": 80.0,
+"u": "g"
+},
+{
+"k": "chocolat",
+"q": 80.0,
+"u": "g"
+},
+{
+"k": "levure",
+"q": 1.0,
+"u": "sachet"
+}
+],
+"etapes": [
+"Préchauffe le four à 180 °C.",
+"Mélange farine, sucre et levure.",
+"Ajoute les œufs, le lait, le beurre fondu puis le chocolat en morceaux.",
+"Remplis des moules aux 2/3 et enfourne 20 min."
+],
+"desc": ""
+},
+{
+"id": 68,
+"nom": "Pommes au four",
+"emo": "🍎",
+"cat": "Dessert",
+"temps": 35,
+"diff": "Facile",
+"cout": 0.5,
+"pers": 2,
+"tags": [
+"végé",
+"four",
+"pas cher"
+],
+"ing": [
+{
+"k": "pomme",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "beurre",
+"q": 20.0,
+"u": "g"
+},
+{
+"k": "miel",
+"q": 2.0,
+"u": "c. à café"
+}
+],
+"etapes": [
+"Préchauffe le four à 180 °C.",
+"Évide les pommes, mets un peu de beurre et de miel au centre.",
+"Enfourne 25 min."
+],
+"desc": ""
+},
+{
+"id": 69,
+"nom": "Smashed potatoes croustillantes",
+"emo": "🥔",
+"cat": "Plat",
+"temps": 45,
+"diff": "Facile",
+"cout": 0.7,
+"pers": 2,
+"tags": [
+"tiktok",
+"végé",
+"four",
+"pas cher"
+],
+"ing": [
+{
+"k": "pomme_de_terre",
+"q": 600.0,
+"u": "g"
+},
+{
+"k": "ail",
+"q": 2.0,
+"u": "gousses"
+},
+{
+"k": "parmesan",
+"q": 30.0,
+"u": "g"
+},
+{
+"k": "persil",
+"q": 1.0,
+"u": "pincée"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire les petites pommes de terre entières 20 min dans l’eau salée.",
+"Préchauffe le four à 220 °C.",
+"Pose-les sur la plaque et écrase chacune avec le fond d’un verre.",
+"Arrose d’huile mélangée à l’ail haché, sale, ajoute le parmesan.",
+"Enfourne 20 min jusqu’à ce que les bords soient bien croustillants."
+],
+"desc": ""
+},
+{
+"id": 70,
+"nom": "Tortilla pliée jambon-fromage (tortilla hack)",
+"emo": "🌯",
+"cat": "Snack",
+"temps": 10,
+"diff": "Facile",
+"cout": 1.0,
+"pers": 1,
+"tags": [
+"tiktok",
+"rapide"
+],
+"ing": [
+{
+"k": "tortilla",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "jambon",
+"q": 1.0,
+"u": "tranche"
+},
+{
+"k": "fromage_rape",
+"q": 30.0,
+"u": "g"
+},
+{
+"k": "tomate",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "salade",
+"q": 1.0,
+"u": "feuille"
+},
+{
+"k": "sauce_tomate",
+"q": 1.0,
+"u": "c. à soupe"
+}
+],
+"etapes": [
+"Fais une entaille du centre jusqu’au bord de la tortilla.",
+"Garnis chaque quart d’un ingrédient différent : sauce, jambon, fromage, tomate et salade.",
+"Replie les quarts les uns sur les autres en triangle.",
+"Fais dorer 2 min de chaque côté à la poêle."
+],
+"desc": ""
+},
+{
+"id": 71,
+"nom": "Pesto eggs sur toast",
+"emo": "🍳",
+"cat": "Petit-déj",
+"temps": 10,
+"diff": "Facile",
+"cout": 0.9,
+"pers": 1,
+"tags": [
+"tiktok",
+"rapide",
+"végé"
+],
+"ing": [
+{
+"k": "oeuf",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "pesto",
+"q": 1.0,
+"u": "c. à soupe"
+},
+{
+"k": "pain",
+"q": 2.0,
+"u": "tranches"
+},
+{
+"k": "avocat",
+"q": 0.5,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Mets le pesto dans une poêle chaude à la place de l’huile.",
+"Casse les œufs dedans et laisse cuire 3 min.",
+"Fais griller le pain et tartine-le d’avocat écrasé.",
+"Pose les œufs dessus, sale et poivre."
+],
+"desc": ""
+},
+{
+"id": 72,
+"nom": "Pâtes à la feta au four",
+"emo": "🧀",
+"cat": "Plat",
+"temps": 35,
+"diff": "Facile",
+"cout": 1.8,
+"pers": 3,
+"tags": [
+"tiktok",
+"végé",
+"four"
+],
+"ing": [
+{
+"k": "pates",
+"q": 250.0,
+"u": "g"
+},
+{
+"k": "feta",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "tomate",
+"q": 500.0,
+"u": "g"
+},
+{
+"k": "ail",
+"q": 2.0,
+"u": "gousses"
+},
+{
+"k": "basilic",
+"q": 1.0,
+"u": "poignée"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Préchauffe le four à 200 °C.",
+"Mets les tomates cerises (ou en morceaux) et l’ail dans un plat, pose le bloc de feta au milieu, arrose d’huile.",
+"Enfourne 30 min. Pendant ce temps, fais cuire les pâtes.",
+"Écrase feta et tomates pour faire une sauce, ajoute les pâtes et le basilic."
+],
+"desc": ""
+},
+{
+"id": 73,
+"nom": "Pasta chips (pâtes croustillantes)",
+"emo": "🍝",
+"cat": "Snack",
+"temps": 25,
+"diff": "Facile",
+"cout": 0.6,
+"pers": 2,
+"tags": [
+"tiktok",
+"végé",
+"four",
+"pas cher"
+],
+"ing": [
+{
+"k": "pates",
+"q": 150.0,
+"u": "g"
+},
+{
+"k": "parmesan",
+"q": 30.0,
+"u": "g"
+},
+{
+"k": "cumin",
+"q": 1.0,
+"u": "c. à café"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire des pâtes courtes (penne, farfalle) et égoutte-les bien.",
+"Préchauffe le four à 200 °C (ou utilise un air fryer).",
+"Mélange avec 2 c. à soupe d’huile, le parmesan, les épices et le sel.",
+"Étale sur la plaque et enfourne 15 min jusqu’à ce que ce soit croustillant. À tremper dans une sauce."
+],
+"desc": ""
+},
+{
+"id": 74,
+"nom": "Feta grillée au miel",
+"emo": "🍯",
+"cat": "Entrée",
+"temps": 15,
+"diff": "Facile",
+"cout": 1.4,
+"pers": 2,
+"tags": [
+"tiktok",
+"végé",
+"four",
+"rapide"
+],
+"ing": [
+{
+"k": "feta",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "miel",
+"q": 2.0,
+"u": "c. à soupe"
+},
+{
+"k": "pain",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Préchauffe le four à 200 °C.",
+"Pose la feta dans un petit plat, arrose d’huile et de miel.",
+"Enfourne 10 min puis passe 2 min sous le gril.",
+"Sers chaud avec du pain grillé."
+],
+"desc": ""
+},
+{
+"id": 75,
+"nom": "Ramen express au beurre et à l’œuf",
+"emo": "🍜",
+"cat": "Plat",
+"temps": 10,
+"diff": "Facile",
+"cout": 0.8,
+"pers": 1,
+"tags": [
+"tiktok",
+"rapide",
+"pas cher"
+],
+"ing": [
+{
+"k": "nouilles",
+"q": 1.0,
+"u": "sachet"
+},
+{
+"k": "oeuf",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "beurre",
+"q": 10.0,
+"u": "g"
+},
+{
+"k": "sauce_soja",
+"q": 1.0,
+"u": "c. à soupe"
+},
+{
+"k": "ail",
+"q": 1.0,
+"u": "gousse"
+}
+],
+"etapes": [
+"Fais cuire les nouilles 3 min et garde un fond d’eau.",
+"Dans un bol, mélange le beurre, l’ail râpé, la sauce soja et l’œuf battu.",
+"Verse les nouilles bien chaudes dessus et mélange vite : l’œuf fait une sauce crémeuse."
+],
+"desc": ""
+},
+{
+"id": 76,
+"nom": "Overnight oats chocolat-banane",
+"emo": "🥣",
+"cat": "Petit-déj",
+"temps": 5,
+"diff": "Facile",
+"cout": 0.6,
+"pers": 1,
+"tags": [
+"tiktok",
+"végé",
+"sans cuisson",
+"pas cher"
+],
+"ing": [
+{
+"k": "flocons_avoine",
+"q": 50.0,
+"u": "g"
+},
+{
+"k": "lait",
+"q": 15.0,
+"u": "cl"
+},
+{
+"k": "yaourt",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "cacao",
+"q": 1.0,
+"u": "c. à soupe"
+},
+{
+"k": "banane",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "miel",
+"q": 1.0,
+"u": "c. à café"
+}
+],
+"etapes": [
+"Mélange dans un pot les flocons, le lait, le yaourt, le cacao et le miel.",
+"Ajoute la moitié de la banane écrasée.",
+"Ferme et laisse toute la nuit au frigo. Le matin, ajoute le reste de banane."
+],
+"desc": ""
+},
+{
+"id": 77,
+"nom": "Pâtes ail et huile (aglio e olio)",
+"emo": "🧄",
+"cat": "Plat",
+"temps": 15,
+"diff": "Facile",
+"cout": 0.4,
+"pers": 2,
+"tags": [
+"prix mini",
+"végé",
+"rapide",
+"pas cher"
+],
+"ing": [
+{
+"k": "pates",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "ail",
+"q": 3.0,
+"u": "gousses"
+},
+{
+"k": "persil",
+"q": 1.0,
+"u": "pincée"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire les pâtes dans l’eau salée (10 min), garde une louche d’eau de cuisson.",
+"Fais dorer doucement l’ail en fines lamelles dans 4 c. à soupe d’huile, 2 min (il ne doit pas brûler).",
+"Ajoute les pâtes, un peu d’eau de cuisson et le persil, mélange bien."
+],
+"desc": ""
+},
+{
+"id": 78,
+"nom": "Riz sauté aux œufs",
+"emo": "🍳",
+"cat": "Plat",
+"temps": 15,
+"diff": "Facile",
+"cout": 0.6,
+"pers": 2,
+"tags": [
+"prix mini",
+"végé",
+"rapide",
+"anti-gaspi",
+"pas cher"
+],
+"ing": [
+{
+"k": "riz",
+"q": 150.0,
+"u": "g"
+},
+{
+"k": "oeuf",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "sauce_soja",
+"q": 2.0,
+"u": "c. à soupe"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire le riz, ou prends un reste de riz de la veille.",
+"Fais revenir l’oignon émincé dans l’huile, 3 min.",
+"Pousse-le sur le côté, brouille les œufs, puis ajoute le riz.",
+"Fais sauter 4 min à feu vif avec la sauce soja."
+],
+"desc": ""
+},
+{
+"id": 79,
+"nom": "Purée maison et œuf au plat",
+"emo": "🥔",
+"cat": "Plat",
+"temps": 30,
+"diff": "Facile",
+"cout": 0.7,
+"pers": 2,
+"tags": [
+"prix mini",
+"végé",
+"pas cher"
+],
+"ing": [
+{
+"k": "pomme_de_terre",
+"q": 600.0,
+"u": "g"
+},
+{
+"k": "lait",
+"q": 15.0,
+"u": "cl"
+},
+{
+"k": "beurre",
+"q": 20.0,
+"u": "g"
+},
+{
+"k": "oeuf",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire les pommes de terre épluchées 20 min dans l’eau salée.",
+"Écrase-les avec le lait chaud et le beurre, sale et poivre.",
+"Fais cuire les œufs au plat et pose-les sur la purée."
+],
+"desc": ""
+},
+{
+"id": 80,
+"nom": "Soupe à l’oignon gratinée",
+"emo": "🧅",
+"cat": "Plat",
+"temps": 45,
+"diff": "Facile",
+"cout": 0.8,
+"pers": 3,
+"tags": [
+"prix mini",
+"végé",
+"four",
+"pas cher"
+],
+"ing": [
+{
+"k": "oignon",
+"q": 4.0,
+"u": ""
+},
+{
+"k": "beurre",
+"q": 30.0,
+"u": "g"
+},
+{
+"k": "farine",
+"q": 1.0,
+"u": "c. à soupe"
+},
+{
+"k": "bouillon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "pain",
+"q": 6.0,
+"u": "tranches"
+},
+{
+"k": "fromage_rape",
+"q": 60.0,
+"u": "g"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Émince les oignons et fais-les fondre 20 min au beurre à feu doux, jusqu’à ce qu’ils soient bien dorés.",
+"Ajoute la farine, mélange, puis 1 L d’eau et le bouillon. Laisse cuire 15 min.",
+"Verse dans des bols, pose le pain et le fromage dessus.",
+"Passe 5 min sous le gril du four."
+],
+"desc": ""
+},
+{
+"id": 81,
+"nom": "Lentilles à la tomate",
+"emo": "🫘",
+"cat": "Plat",
+"temps": 30,
+"diff": "Facile",
+"cout": 0.5,
+"pers": 3,
+"tags": [
+"prix mini",
+"végé",
+"pas cher"
+],
+"ing": [
+{
+"k": "lentilles",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "tomates_concassees",
+"q": 400.0,
+"u": "g"
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "ail",
+"q": 1.0,
+"u": "gousse"
+},
+{
+"k": "cumin",
+"q": 1.0,
+"u": "c. à café"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais revenir l’oignon et l’ail dans l’huile, 3 min.",
+"Ajoute les lentilles, les tomates, le cumin et 40 cl d’eau.",
+"Laisse cuire 25 min à feu doux, sale et poivre."
+],
+"desc": ""
+},
+{
+"id": 82,
+"nom": "Galettes de flocons d’avoine",
+"emo": "🥞",
+"cat": "Plat",
+"temps": 20,
+"diff": "Facile",
+"cout": 0.5,
+"pers": 2,
+"tags": [
+"prix mini",
+"végé",
+"anti-gaspi",
+"pas cher"
+],
+"ing": [
+{
+"k": "flocons_avoine",
+"q": 100.0,
+"u": "g"
+},
+{
+"k": "oeuf",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "fromage_rape",
+"q": 40.0,
+"u": "g"
+},
+{
+"k": "oignon",
+"q": 0.5,
+"u": ""
+},
+{
+"k": "lait",
+"q": 10.0,
+"u": "cl"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Mélange les flocons, les œufs, le lait, le fromage et l’oignon haché. Laisse gonfler 5 min.",
+"Forme des petites galettes et fais-les dorer à la poêle dans l’huile, 3 min de chaque côté.",
+"Sers avec une salade ou une sauce yaourt."
+],
+"desc": ""
+}
+]
+}
