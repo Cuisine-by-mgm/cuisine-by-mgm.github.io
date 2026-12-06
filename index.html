@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cuisine MGM">
-<script>window.__APP_VER__="2026.12.07-0049";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>window.__APP_VER__="2026.12.07-0057";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -281,6 +281,13 @@ function renderRecettes(){
     <p class="count">${res.length} recette${res.length > 1 ? 's' : ''}${S.q ? ` pour « ${esc(S.q)} »` : ''}${S.filtre === 'mini' ? ' à 1 € ou moins par personne, de la moins chère à la plus chère' : ''}</p>
     <div class="list" id="results">${res.length ? res.map(cardHTML).join('') : `<div class="empty"><b>Aucune recette trouvée</b>Essaie un autre mot, ou ajoute ta propre recette dans ⭐ Mes recettes.</div>`}</div>`}`;
 }
+// Rayons ouverts : on s'en souvient pour qu'ils ne se referment pas quand on coche un ingrédient
+const OPEN_CATS = new Set(LS.get('openCats', ['Frais', 'Légumes & fruits']));
+document.addEventListener('toggle', e => {
+  const d = e.target; if (!(d instanceof HTMLDetailsElement) || !d.dataset.cat) return;
+  if (d.open) OPEN_CATS.add(d.dataset.cat); else OPEN_CATS.delete(d.dataset.cat);
+  LS.set('openCats', [...OPEN_CATS]);
+}, true);
 function renderFrigo(){
   const mine = S.frigo, have = frigoSet();
   const cats = {};
@@ -306,7 +313,7 @@ function renderFrigo(){
       <h2 id="h-add">Ajouter au frigo</h2>
       <input class="inp" id="ing-q" type="search" placeholder="Chercher un ingrédient (ex. courgette)" aria-label="Chercher un ingrédient" autocomplete="off">
       <div class="pick" id="ing-res"></div>
-      ${Object.entries(cats).map(([cat, items]) => `<details class="cat"${cat === 'Frais' || cat === 'Légumes & fruits' ? ' open' : ''}><summary>${esc(cat)} <span class="count">${items.filter(([k]) => have.has(k)).length || ''}</span></summary>
+      ${Object.entries(cats).map(([cat, items]) => `<details class="cat" data-cat="${esc(cat)}"${OPEN_CATS.has(cat) ? ' open' : ''}><summary>${esc(cat)} <span class="count">${items.filter(([k]) => have.has(k)).length || ''}</span></summary>
         <div class="pick">${items.map(([k, v]) => `<button class="ing" data-act="have" data-k="${esc(k)}" aria-pressed="${have.has(k)}">${esc(v.emo)} ${esc(v.nom)}</button>`).join('')}</div></details>`).join('')}
     </section>`;
 }
