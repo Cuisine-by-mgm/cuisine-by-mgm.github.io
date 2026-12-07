@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cuisine MGM">
-<script>window.__APP_VER__="2026.12.07-1001";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>window.__APP_VER__="2026.12.07-1105";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -73,6 +73,8 @@ button,a,summary,.card{touch-action:manipulation;-webkit-tap-highlight-color:tra
 .ckm{display:flex;flex-direction:column;gap:8px}
 .ckbtn{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:16px;padding:13px 16px;font-weight:800;font-size:15.5px;text-align:left}
 .ckbtn span{color:var(--accent);font-size:18px}
+.ckbtn .ckl{color:inherit;font-size:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ckline{display:flex;gap:8px;align-items:center}.ckline .ckbtn{flex:1;min-width:0}.ckx{flex:none}
 .ckpanel{background:var(--surface);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .ckpanel .eyebrow{margin:0}
 .ckpanel .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;overflow:visible}
@@ -363,7 +365,7 @@ function searchRecipes(q){
 }
 const FILTRES = [
   ['tout', 'Tout'], ['frigo', '🧊 Avec mon frigo'], ['mini', '🪙 Prix mini'], ['tiktok', '🔥 Tendance TikTok'], ['rapide', '⚡ Rapide'], ['pas cher', '💰 Pas cher'], ['végé', '🌱 Végé'],
-  ['Plat', 'Plats'], ['Entrée', 'Entrées'], ['Petit-déj', 'Petit-déj'], ['Snack', 'Snacks'], ['Dessert', 'Desserts'], ['anti-gaspi', '♻️ Anti-gaspi'], ['four', 'Au four'],
+  ['anti-gaspi', '♻️ Anti-gaspi'], ['four', '🔥 Au four'],
 ];
 function applyFilter(list, f){
   if (f === 'tout') return list;
@@ -409,9 +411,15 @@ function cardHTML(r){
 }
 // pour découvrir : sans recherche, on n'affiche pas tes favoris ni tes propres recettes (ils sont dans Mes recettes)
 function recettesVisibles(){
-  const all = applyFilter(searchRecipes(S.q), S.filtre);
+  const all = applyFilter(searchRecipes(S.q), S.filtre).filter(ckOk);
   const cache = !S.q.trim() ? all.filter(r => S.favs.has(String(r.id)) || r.perso).length : 0;
-  return {res: cache ? all.filter(r => !S.favs.has(String(r.id)) && !r.perso) : all, cache};
+  let res = cache ? all.filter(r => !S.favs.has(String(r.id)) && !r.perso) : all;
+  // sans recherche : un ordre différent chaque jour, pour découvrir de nouvelles recettes
+  if (!S.q.trim() && S.filtre !== 'frigo' && S.filtre !== 'mini'){
+    const jour = new Date().toISOString().slice(0, 10), h = x => { let n = 2166136261; for (const c of jour + '|' + x) n = Math.imul(n ^ c.charCodeAt(0), 16777619); return n >>> 0; };
+    res = res.slice().sort((a, b) => h(a.id) - h(b.id));
+  }
+  return {res, cache};
 }
 const countHTML = (res, cache) => `${res.length} recette${res.length > 1 ? 's' : ''}${S.q ? ` pour « ${esc(S.q)} »` : ''}${S.filtre === 'mini' ? ' à 1 € ou moins par personne, de la moins chère à la plus chère' : ''}${cache ? ` à découvrir · <button class="btn link" data-act="go-favs" style="padding:0">⭐ ${cache} déjà dans Mes recettes</button>` : ''}`;
 function renderRecettes(){
@@ -422,6 +430,7 @@ function renderRecettes(){
     <form class="search" id="sform" role="search"><span aria-hidden="true">🔎</span>
       <input id="q" type="search" placeholder="Recette ou ingrédient (ex. poulet)" value="${esc(S.q)}" aria-label="Rechercher une recette" autocomplete="off" enterkeyhint="search">
       <button type="button" class="clear" data-act="clear" aria-label="Effacer la recherche"${S.q ? '' : ' hidden'}>×</button></form>
+    ${menuHTML()}
     <div class="chips" role="group" aria-label="Filtres">${FILTRES.map(([v, l]) => `<button class="chip" data-act="filtre" data-v="${esc(v)}" aria-pressed="${S.filtre === v}">${esc(l)}</button>`).join('')}</div>
     ${S.filtre === 'frigo' && !S.frigo.length ? `<div class="empty"><b>Ton frigo est vide</b>Coche ce que tu as dans l’onglet 🧊 Mon frigo et je te dis quoi cuisiner.<br><br><button class="btn" data-tab="frigo">Remplir mon frigo</button></div>` : `
     <p class="count" id="rcount">${countHTML(res, cache)}</p>
@@ -490,15 +499,19 @@ let ckOpen = false;
 const GOUTS = [['tout', '🍽️ Les deux'], ['sale', '🧂 Salé'], ['sucre', '🍫 Sucré']];
 const TYPES = [['tout', 'Tout'], ['Entrée', '🥗 Entrée'], ['Plat', '🍲 Plat'], ['Dessert', '🍰 Dessert'], ['Petit-déj', '🥞 Petit-déj'], ['Snack', '🥪 Snack']];
 const ckOk = r => (CK.gout === 'tout' || (CK.gout === 'sucre') === estSucre(r)) && (CK.type === 'tout' || r.cat === CK.type);
+function menuHTML(){
+  const lbl = [CK.gout !== 'tout' ? GOUTS.find(g => g[0] === CK.gout)[1] : '', CK.type !== 'tout' ? TYPES.find(t => t[0] === CK.type)[1] : ''].filter(Boolean).join(' · ') || '🍽️ Salé, sucré, entrée, plat, dessert…';
+  const actif = CK.gout !== 'tout' || CK.type !== 'tout';
+  return `<div class="ckm"><div class="ckline"><button class="ckbtn" data-act="ck-open" aria-expanded="${ckOpen}"><span class="ckl">${esc(lbl)}</span><span aria-hidden="true">${ckOpen ? '▴' : '▾'}</span></button>${actif ? `<button class="icon ckx" data-act="ck-reset" aria-label="Enlever ce choix">×</button>` : ''}</div>
+    ${ckOpen ? `<div class="ckpanel"><p class="eyebrow">J’ai envie de…</p><div class="chips">${GOUTS.map(([v, t]) => `<button class="chip" data-act="ck" data-k="gout" data-v="${v}" aria-pressed="${CK.gout === v}">${t}</button>`).join('')}</div>
+      <p class="eyebrow">Pour…</p><div class="chips">${TYPES.map(([v, t]) => `<button class="chip" data-act="ck" data-k="type" data-v="${v}" aria-pressed="${CK.type === v}">${t}</button>`).join('')}</div>
+      <button class="btn" data-act="ck-open">Voir les recettes</button></div>` : ''}</div>`;
+}
 function renderCuisiner(){
   const mine = S.frigo;
   const all = allRecipes().map(r => ({r, m: match(r)}));
   const nTot = all.filter(x => x.m.got && x.m.miss.length <= 2).length;
-  const lbl = [CK.gout !== 'tout' ? GOUTS.find(g => g[0] === CK.gout)[1] : '', CK.type !== 'tout' ? TYPES.find(t => t[0] === CK.type)[1] : ''].filter(Boolean).join(' · ') || '🍽️ Sucré ou salé, entrée, plat, dessert…';
-  const menu = `<div class="ckm"><button class="ckbtn" data-act="ck-open" aria-expanded="${ckOpen}">${esc(lbl)}<span aria-hidden="true">${ckOpen ? '▴' : '▾'}</span></button>
-    ${ckOpen ? `<div class="ckpanel"><p class="eyebrow">J’ai envie de…</p><div class="chips">${GOUTS.map(([v, t]) => `<button class="chip" data-act="ck" data-k="gout" data-v="${v}" aria-pressed="${CK.gout === v}">${t}</button>`).join('')}</div>
-      <p class="eyebrow">Pour…</p><div class="chips">${TYPES.map(([v, t]) => `<button class="chip" data-act="ck" data-k="type" data-v="${v}" aria-pressed="${CK.type === v}">${t}</button>`).join('')}</div>
-      <button class="btn" data-act="ck-open">Voir les recettes</button></div>` : ''}</div>`;
+  const menu = menuHTML();
   all.splice(0, all.length, ...all.filter(x => ckOk(x.r)));
   const can = all.filter(x => x.m.got && x.m.miss.length === 0).sort((a, b) => b.m.urg - a.m.urg || (a.r.temps || 99) - (b.r.temps || 99));
   const almost = all.filter(x => x.m.got && x.m.miss.length > 0 && x.m.miss.length <= 2).sort((a, b) => b.m.urg - a.m.urg || a.m.miss.length - b.m.miss.length || b.m.pct - a.m.pct);
@@ -514,16 +527,16 @@ function renderCuisiner(){
         <button class="btn light" data-tab-go="frigo">🧊 Modifier mon frigo</button>`}`;
 }
 function renderMoi(){
-  const favs = allRecipes().filter(r => S.favs.has(String(r.id)));
+  const favsAll = allRecipes().filter(r => S.favs.has(String(r.id))), favs = favsAll.filter(ckOk);
   const mes = mesPerso();
   app.innerHTML = `
     <div><p class="eyebrow">À toi</p><h1 class="title">Mes <span>recettes</span></h1></div>
-    <div class="seg" role="group" style="grid-template-columns:1fr 1fr 1fr"><button data-act="moitab" data-v="favs" aria-pressed="${S.moiTab === 'favs'}">⭐ Favoris (${favs.length})</button><button data-act="moitab" data-v="mes" aria-pressed="${S.moiTab === 'mes'}">✍️ Mes idées (${mes.length})</button><button data-act="moitab" data-v="hid" aria-pressed="${S.moiTab === 'hid'}">🙈 Masquées (${S.hidden.size})</button></div>
+    <div class="seg" role="group" style="grid-template-columns:1fr 1fr 1fr"><button data-act="moitab" data-v="favs" aria-pressed="${S.moiTab === 'favs'}">⭐ Favoris (${favsAll.length})</button><button data-act="moitab" data-v="mes" aria-pressed="${S.moiTab === 'mes'}">✍️ Mes idées (${mes.length})</button><button data-act="moitab" data-v="hid" aria-pressed="${S.moiTab === 'hid'}">🙈 Masquées (${S.hidden.size})</button></div>
     ${S.moiTab === 'hid'
       ? (S.hidden.size ? `<p class="count">Ces recettes n’apparaissent plus nulle part. Touche-en une puis « Ne plus la masquer » pour la récupérer.</p><div class="list">${allRecipesAll().filter(r => S.hidden.has(String(r.id))).map(cardHTML).join('')}</div><button class="btn light" data-act="unhide-all">Tout réafficher</button>`
         : `<div class="empty"><b>Aucune recette masquée</b>Une recette ne te plaît pas ? Glisse-la vers la gauche ← (ou ouvre-la et touche 🙈) : elle disparaît de la recherche et du frigo.</div>`)
       : S.moiTab === 'favs'
-      ? (favs.length ? `<div class="list">${favs.map(cardHTML).join('')}</div>` : `<div class="empty"><b>Pas encore de favoris</b>Glisse une recette vers la droite → (ou touche ⭐ dedans) pour la retrouver ici.</div>`)
+      ? (favsAll.length ? `${menuHTML()}${favs.length ? `<div class="list">${favs.map(cardHTML).join('')}</div>` : `<p class="count">Aucun favori dans ce choix. <button class="btn link" data-act="ck-reset">Tout afficher</button></p>`}` : `<div class="empty"><b>Pas encore de favoris</b>Glisse une recette vers la droite → (ou touche ⭐ dedans) pour la retrouver ici.</div>`)
       : `<div class="row"><button class="btn" data-act="add-idea" data-v="tiktok">🎬 Ajouter une idée TikTok</button><button class="btn light" data-act="add-idea" data-v="perso">✍️ Ma recette</button></div>
          ${mes.length ? `<div class="list">${mes.slice().reverse().map(r => cardHTML({...r, perso: true})).join('')}</div>` : `<div class="empty"><b>Garde tes idées ici</b>Une recette vue sur TikTok ? Dans TikTok, touche Partager → Copier le lien, puis colle-le ici avec le nom du plat.</div>`}`}`;
 }
@@ -825,7 +838,7 @@ document.addEventListener('click', e => {
   if (a === 'have'){ const k = b.dataset.k, i = S.frigo.findIndex(f => f.k === k); if (i >= 0) S.frigo.splice(i, 1); else S.frigo.push({k}); save(); refreshFrigo(); return; }
   if (a === 'unhave'){ S.frigo = S.frigo.filter(f => f.k !== b.dataset.k); save(); refreshFrigo(); return; }
   if (a === 'urg'){ const f = S.frigo.find(x => x.k === b.dataset.k); if (f){ f.urg = !f.urg; save(); refreshFrigo(); } return; }
-  if (a === 'vider-frigo'){ S.frigo = []; save(); render(); toast('Frigo vidé'); return; }
+  if (a === 'vider-frigo'){ ask('Vider tout ton frigo ?', `Les ${S.frigo.length} aliments seront retirés.`, '🗑 Vider').then(ok => { if (!ok) return; S.frigo = []; save(); render(); toast('Frigo vidé'); }); return; }
   if (a === 'ck-open'){ ckOpen = !ckOpen; render(); return; }
   if (a === 'ck'){ CK[b.dataset.k] = b.dataset.v; LS.set('ck', CK); render(); return; }
   if (a === 'ck-reset'){ CK.gout = 'tout'; CK.type = 'tout'; LS.set('ck', CK); render(); return; }
@@ -863,7 +876,7 @@ document.addEventListener('click', e => {
     });
     return;
   }
-  if (a === 'del-mine'){ const id = CUR.r.id; S.mes = S.mes.filter(m => m.id !== id); S.favs.delete(String(id)); save(); closeModal(); toast('Recette supprimée'); return; }
+  if (a === 'del-mine'){ const id = CUR.r.id, nom = CUR.r.nom; ask(`Supprimer « ${nom} » ?`, 'Ta recette sera effacée pour de bon.', '🗑 Supprimer').then(ok => { if (!ok) return; S.mes = S.mes.filter(m => m.id !== id); S.favs.delete(String(id)); save(); closeModal(); toast('Recette supprimée'); }); return; }
   // mes recettes
   if (a === 'moitab'){ S.moiTab = b.dataset.v; render(); return; }
   if (a === 'add-idea'){ openIdea(b.dataset.v); return; }
@@ -886,7 +899,7 @@ document.addEventListener('click', e => {
   if (a === 'share-list'){ shareList(); return; }
   if (a === 'import-list'){ importFromClipboard(); return; }
   if (a === 'clear-got'){ S.courses = S.courses.filter(c => !c.got); save(); render(); return; }
-  if (a === 'clear-all'){ S.courses = []; save(); render(); toast('Liste vidée'); return; }
+  if (a === 'clear-all'){ ask('Vider toute la liste de courses ?', `Les ${S.courses.length} articles seront retirés.`, '🗑 Vider').then(ok => { if (!ok) return; S.courses = []; save(); render(); toast('Liste vidée'); }); return; }
 });
 document.addEventListener('change', e => {
   const el = e.target;
