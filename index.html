@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cuisine MGM">
-<script>window.__APP_VER__="2026.12.07-0919";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>window.__APP_VER__="2026.12.07-0936";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -461,6 +461,7 @@ function renderCourses(){
   app.innerHTML = `
     <div><p class="eyebrow">Au magasin</p><h1 class="title">Ma liste de <span>courses</span></h1></div>
     <form class="search" id="cform"><span aria-hidden="true">➕</span><input id="c-new" placeholder="Ajouter un article (ex. lait)" aria-label="Ajouter un article" autocomplete="off" enterkeyhint="done"><button class="btn" type="submit" style="padding:9px 14px">Ajouter</button></form>
+    <div class="row">${list.some(c => !c.got) ? `<button class="btn" data-act="share-list" style="flex:1">📤 Envoyer la liste</button>` : ''}<button class="btn light" data-act="import-list" style="flex:1">📥 Liste reçue</button></div>
     ${list.length ? Object.entries(groups).map(([cat, items]) => `<section class="sec shop"><h2>${esc(cat)}</h2><ul>${items.map(c => `
       <li class="${c.got ? 'got' : ''}"><input type="checkbox" id="c-${c.id}" data-act="got" data-id="${c.id}" ${c.got ? 'checked' : ''}><label for="c-${c.id}" style="flex:1"><span>${esc(c.k && ING[c.k] ? ING[c.k].emo + ' ' : '')}${esc(c.nom)}</span>${c.pour ? `<br><small class="count">pour ${esc(c.pour)}</small>` : ''}</label><button class="clear" data-act="del-c" data-id="${c.id}" aria-label="Supprimer ${esc(c.nom)}">×</button></li>`).join('')}</ul></section>`).join('')
       + `<div class="row"><button class="btn light" data-act="clear-got">Retirer ce qui est coché</button><button class="btn light" data-act="clear-all">Tout vider</button></div>
@@ -568,6 +569,43 @@ function addTimer(min, l){
 
 /* ---------- ajouter une idée TikTok / une recette ---------- */
 let F = null;
+/* ---------- partager la liste de courses ---------- */
+const b64e = t => btoa(unescape(encodeURIComponent(t))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const b64d = t => decodeURIComponent(escape(atob(t.replace(/-/g, '+').replace(/_/g, '/'))));
+function listeLien(){
+  const items = S.courses.filter(c => !c.got).map(c => c.k ? [c.nom, c.k] : [c.nom]);
+  return location.origin + location.pathname + '?liste=' + b64e(JSON.stringify(items));
+}
+function listeTexte(){
+  const groups = {};
+  S.courses.filter(c => !c.got).forEach(c => { const cat = c.k && ING[c.k] ? ING[c.k].cat : 'Autres'; (groups[cat] = groups[cat] || []).push(c.nom); });
+  return '🛒 Liste de courses\n\n' + Object.entries(groups).map(([cat, n]) => cat + '\n' + n.map(x => '• ' + x).join('\n')).join('\n\n')
+    + '\n\n📲 Pour l’avoir dans Cuisine by MGM, ouvre ce lien (ou copie ce message puis « 📥 Liste reçue » dans l’appli) :\n' + listeLien();
+}
+async function shareList(){
+  const text = listeTexte();
+  if (navigator.share){ try { await navigator.share({title: 'Liste de courses', text}); return; } catch (e){ if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(text); toast('Liste copiée 📋 Colle-la dans un message'); } catch (_){ toast('Impossible de partager ici'); }
+}
+function importListe(code){
+  let items;
+  try { items = JSON.parse(b64d(code)); if (!Array.isArray(items)) throw 0; } catch (_){ toast('Ce lien de liste ne marche pas'); return; }
+  const have = new Set(S.courses.map(c => norm(c.nom)));
+  const nouveaux = items.filter(x => Array.isArray(x) && x[0] && !have.has(norm(String(x[0]))));
+  if (!nouveaux.length){ setTab('courses'); toast('Tu as déjà tous ces articles 👍'); return; }
+  ask(`Ajouter ${nouveaux.length} article${nouveaux.length > 1 ? 's' : ''} à ta liste de courses ?`, nouveaux.slice(0, 6).map(x => x[0]).join(', ') + (nouveaux.length > 6 ? '…' : ''), '🛒 Ajouter').then(ok => {
+    if (!ok) return;
+    nouveaux.forEach(([nom, k]) => S.courses.push({id: rid(), k: k && (ING[k] || EXT[k]) ? k : null, nom: String(nom).slice(0, 80)}));
+    save(); setTab('courses'); toast('Liste reçue ✅');
+  });
+}
+async function importFromClipboard(){
+  let t = '';
+  try { t = await navigator.clipboard.readText(); } catch (_){}
+  const m = String(t).match(/[?&]liste=([A-Za-z0-9_-]+)/);
+  if (m) return importListe(m[1]);
+  toast('Copie d’abord le message de la liste, puis réessaie');
+}
 function extractUrl(t){ const m = String(t || '').match(/https?:\/\/[^\s]+/); return m ? m[0] : ''; }
 function openIdea(kind, prefill){
   if (prefill && prefill.from){
@@ -760,6 +798,8 @@ document.addEventListener('click', e => {
   if (a === 'f-pers'){ syncIdea(); F.pers = Math.min(20, Math.max(1, F.pers + +b.dataset.v)); drawIdea(); return; }
   // courses
   if (a === 'del-c'){ S.courses = S.courses.filter(c => c.id !== b.dataset.id); save(); render(); return; }
+  if (a === 'share-list'){ shareList(); return; }
+  if (a === 'import-list'){ importFromClipboard(); return; }
   if (a === 'clear-got'){ S.courses = S.courses.filter(c => !c.got); save(); render(); return; }
   if (a === 'clear-all'){ S.courses = []; save(); render(); toast('Liste vidée'); return; }
 });
@@ -838,7 +878,9 @@ fetch('recettes.json?v=' + APP_VER).then(r => r.json()).then(d => {
   // partage depuis TikTok (Android) : l'appli s'ouvre avec le lien
   const p = new URLSearchParams(location.search), shared = extractUrl(p.get('url') || '') || extractUrl(p.get('text') || '');
   render(); drawTimers();
-  if (shared){ history.replaceState(null, '', location.pathname); setTab('moi'); openIdea('tiktok', {lien: shared, nom: (p.get('title') || '').slice(0, 70)}); }
+  const liste = p.get('liste') || ((shared.match(/[?&]liste=([A-Za-z0-9_-]+)/) || [])[1]);
+  if (liste){ history.replaceState(null, '', location.pathname); importListe(liste); }
+  else if (shared){ history.replaceState(null, '', location.pathname); setTab('moi'); openIdea('tiktok', {lien: shared, nom: (p.get('title') || '').slice(0, 70)}); }
 }).catch(() => { app.innerHTML = '<div class="empty"><b>Impossible de charger les recettes</b>Vérifie ta connexion la première fois que tu ouvres l’appli.</div>'; });
 
 /* ---------- mise à jour automatique ---------- */
