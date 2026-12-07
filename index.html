@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cuisine MGM">
-<script>window.__APP_VER__="2026.12.07-0850";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>window.__APP_VER__="2026.12.07-0853";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -486,7 +486,8 @@ function drawRecipe(){
       <div><p class="eyebrow">${esc(r.cat || '')}${(r.tags || []).includes('tiktok') ? ' · 🔥 Tendance TikTok' : ''}${r.lien ? ' · 🎬 Idée TikTok' : ''}</p><h1>${esc(r.nom)}</h1></div>
       ${CUR.base && CUR.base.var && CUR.base.var.length > 1 ? `<div class="seg" role="group" aria-label="Version de la recette" style="grid-template-columns:repeat(${CUR.base.var.length},1fr)">${CUR.base.var.map((v, i) => `<button data-act="var" data-v="${i}" aria-pressed="${CUR.v === i}">${esc(v.nom)}</button>`).join('')}</div>` : ''}
       ${r.lien ? `<a class="btn" style="text-align:center;text-decoration:none;background:#111;color:#fff" href="${esc(r.lien)}" target="_blank" rel="noopener">🎬 Revoir la vidéo</a>` : ''}
-      <div class="facts"><div class="fact"><b>${r.temps ? r.temps + ' min' : '—'}</b><span>Temps</span></div><div class="fact"><b>${r.cout ? EUR(r.cout * pers).replace(',00', '') : '—'}</b><span>Pour ${pers} pers.</span></div><div class="fact"><b>${esc(r.diff || '—')}</b><span>Niveau</span></div></div>
+      ${(() => { const f = [r.temps ? [r.temps + ' min', 'Temps'] : null, r.cout ? [EUR(r.cout * pers).replace(',00', ''), 'Pour ' + pers + ' pers.'] : null, r.diff ? [r.diff, 'Niveau'] : null].filter(Boolean);
+        return f.length ? `<div class="facts" style="grid-template-columns:repeat(${f.length},1fr)">${f.map(([v, t]) => `<div class="fact"><b>${esc(v)}</b><span>${esc(t)}</span></div>`).join('')}</div>` : ''; })()}
       ${r.desc ? `<p>${esc(r.desc)}</p>` : ''}
       <section class="sec">
         <div class="top" style="align-items:center"><h2>Ingrédients</h2>
@@ -547,7 +548,7 @@ let F = null;
 function extractUrl(t){ const m = String(t || '').match(/https?:\/\/[^\s]+/); return m ? m[0] : ''; }
 function openIdea(kind, prefill){
   const ex = prefill && prefill.id ? S.mes.find(m => m.id === prefill.id) : null;
-  F = ex ? {kind: ex.lien ? 'tiktok' : 'perso', id: ex.id, lien: ex.lien || '', nom: ex.nom, cat: ex.cat, temps: ex.temps || '', pers: ex.pers || 2, ings: ex.ing.map(i => ({k: i.k || null, t: i.t || null, q: i.q != null ? String(i.q).replace('.', ',') : '', u: i.u || ''})), etapes: (ex.etapes || []).join('\n'), emo: ex.emo}
+  F = ex ? {kind: ex.lien ? 'tiktok' : 'perso', id: ex.id, lien: ex.lien || '', nom: ex.nom, cat: ex.cat, temps: ex.temps || '', pers: ex.pers || 2, diff: ex.diff || '', ings: ex.ing.map(i => ({k: i.k || null, t: i.t || null, q: i.q != null ? String(i.q).replace('.', ',') : '', u: i.u || ''})), etapes: (ex.etapes || []).join('\n'), emo: ex.emo}
        : {kind, id: null, lien: (prefill && prefill.lien) || '', nom: (prefill && prefill.nom) || '', cat: 'Plat', temps: '', pers: 2, ings: [], etapes: '', emo: kind === 'tiktok' ? '🎬' : '🍽️'};
   drawIdea();
 }
@@ -562,8 +563,9 @@ function drawIdea(){
         <small>Dans TikTok : Partager → Copier le lien.</small></div>` : ''}
       <div class="field"><label for="f-nom">Nom du plat</label><input class="inp" id="f-nom" maxlength="70" placeholder="${tik ? 'ex. Pâtes crémeuses au poulet' : 'ex. Le gratin de mamie'}" value="${esc(F.nom)}"></div>
       <div class="row">
-        <div class="field" style="flex:1;min-width:140px"><label for="f-cat">Catégorie</label><select class="inp" id="f-cat">${['Plat', 'Entrée', 'Petit-déj', 'Snack', 'Dessert'].map(c => `<option${c === F.cat ? ' selected' : ''}>${c}</option>`).join('')}</select></div>
-        <div class="field" style="width:110px"><label for="f-temps">Temps (min)</label><input class="inp" id="f-temps" inputmode="numeric" maxlength="3" value="${esc(F.temps)}" placeholder="20"></div>
+        <div class="field" style="flex:1 1 100%"><label for="f-cat">Catégorie</label><select class="inp" id="f-cat">${['Plat', 'Entrée', 'Petit-déj', 'Snack', 'Dessert'].map(c => `<option${c === F.cat ? ' selected' : ''}>${c}</option>`).join('')}</select></div>
+        <div class="field" style="flex:1"><label for="f-diff">Niveau</label><select class="inp" id="f-diff">${['', 'Très facile', 'Facile', 'Moyen', 'Difficile'].map(c => `<option value="${c}"${c === (F.diff || '') ? ' selected' : ''}>${c || '—'}</option>`).join('')}</select></div>
+        <div class="field" style="flex:1"><label for="f-temps">Temps (min)</label><input class="inp" id="f-temps" inputmode="numeric" maxlength="3" value="${esc(F.temps)}" placeholder="20"></div>
       </div>
       <div class="field"><label>Pour combien de personnes ?</label>
         <div class="portions" style="align-self:flex-start"><button type="button" data-act="f-pers" data-v="-1" aria-label="Une personne de moins">−</button><b aria-live="polite">${F.pers}</b><button type="button" data-act="f-pers" data-v="1" aria-label="Une personne de plus">+</button><span class="count">pers.</span></div>
@@ -598,7 +600,7 @@ function syncIdea(){
   const g = id => document.getElementById(id);
   if (!g('f-nom')) return;
   if (g('f-lien')) F.lien = g('f-lien').value.trim();
-  F.nom = g('f-nom').value; F.cat = g('f-cat').value; F.temps = g('f-temps').value; F.etapes = g('f-etapes').value;
+  F.nom = g('f-nom').value; F.cat = g('f-cat').value; F.diff = g('f-diff').value; F.temps = g('f-temps').value; F.etapes = g('f-etapes').value;
   document.querySelectorAll('.qrows .qv').forEach(x => { F.ings[+x.dataset.i].q = x.value.trim(); });
   document.querySelectorAll('.qrows .qu').forEach(x => { F.ings[+x.dataset.i].u = x.value; });
 }
@@ -772,7 +774,7 @@ document.addEventListener('submit', e => {
     const t = parseInt(F.temps, 10);
     if (!F.ings.length && F.kind !== 'tiktok') return msg('Ajoute au moins un ingrédient.');
     const qnum = v => { const x = parseFloat(String(v).replace(',', '.')); return x > 0 ? x : null; };
-    const rec = {id: F.id || 'm-' + rid(), nom: F.nom.trim(), emo: F.emo || (F.kind === 'tiktok' ? '🎬' : '🍽️'), cat: F.cat, temps: t > 0 ? t : null, diff: null, cout: null, pers: F.pers,
+    const rec = {id: F.id || 'm-' + rid(), nom: F.nom.trim(), emo: F.emo || (F.kind === 'tiktok' ? '🎬' : '🍽️'), cat: F.cat, temps: t > 0 ? t : null, diff: F.diff || null, cout: null, pers: F.pers,
       tags: F.kind === 'tiktok' ? ['tiktok'] : [], ing: F.ings.map(i => { const q = qnum(i.q); return i.k ? {k: i.k, q, u: q ? i.u : ''} : {t: i.t, q, u: q ? i.u : ''}; }),
       etapes: F.etapes.split('\n').map(x => x.trim()).filter(Boolean), lien: F.kind === 'tiktok' ? F.lien : null};
     if (F.id){ const i = S.mes.findIndex(m => m.id === F.id); S.mes[i] = rec; } else S.mes.push(rec);
