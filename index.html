@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cuisine MGM">
-<script>window.__APP_VER__="2026.12.07-0132";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>window.__APP_VER__="2026.12.07-0135";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -56,6 +56,15 @@ h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance}
 .count{font-size:14px;color:var(--muted);margin:0}
 button,a,summary,.card{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .list{display:flex;flex-direction:column;gap:10px}
+#paysage{display:none}
+@media (orientation:landscape) and (max-height:500px){
+  #paysage{display:grid;place-items:center;position:fixed;inset:0;z-index:999;background:var(--bg);color:var(--ink);text-align:center}
+  #paysage div{display:flex;flex-direction:column;gap:6px;align-items:center}
+  #paysage .ph{font-size:56px;animation:tourne 1.6s ease-in-out infinite}
+  #paysage b{font-size:20px}#paysage span{color:var(--muted)}
+  body{overflow:hidden}
+}
+@keyframes tourne{0%,20%{transform:rotate(-90deg)}60%,100%{transform:rotate(0)}}
 .ckm{display:flex;flex-direction:column;gap:8px}
 .ckbtn{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:16px;padding:13px 16px;font-weight:800;font-size:15.5px;text-align:left}
 .ckbtn span{color:var(--accent);font-size:18px}
@@ -187,6 +196,7 @@ textarea.inp{min-height:90px;resize:vertical}
 <div id="timers" aria-live="polite"></div>
 <div id="modal"></div>
 <div id="toast" class="toast" hidden></div>
+<div id="paysage" aria-hidden="true"><div><div class="ph">📱</div><b>Remets ton téléphone droit</b><span>L’appli s’utilise à la verticale.</span></div></div>
 <div id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="ask-t"><div class="box"><p id="ask-t"></p><small id="ask-s"></small><div class="row"><button class="btn light" id="ask-no">Annuler</button><button class="btn" id="ask-yes">Oui</button></div></div></div>
 
 <script>
