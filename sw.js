@@ -1,5 +1,5 @@
 // Cuisine by MGM : page et recettes depuis le réseau d'abord (dernière version), sinon copie locale.
-const CACHE = 'mgm-cuisine-2026.12.07-0857';
+const CACHE = 'mgm-cuisine-2026.12.07-0902';
 const FILES = ['./', './index.html', './recettes.json', './aliments.json', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('mgm-cuisine-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });

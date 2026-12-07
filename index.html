@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cuisine MGM">
-<script>window.__APP_VER__="2026.12.07-0857";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>window.__APP_VER__="2026.12.07-0902";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -235,7 +235,19 @@ const save = () => { LS.set('frigo', S.frigo); LS.set('favs', [...S.favs]); LS.s
 const ingInfo = k => ING[k] || EXT[k] || (String(k).startsWith('u:') ? {nom: k.slice(2), emo: '🍽️'} : {nom: k, emo: ''});
 const ingName = k => ingInfo(k).nom;
 const ingEmo = k => ingInfo(k).emo || '';
-const allRecipesAll = () => [...S.mes.map(m => ({...m, perso: true})), ...RECIPES];
+// recettes de l'appli modifiées par moi (gardées dans S.mes avec « orig »)
+const ovrKey = (id, v) => String(id) + '|' + (v == null ? '' : v);
+const findOvr = (id, v) => S.mes.find(m => m.orig != null && ovrKey(m.orig, m.v) === ovrKey(id, v));
+function applyOvr(r, o){
+  const pick = x => ({temps: x.temps, diff: x.diff, pers: x.pers, ing: x.ing, etapes: x.etapes, modif: true});
+  if (r.var){
+    let ch = false; const vars = r.var.map((v, i) => { const x = o[ovrKey(r.id, i)]; if (!x) return v; ch = true; return {...v, ...pick(x)}; });
+    return ch ? {...r, var: vars, ...(o[ovrKey(r.id, 0)] ? pick(o[ovrKey(r.id, 0)]) : {}), modif: true} : r;
+  }
+  const x = o[ovrKey(r.id)]; return x ? {...r, nom: x.nom, cat: x.cat, ...pick(x)} : r;
+}
+const mesPerso = () => S.mes.filter(m => m.orig == null);
+const allRecipesAll = () => { const o = {}; S.mes.forEach(m => { if (m.orig != null) o[ovrKey(m.orig, m.v)] = m; }); return [...mesPerso().map(m => ({...m, perso: true})), ...RECIPES.map(r => applyOvr(r, o))]; };
 const allRecipes = () => allRecipesAll().filter(r => !S.hidden.has(String(r.id)));
 const byId = id => allRecipesAll().find(r => String(r.id) === String(id));
 // ce que j'ai, + l'équivalent pour les recettes (ex. tournedos → steak)
@@ -427,7 +439,7 @@ function renderCuisiner(){
 }
 function renderMoi(){
   const favs = allRecipes().filter(r => S.favs.has(String(r.id)));
-  const mes = S.mes;
+  const mes = mesPerso();
   app.innerHTML = `
     <div><p class="eyebrow">À toi</p><h1 class="title">Mes <span>recettes</span></h1></div>
     <div class="seg" role="group" style="grid-template-columns:1fr 1fr 1fr"><button data-act="moitab" data-v="favs" aria-pressed="${S.moiTab === 'favs'}">⭐ Favoris (${favs.length})</button><button data-act="moitab" data-v="mes" aria-pressed="${S.moiTab === 'mes'}">✍️ Mes idées (${mes.length})</button><button data-act="moitab" data-v="hid" aria-pressed="${S.moiTab === 'hid'}">🙈 Masquées (${S.hidden.size})</button></div>
@@ -462,7 +474,7 @@ function render(){
 }
 
 /* ---------- fiche recette ---------- */
-let CUR = null, wake = null;
+let CUR = null, wake = null, CUR_VAR_NOM = '';
 function fmtQ(q, u){
   if (q == null) return u || '';
   // poids et volumes : 1500 g · 1,5 kg (pas de fractions)
@@ -487,7 +499,7 @@ function drawRecipe(){
   const {r, pers, cook} = CUR, k = pers / (r.pers || pers), have = frigoSet(), m = match(r), fav = S.favs.has(String(r.id));
   modalEl.innerHTML = `<div class="overlay" data-act="bg"><div class="sheet${cook ? ' cook' : ''}" role="dialog" aria-modal="true" aria-label="${esc(r.nom)}">
     <div class="sh-top"><button class="icon" data-act="close" aria-label="Fermer">←</button>
-      <div class="row"><button class="icon" data-act="hide" aria-label="${S.hidden.has(String(r.id)) ? 'Ne plus masquer cette recette' : 'Masquer cette recette'}" title="Je n’aime pas">${S.hidden.has(String(r.id)) ? '👁️' : '🙈'}</button><button class="icon" data-act="fav" aria-pressed="${fav}" aria-label="${fav ? 'Retirer des favoris' : 'Ajouter aux favoris'}">${fav ? '⭐' : '☆'}</button>${r.perso ? `<button class="icon" data-act="edit-mine" aria-label="Modifier">✏️</button>` : ''}</div></div>
+      <div class="row"><button class="icon" data-act="hide" aria-label="${S.hidden.has(String(r.id)) ? 'Ne plus masquer cette recette' : 'Masquer cette recette'}" title="Je n’aime pas">${S.hidden.has(String(r.id)) ? '👁️' : '🙈'}</button><button class="icon" data-act="fav" aria-pressed="${fav}" aria-label="${fav ? 'Retirer des favoris' : 'Ajouter aux favoris'}">${fav ? '⭐' : '☆'}</button>${`<button class="icon" data-act="${r.perso ? 'edit-mine' : 'edit-orig'}" aria-label="Modifier la recette">✏️</button>`}</div></div>
     <div class="hero" aria-hidden="true">${esc(r.emo || '🍽️')}</div>
     <div class="sh-body">
       <div><p class="eyebrow">${esc(r.cat || '')}${(r.tags || []).includes('tiktok') ? ' · 🔥 Tendance TikTok' : ''}${r.lien ? ' · 🎬 Idée TikTok' : ''}</p><h1>${esc(r.nom)}</h1></div>
@@ -508,6 +520,7 @@ function drawRecipe(){
         ${cook ? '<p class="count">L’écran reste allumé. Touche une étape quand elle est faite.</p>' : ''}
         <ol class="steps">${r.etapes.map((s, i) => { const mm = s.match(/(\d+)\s*(?:à\s*\d+\s*)?min/); return `<li class="${CUR.done.has(i) ? 'done' : ''}" data-act="step" data-i="${i}"><div>${esc(s)}${mm ? `<br><button class="tbtn" data-act="timer" data-min="${mm[1]}" data-l="${esc(r.nom + ' · étape ' + (i + 1))}">⏱ Lancer ${mm[1]} min</button>` : ''}</div></li>`; }).join('')}</ol></section>` : ''}
       ${S.hidden.has(String(r.id)) ? `<p class="badge" style="align-self:flex-start">🙈 Recette masquée</p>` : ''}
+      ${!r.perso && CUR.base && findOvr(CUR.base.id, CUR.base.var ? CUR.v : null) ? `<p class="count" style="text-align:center">✏️ Tu as modifié cette recette. <button class="btn link" data-act="reset-orig">↩️ Remettre celle d’origine</button></p>` : ''}
       <div class="row" style="justify-content:center">${r.perso ? `<button class="btn link" data-act="del-mine">🗑 Supprimer cette recette</button>` : ''}<button class="btn link" data-act="hide">${S.hidden.has(String(r.id)) ? '👁️ Ne plus la masquer' : '🙈 Je n’aime pas : masquer'}</button></div>
       <p class="note">${r.perso ? (r.lien ? 'Idée enregistrée depuis TikTok.' : 'Ta recette.') : 'Recette de la collection Cuisine by MGM.'}</p>
     </div></div></div>`;
@@ -554,6 +567,12 @@ function addTimer(min, l){
 let F = null;
 function extractUrl(t){ const m = String(t || '').match(/https?:\/\/[^\s]+/); return m ? m[0] : ''; }
 function openIdea(kind, prefill){
+  if (prefill && prefill.from){
+    const r = prefill.from, ex = findOvr(prefill.orig, prefill.v);
+    F = {kind: 'perso', id: ex ? ex.id : null, orig: prefill.orig, v: prefill.v, lockNom: prefill.v != null, lien: '', nom: r.nom, cat: r.cat, temps: r.temps || '', pers: r.pers || 2, diff: r.diff || '', emo: r.emo,
+      ings: r.ing.map(i => ({k: i.k || null, t: i.t || null, q: i.q != null ? String(Math.round(i.q * 100) / 100).replace('.', ',') : '', u: i.u || ''})), etapes: (r.etapes || []).join('\n')};
+    drawIdea(); return;
+  }
   const ex = prefill && prefill.id ? S.mes.find(m => m.id === prefill.id) : null;
   F = ex ? {kind: ex.lien ? 'tiktok' : 'perso', id: ex.id, lien: ex.lien || '', nom: ex.nom, cat: ex.cat, temps: ex.temps || '', pers: ex.pers || 2, diff: ex.diff || '', ings: ex.ing.map(i => ({k: i.k || null, t: i.t || null, q: i.q != null ? String(i.q).replace('.', ',') : '', u: i.u || ''})), etapes: (ex.etapes || []).join('\n'), emo: ex.emo}
        : {kind, id: null, lien: (prefill && prefill.lien) || '', nom: (prefill && prefill.nom) || '', cat: 'Plat', temps: '', pers: 2, ings: [], etapes: '', emo: kind === 'tiktok' ? '🎬' : '🍽️'};
@@ -563,12 +582,13 @@ const UNITS = [['', 'pièce(s)'], ['g', 'g'], ['kg', 'kg'], ['ml', 'ml'], ['cl',
 function drawIdea(){
   const tik = F.kind === 'tiktok';
   modalEl.innerHTML = `<div class="overlay" data-act="bg"><div class="sheet" role="dialog" aria-modal="true">
-    <div class="sh-top"><button class="icon" data-act="close" aria-label="Fermer">×</button><b>${F.id ? 'Modifier' : tik ? 'Nouvelle idée TikTok' : 'Nouvelle recette'}</b><span style="width:42px"></span></div>
+    <div class="sh-top"><button class="icon" data-act="close" aria-label="Fermer">×</button><b>${F.orig != null ? 'Modifier la recette' : F.id ? 'Modifier' : tik ? 'Nouvelle idée TikTok' : 'Nouvelle recette'}</b><span style="width:42px"></span></div>
     <form class="sh-body" id="idea-form" autocomplete="off">
       ${tik ? `<div class="field"><label for="f-lien">Lien de la vidéo TikTok</label>
         <div class="row" style="flex-wrap:nowrap"><input class="inp" id="f-lien" inputmode="url" placeholder="https://vm.tiktok.com/…" value="${esc(F.lien)}"><button type="button" class="btn light" data-act="paste" style="white-space:nowrap">📋 Coller</button></div>
         <small>Dans TikTok : Partager → Copier le lien.</small></div>` : ''}
-      <div class="field"><label for="f-nom">Nom du plat</label><input class="inp" id="f-nom" maxlength="70" placeholder="${tik ? 'ex. Pâtes crémeuses au poulet' : 'ex. Le gratin de mamie'}" value="${esc(F.nom)}"></div>
+      ${F.orig != null ? `<p class="count">Tes changements remplacent la recette pour toi${F.lockNom ? ' (version « ' + esc(CUR_VAR_NOM) + ' »)' : ''}. Tu pourras toujours remettre celle d’origine.</p>` : ''}
+      <div class="field"${F.lockNom ? ' hidden' : ''}><label for="f-nom">Nom du plat</label><input class="inp" id="f-nom" maxlength="70" placeholder="${tik ? 'ex. Pâtes crémeuses au poulet' : 'ex. Le gratin de mamie'}" value="${esc(F.nom)}"></div>
       <div class="row">
         <div class="field" style="flex:1 1 100%"><label for="f-cat">Catégorie</label><select class="inp" id="f-cat">${['Plat', 'Entrée', 'Petit-déj', 'Snack', 'Dessert'].map(c => `<option${c === F.cat ? ' selected' : ''}>${c}</option>`).join('')}</select></div>
         <div class="field" style="flex:1"><label for="f-diff">Niveau</label><select class="inp" id="f-diff">${['', 'Très facile', 'Facile', 'Moyen', 'Difficile'].map(c => `<option value="${c}"${c === (F.diff || '') ? ' selected' : ''}>${c || '—'}</option>`).join('')}</select></div>
@@ -712,6 +732,15 @@ document.addEventListener('click', e => {
   }
   if (a === 'timer-stop'){ TIMERS = TIMERS.filter(t => t.id !== b.dataset.id); LS.set('timers', TIMERS); drawTimers(); return; }
   if (a === 'edit-mine'){ openIdea(null, {id: CUR.r.id}); return; }
+  if (a === 'edit-orig'){ const v = CUR.base.var ? CUR.v : null; CUR_VAR_NOM = CUR.r.varNom || ''; openIdea(null, {orig: CUR.base.id, v, from: CUR.r}); return; }
+  if (a === 'reset-orig'){
+    const id = CUR.base.id, v = CUR.base.var ? CUR.v : null;
+    ask('Remettre la recette d’origine ?', 'Tes changements sur cette recette seront effacés.', '↩️ Remettre').then(ok => {
+      if (!ok) return; const o = findOvr(id, v); S.mes = S.mes.filter(m => m !== o); save();
+      openRecipe(id); if (v != null){ CUR.v = v; CUR.r = withVar(CUR.base, v); drawRecipe(); } toast('Recette d’origine remise');
+    });
+    return;
+  }
   if (a === 'del-mine'){ const id = CUR.r.id; S.mes = S.mes.filter(m => m.id !== id); S.favs.delete(String(id)); save(); closeModal(); toast('Recette supprimée'); return; }
   // mes recettes
   if (a === 'moitab'){ S.moiTab = b.dataset.v; render(); return; }
@@ -784,6 +813,12 @@ document.addEventListener('submit', e => {
     const rec = {id: F.id || 'm-' + rid(), nom: F.nom.trim(), emo: F.emo || (F.kind === 'tiktok' ? '🎬' : '🍽️'), cat: F.cat, temps: t > 0 ? t : null, diff: F.diff || null, cout: null, pers: F.pers,
       tags: F.kind === 'tiktok' ? ['tiktok'] : [], ing: F.ings.map(i => { const q = qnum(i.q); return i.k ? {k: i.k, q, u: q ? i.u : ''} : {t: i.t, q, u: q ? i.u : ''}; }),
       etapes: F.etapes.split('\n').map(x => x.trim()).filter(Boolean), lien: F.kind === 'tiktok' ? F.lien : null};
+    if (F.orig != null){
+      const orig = F.orig, v = F.v; Object.assign(rec, {id: 'o-' + ovrKey(orig, v), orig, v, tags: [], lien: null});
+      S.mes = S.mes.filter(m => !(m.orig != null && ovrKey(m.orig, m.v) === ovrKey(orig, v))); S.mes.push(rec); save(); F = null;
+      openRecipe(orig); if (v != null){ CUR.v = v; CUR.r = withVar(CUR.base, v); drawRecipe(); }
+      toast('Recette modifiée ✏️'); return;
+    }
     if (F.id){ const i = S.mes.findIndex(m => m.id === F.id); S.mes[i] = rec; } else S.mes.push(rec);
     save(); const wasEdit = !!F.id; F = null; modalEl.innerHTML = '';
     S.tab = 'moi'; S.moiTab = 'mes'; document.querySelectorAll('.tabbar button').forEach(x => x.setAttribute('aria-current', x.dataset.tab === 'moi' ? 'page' : 'false'));
