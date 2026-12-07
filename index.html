@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cuisine MGM">
-<script>window.__APP_VER__="2026.12.07-0949";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>window.__APP_VER__="2026.12.07-1001";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -136,6 +136,11 @@ details.cat .pick{padding:6px 0 4px}
 .icon{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);font-size:20px;display:grid;place-items:center;line-height:1}
 .icon[aria-pressed="true"]{background:var(--warn-soft);border-color:var(--warn)}
 .hero{margin:0 14px;border-radius:22px;background:var(--accent-soft);display:grid;place-items:center;font-size:84px;height:150px}
+.hero.ph{height:230px;overflow:hidden;padding:0}.hero.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.phbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 18px 0;font-size:12px}
+.phbar .credit{color:var(--muted);text-decoration:none;font-size:11.5px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.phbtn{font-size:13px;padding:4px 2px;white-space:nowrap;cursor:pointer}
+.card .em.ph{overflow:hidden;padding:0}.card .em.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .sh-body{padding:14px 16px 0;display:flex;flex-direction:column;gap:14px}
 .sh-body h1{font-size:clamp(24px,7vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -217,6 +222,55 @@ const LS = {
   get(k, d){ try { const v = localStorage.getItem('cuisine:' + k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
   set(k, v){ try { localStorage.setItem('cuisine:' + k, JSON.stringify(v)); } catch(e){} },
 };
+/* ---------- photos des plats ----------
+   1) ta propre photo (gardée sur le téléphone)  2) sinon une photo libre de Wikipédia/Wikimedia Commons
+   que tu peux retirer si elle ne donne pas envie */
+let PHOTO_SRC = {}, WIKI = LS.get('wiki', {}), NOPHOTO = new Set(LS.get('nophoto', []));
+const myPhoto = id => { try { return localStorage.getItem('cuisine:photo:' + id); } catch(_){ return null; } };
+const photoOf = r => myPhoto(r.id) || (!NOPHOTO.has(String(r.id)) && WIKI[r.id] && WIKI[r.id].src) || null;
+async function loadWikiPhotos(){
+  const age = Date.now() - (LS.get('wikiT', 0) || 0);
+  const todo = Object.entries(PHOTO_SRC).filter(([id]) => !(id in WIKI));
+  if (!todo.length && age < 7 * 864e5) return;
+  const list = age >= 7 * 864e5 ? Object.entries(PHOTO_SRC) : todo;
+  const byLang = {};
+  list.forEach(([id, cands]) => cands.forEach(c => { const [lang, t] = c.split(':'); (byLang[lang] = byLang[lang] || new Set()).add(t); }));
+  const found = {};
+  for (const [lang, set] of Object.entries(byLang)){
+    const titles = [...set];
+    for (let i = 0; i < titles.length; i += 45){
+      const part = titles.slice(i, i + 45);
+      const u = `https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages|pageprops&ppprop=disambiguation&piprop=thumbnail|name&pithumbsize=720&pilicense=free&titles=` + encodeURIComponent(part.join('|'));
+      try {
+        const q = (await (await fetch(u)).json()).query || {}, step = {}, byTitle = {};
+        (q.normalized || []).concat(q.redirects || []).forEach(x => { step[x.from] = x.to; });
+        Object.values(q.pages || {}).forEach(pg => { if (pg.thumbnail && !(pg.pageprops && 'disambiguation' in pg.pageprops)) byTitle[pg.title] = {src: pg.thumbnail.source, file: pg.pageimage, lang}; });
+        part.forEach(t => { let x = t, n = 0; while (step[x] && n++ < 4) x = step[x]; if (byTitle[x]) found[lang + ':' + t] = byTitle[x]; });
+      } catch(_){ return; }
+    }
+  }
+  list.forEach(([id, cands]) => { const c = cands.find(x => found[x]); WIKI[id] = c ? found[c] : 0; });
+  LS.set('wiki', WIKI); LS.set('wikiT', Date.now());
+  if (!modalEl.innerHTML) render();
+}
+function resizePhoto(file){
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { const m = 900, k = Math.min(1, m / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.72)); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(); }; img.src = url;
+  });
+}
+async function creditFor(id){
+  const w = WIKI[id]; if (!w || !w.file) return '';
+  try {
+    const u = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=extmetadata&titles=' + encodeURIComponent('File:' + w.file);
+    const pg = Object.values(((await (await fetch(u)).json()).query || {}).pages || {})[0] || {}, md = ((pg.imageinfo || [])[0] || {}).extmetadata || {};
+    const txt = h => { const d = document.createElement('div'); d.innerHTML = h || ''; return d.textContent.trim(); };
+    return [txt(md.Artist && md.Artist.value).slice(0, 60), md.LicenseShortName && md.LicenseShortName.value].filter(Boolean).join(' · ');
+  } catch(_){ return ''; }
+}
 const EUR = n => new Intl.NumberFormat('fr-FR', {style: 'currency', currency: 'EUR'}).format(n);
 let toastT;
 function toast(m){ const t = document.getElementById('toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2600); }
@@ -346,7 +400,7 @@ function cardHTML(r){
   const badge = m && m.n ? (m.miss.length === 0 ? `<span class="badge ok">✓ Tu as tout</span>` : m.got ? `<span class="badge ${m.miss.length <= 2 ? 'mid' : ''}">Tu as ${m.got}/${m.n}</span>` : '') : '';
   const fav = S.favs.has(String(r.id)), hid = S.hidden.has(String(r.id));
   return `<div class="sw" data-id="${esc(r.id)}"><div class="bg" aria-hidden="true"><span class="l">${fav ? '☆ Retirer des favoris' : '⭐ Favori'}</span><span class="r">${hid ? '👁️ Réafficher' : '🙈 Masquer'}</span></div><button class="card" data-act="open" data-id="${esc(r.id)}">
-    <span class="em" aria-hidden="true">${esc(r.emo || '🍽️')}</span>
+    ${(() => { const ph = photoOf(r); return ph ? `<span class="em ph" aria-hidden="true"><img src="${esc(ph)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('ph');this.parentNode.textContent='${esc(r.emo || '🍽️')}'"></span>` : `<span class="em" aria-hidden="true">${esc(r.emo || '🍽️')}</span>`; })()}
     <span class="b"><span class="n">${esc(r.nom)}</span>
       <span class="m">${esc(meta(r) || r.cat || '')}</span>
       <span class="tags">${r.lien ? '<span class="badge tt">🎬 Idée TikTok</span>' : (r.tags || []).includes('tiktok') ? '<span class="badge tt">🔥 Tendance</span>' : ''}${r.perso && !r.lien ? '<span class="badge">✍️ Ma recette</span>' : ''}${S.favs.has(String(r.id)) ? '<span class="badge">⭐</span>' : ''}${badge}</span>
@@ -516,14 +570,19 @@ function fmtQ(q, u){
 function openRecipe(id){
   const r = byId(id); if (!r) return;
   CUR = {base: r, v: 0, r: withVar(r, 0), pers: r.pers || 2, cook: false, done: new Set()};
-  drawRecipe();
+  drawRecipe(); fillCredit(r.id);
 }
+function fillCredit(id){ if (!document.getElementById('credit')) return; creditFor(id).then(t => { const el = document.getElementById('credit'); if (el && t) el.textContent = '📷 ' + t + ' · Wikimedia Commons'; }); }
 function drawRecipe(){
   const {r, pers, cook} = CUR, k = pers / (r.pers || pers), have = frigoSet(), m = match(r), fav = S.favs.has(String(r.id));
   modalEl.innerHTML = `<div class="overlay" data-act="bg"><div class="sheet${cook ? ' cook' : ''}" role="dialog" aria-modal="true" aria-label="${esc(r.nom)}">
     <div class="sh-top"><button class="icon" data-act="close" aria-label="Fermer">←</button>
       <div class="row"><button class="icon" data-act="hide" aria-label="${S.hidden.has(String(r.id)) ? 'Ne plus masquer cette recette' : 'Masquer cette recette'}" title="Je n’aime pas">${S.hidden.has(String(r.id)) ? '👁️' : '🙈'}</button><button class="icon" data-act="fav" aria-pressed="${fav}" aria-label="${fav ? 'Retirer des favoris' : 'Ajouter aux favoris'}">${fav ? '⭐' : '☆'}</button>${`<button class="icon" data-act="${r.perso ? 'edit-mine' : 'edit-orig'}" aria-label="Modifier la recette">✏️</button>`}</div></div>
-    <div class="hero" aria-hidden="true">${esc(r.emo || '🍽️')}</div>
+    ${(() => { const mine = myPhoto(r.id), ph = photoOf(r), w = !mine && ph;
+      return (ph ? `<div class="hero ph"><img src="${esc(ph)}" alt="Photo : ${esc(r.nom)}" decoding="async"></div>` : `<div class="hero" aria-hidden="true">${esc(r.emo || '🍽️')}</div>`)
+        + `<div class="phbar">${w ? `<a class="credit" id="credit" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(WIKI[r.id].file)}" target="_blank" rel="noopener">📷 Wikimedia Commons</a>` : '<span></span>'}
+          <span class="row" style="gap:6px"><label class="btn link phbtn">📷 ${mine ? 'Changer ma photo' : 'Ma photo'}<input type="file" accept="image/*" id="ph-in" hidden></label>
+          ${mine ? `<button class="btn link phbtn" data-act="ph-del">🗑 Enlever</button>` : w ? `<button class="btn link phbtn" data-act="ph-no">🚫 Pas jolie</button>` : NOPHOTO.has(String(r.id)) && WIKI[r.id] ? `<button class="btn link phbtn" data-act="ph-back">↩️ Photo</button>` : ''}</span></div>`; })()}
     <div class="sh-body">
       <div><p class="eyebrow">${esc(r.cat || '')}${(r.tags || []).includes('tiktok') ? ' · 🔥 Tendance TikTok' : ''}${r.lien ? ' · 🎬 Idée TikTok' : ''}</p><h1>${esc(r.nom)}</h1></div>
       ${CUR.base && CUR.base.var && CUR.base.var.length > 1 ? `<div class="seg" role="group" aria-label="Version de la recette" style="grid-template-columns:repeat(${CUR.base.var.length},1fr)">${CUR.base.var.map((v, i) => `<button data-act="var" data-v="${i}" aria-pressed="${CUR.v === i}">${esc(v.nom)}</button>`).join('')}</div>` : ''}
@@ -820,6 +879,9 @@ document.addEventListener('click', e => {
   if (a === 'f-pers'){ syncIdea(); F.pers = Math.min(20, Math.max(1, F.pers + +b.dataset.v)); drawIdea(); return; }
   // courses
   if (a === 'del-c'){ S.courses = S.courses.filter(c => c.id !== b.dataset.id); save(); render(); return; }
+  if (a === 'ph-no'){ NOPHOTO.add(String(CUR.r.id)); LS.set('nophoto', [...NOPHOTO]); drawRecipe(); toast('Photo retirée. Ajoute la tienne quand tu cuisines 📷'); return; }
+  if (a === 'ph-back'){ NOPHOTO.delete(String(CUR.r.id)); LS.set('nophoto', [...NOPHOTO]); drawRecipe(); fillCredit(CUR.r.id); return; }
+  if (a === 'ph-del'){ try { localStorage.removeItem('cuisine:photo:' + CUR.r.id); } catch(_){} drawRecipe(); fillCredit(CUR.r.id); toast('Ta photo est enlevée'); return; }
   if (a === 'go-favs'){ S.moiTab = 'favs'; setTab('moi'); return; }
   if (a === 'share-list'){ shareList(); return; }
   if (a === 'import-list'){ importFromClipboard(); return; }
@@ -855,6 +917,14 @@ document.addEventListener('input', e => {
     document.getElementById('f-ingres').innerHTML = res.map(([k, v]) => `<button type="button" class="ing" data-act="f-add" data-k="${esc(k)}">${esc(v.emo)} ${esc(v.nom)}</button>`).join('')
       + (t.length >= 2 && !res.some(([k, v]) => norm(v.nom).startsWith(norm(t))) ? `<button type="button" class="ing" data-act="f-add" data-t="${esc(cap(t.slice(0, 40)))}">➕ Ajouter « ${esc(t.slice(0, 40))} »</button>` : '');
   }
+});
+document.addEventListener('change', async e => {
+  if (e.target.id !== 'ph-in' || !e.target.files[0] || !CUR) return;
+  try {
+    const data = await resizePhoto(e.target.files[0]);
+    try { localStorage.setItem('cuisine:photo:' + CUR.r.id, data); } catch(_){ toast('Plus de place pour les photos sur ce téléphone'); return; }
+    drawRecipe(); toast('Photo ajoutée 📷');
+  } catch(_){ toast('Impossible de lire cette photo'); }
 });
 document.addEventListener('submit', e => {
   const f = e.target;
@@ -896,6 +966,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && modalEl.in
 /* ---------- démarrage ---------- */
 window.__dbg = {get S(){ return S; }, get R(){ return RECIPES; }, match, searchRecipes};
 fetch('aliments.json?v=' + APP_VER).then(r => r.json()).then(a => { a.forEach(([nom, emo, cat, eq]) => { EXT['x:' + norm(nom).replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')] = {nom, emo, cat, eq}; }); if (S.tab === 'frigo' || S.tab === 'cuisiner') render(); }).catch(() => {});
+fetch('photos.json?v=' + APP_VER).then(r => r.json()).then(p => { PHOTO_SRC = p; loadWikiPhotos(); }).catch(() => {});
 fetch('recettes.json?v=' + APP_VER).then(r => r.json()).then(d => {
   ING = d.ingredients; BASE = new Set(d.base); RECIPES = d.recettes;
   // partage depuis TikTok (Android) : l'appli s'ouvre avec le lien
