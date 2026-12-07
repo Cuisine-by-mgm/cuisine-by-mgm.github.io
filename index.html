@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cuisine MGM">
-<script>window.__APP_VER__="2026.12.07-0941";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>window.__APP_VER__="2026.12.07-0949";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -353,8 +353,15 @@ function cardHTML(r){
       ${m && m.miss.length && m.miss.length <= 3 && m.got ? `<span class="miss">Il te manque : ${m.miss.map(k => esc(ingName(k).toLowerCase())).join(', ')}</span>` : ''}
     </span></button></div>`;
 }
+// pour découvrir : sans recherche, on n'affiche pas tes favoris ni tes propres recettes (ils sont dans Mes recettes)
+function recettesVisibles(){
+  const all = applyFilter(searchRecipes(S.q), S.filtre);
+  const cache = !S.q.trim() ? all.filter(r => S.favs.has(String(r.id)) || r.perso).length : 0;
+  return {res: cache ? all.filter(r => !S.favs.has(String(r.id)) && !r.perso) : all, cache};
+}
+const countHTML = (res, cache) => `${res.length} recette${res.length > 1 ? 's' : ''}${S.q ? ` pour « ${esc(S.q)} »` : ''}${S.filtre === 'mini' ? ' à 1 € ou moins par personne, de la moins chère à la plus chère' : ''}${cache ? ` à découvrir · <button class="btn link" data-act="go-favs" style="padding:0">⭐ ${cache} déjà dans Mes recettes</button>` : ''}`;
 function renderRecettes(){
-  const res = applyFilter(searchRecipes(S.q), S.filtre);
+  const {res, cache} = recettesVisibles();
   app.innerHTML = `
     <div class="top"><div><p class="eyebrow">Cuisine by MGM</p><h1 class="title">Qu’est-ce qu’on <span>mange</span> ?</h1></div>
       <button class="icon" data-act="theme" aria-label="Changer le thème">🌗</button></div>
@@ -363,7 +370,7 @@ function renderRecettes(){
       <button type="button" class="clear" data-act="clear" aria-label="Effacer la recherche"${S.q ? '' : ' hidden'}>×</button></form>
     <div class="chips" role="group" aria-label="Filtres">${FILTRES.map(([v, l]) => `<button class="chip" data-act="filtre" data-v="${esc(v)}" aria-pressed="${S.filtre === v}">${esc(l)}</button>`).join('')}</div>
     ${S.filtre === 'frigo' && !S.frigo.length ? `<div class="empty"><b>Ton frigo est vide</b>Coche ce que tu as dans l’onglet 🧊 Mon frigo et je te dis quoi cuisiner.<br><br><button class="btn" data-tab="frigo">Remplir mon frigo</button></div>` : `
-    <p class="count">${res.length} recette${res.length > 1 ? 's' : ''}${S.q ? ` pour « ${esc(S.q)} »` : ''}${S.filtre === 'mini' ? ' à 1 € ou moins par personne, de la moins chère à la plus chère' : ''}</p>
+    <p class="count" id="rcount">${countHTML(res, cache)}</p>
     ${res.length && !LS.get('swipeVu', false) ? `<p class="hint">💡 Glisse une recette → pour la mettre en ⭐ favori, ← pour la 🙈 masquer</p>` : ''}
     <div class="list" id="results">${res.length ? res.map(cardHTML).join('') : `<div class="empty"><b>Aucune recette trouvée</b>Essaie un autre mot, ou ajoute ta propre recette dans ⭐ Mes recettes.</div>`}</div>`}`;
 }
@@ -813,6 +820,7 @@ document.addEventListener('click', e => {
   if (a === 'f-pers'){ syncIdea(); F.pers = Math.min(20, Math.max(1, F.pers + +b.dataset.v)); drawIdea(); return; }
   // courses
   if (a === 'del-c'){ S.courses = S.courses.filter(c => c.id !== b.dataset.id); save(); render(); return; }
+  if (a === 'go-favs'){ S.moiTab = 'favs'; setTab('moi'); return; }
   if (a === 'share-list'){ shareList(); return; }
   if (a === 'import-list'){ importFromClipboard(); return; }
   if (a === 'clear-got'){ S.courses = S.courses.filter(c => !c.got); save(); render(); return; }
@@ -832,9 +840,9 @@ document.addEventListener('input', e => {
   if (el.id === 'q'){
     S.q = el.value; LS.set('q', S.q);
     const cb = document.querySelector('#sform .clear'); if (cb) cb.hidden = !S.q;
-    const res = applyFilter(searchRecipes(S.q), S.filtre), out = document.getElementById('results'), cnt = document.querySelector('.count');
+    const {res, cache} = recettesVisibles(), out = document.getElementById('results'), cnt = document.getElementById('rcount');
     if (out) out.innerHTML = res.length ? res.map(cardHTML).join('') : `<div class="empty"><b>Aucune recette trouvée</b>Essaie un autre mot, ou ajoute ta propre recette dans ⭐ Mes recettes.</div>`;
-    if (cnt) cnt.textContent = res.length + ' recette' + (res.length > 1 ? 's' : '') + (S.q ? ' pour « ' + S.q + ' »' : '');
+    if (cnt) cnt.innerHTML = countHTML(res, cache);
   }
   if (el.id === 'ing-q'){
     const have = frigoKeys(), t = el.value.trim(), res = ingSearch(t, new Set());
