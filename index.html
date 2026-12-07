@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cuisine MGM">
-<script>window.__APP_VER__="2026.12.07-0135";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>window.__APP_VER__="2026.12.07-0850";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -56,6 +56,11 @@ h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance}
 .count{font-size:14px;color:var(--muted);margin:0}
 button,a,summary,.card{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .list{display:flex;flex-direction:column;gap:10px}
+.qrows{list-style:none;margin:4px 0 6px;padding:0;display:flex;flex-direction:column;gap:8px}
+.qrows li{display:grid;grid-template-columns:1fr 62px 112px 34px;gap:6px;align-items:center;background:var(--surface);border-radius:14px;padding:6px 6px 6px 12px}
+.qrows .qn{font-weight:700;font-size:14.5px;line-height:1.25;overflow-wrap:anywhere}
+.qrows .inp{padding:9px 8px;font-size:16px;min-width:0}
+.qrows .x{width:34px;height:34px;border-radius:50%;border:0;background:var(--line);font-size:18px}
 #paysage{display:none}
 @media (orientation:landscape) and (max-height:500px){
   #paysage{display:grid;place-items:center;position:fixed;inset:0;z-index:999;background:var(--bg);color:var(--ink);text-align:center}
@@ -248,7 +253,8 @@ function match(r){
 }
 function match1(r){
   const have = frigoSet(), need = r.ing.filter(i => i.k && !BASE.has(i.k)).map(i => i.k);
-  const uniq = [...new Set(need)], got = uniq.filter(k => have.has(k)), miss = uniq.filter(k => !have.has(k));
+  const ok = k => have.has(k) || !!(EXT[k] && EXT[k].eq && have.has(EXT[k].eq));
+  const uniq = [...new Set(need)], got = uniq.filter(ok), miss = uniq.filter(k => !ok(k));
   const urg = new Set(S.frigo.filter(f => f.urg).flatMap(f => [f.k, (EXT[f.k] || {}).eq]).filter(Boolean));
   return {n: uniq.length, got: got.length, miss, pct: uniq.length ? got.length / uniq.length : 0, urg: got.filter(k => urg.has(k)).length};
 }
@@ -462,7 +468,7 @@ function fmtQ(q, u){
   const r = Math.round(q * 4) / 4, w = Math.floor(r), f = r - w;
   const fr = f === 0.25 ? '¼' : f === 0.5 ? '½' : f === 0.75 ? '¾' : '';
   let n = (w ? String(w) : (fr ? '' : '0')) + fr;
-  if (q >= 20) n = String(Math.round(q / 5) * 5);
+  if (q >= 20) n = Number.isInteger(q) ? String(q) : String(Math.round(q / 5) * 5);
   return (n + ' ' + (u || '')).trim();
 }
 function openRecipe(id){
@@ -485,7 +491,7 @@ function drawRecipe(){
       <section class="sec">
         <div class="top" style="align-items:center"><h2>Ingrédients</h2>
           <div class="portions"><button data-act="pers" data-v="-1" aria-label="Une personne de moins">−</button><b aria-live="polite">${pers}</b><button data-act="pers" data-v="1" aria-label="Une personne de plus">+</button><span class="count">pers.</span></div></div>
-        <ul class="ings">${r.ing.map(i => `<li>${i.k && !BASE.has(i.k) ? (have.has(i.k) ? '<span class="have" aria-label="Tu l’as">✓</span>' : '<span class="no" aria-hidden="true">·</span>') : '<span class="no" aria-hidden="true">·</span>'}<span>${esc(i.k ? ingName(i.k) : i.t)}</span><span class="q">${esc(i.q != null ? fmtQ(i.q * k, i.u) : (i.u || ''))}</span></li>`).join('')}</ul>
+        <ul class="ings">${r.ing.map(i => `<li>${i.k && !BASE.has(i.k) ? ((have.has(i.k) || (EXT[i.k] && have.has(EXT[i.k].eq))) ? '<span class="have" aria-label="Tu l’as">✓</span>' : '<span class="no" aria-hidden="true">·</span>') : '<span class="no" aria-hidden="true">·</span>'}<span>${esc(i.k ? ingName(i.k) : i.t)}</span><span class="q">${esc(i.q != null ? fmtQ(i.q * k, i.u) : (i.u || ''))}</span></li>`).join('')}</ul>
         ${S.frigo.length && m.n ? `<p class="count">${m.miss.length ? `Tu as ${m.got} ingrédient${m.got > 1 ? 's' : ''} sur ${m.n}.` : '✅ Tu as tout ce qu’il faut !'}</p>` : ''}
         ${m.miss.length ? `<button class="btn light" data-act="add-missing">🛒 Ajouter ${S.frigo.length ? 'ce qui manque' : 'les ingrédients'} aux courses</button>` : ''}
       </section>
@@ -541,10 +547,11 @@ let F = null;
 function extractUrl(t){ const m = String(t || '').match(/https?:\/\/[^\s]+/); return m ? m[0] : ''; }
 function openIdea(kind, prefill){
   const ex = prefill && prefill.id ? S.mes.find(m => m.id === prefill.id) : null;
-  F = ex ? {kind: ex.lien ? 'tiktok' : 'perso', id: ex.id, lien: ex.lien || '', nom: ex.nom, cat: ex.cat, temps: ex.temps || '', ings: ex.ing.filter(i => i.k).map(i => i.k), extra: ex.ing.filter(i => !i.k).map(i => i.t).join(', '), etapes: (ex.etapes || []).join('\n'), emo: ex.emo}
-       : {kind, id: null, lien: (prefill && prefill.lien) || '', nom: (prefill && prefill.nom) || '', cat: 'Plat', temps: '', ings: [], extra: '', etapes: '', emo: kind === 'tiktok' ? '🎬' : '🍽️'};
+  F = ex ? {kind: ex.lien ? 'tiktok' : 'perso', id: ex.id, lien: ex.lien || '', nom: ex.nom, cat: ex.cat, temps: ex.temps || '', pers: ex.pers || 2, ings: ex.ing.map(i => ({k: i.k || null, t: i.t || null, q: i.q != null ? String(i.q).replace('.', ',') : '', u: i.u || ''})), etapes: (ex.etapes || []).join('\n'), emo: ex.emo}
+       : {kind, id: null, lien: (prefill && prefill.lien) || '', nom: (prefill && prefill.nom) || '', cat: 'Plat', temps: '', pers: 2, ings: [], etapes: '', emo: kind === 'tiktok' ? '🎬' : '🍽️'};
   drawIdea();
 }
+const UNITS = [['', 'pièce(s)'], ['g', 'g'], ['kg', 'kg'], ['ml', 'ml'], ['cl', 'cl'], ['L', 'L'], ['c. à soupe', 'c. soupe'], ['c. à café', 'c. café'], ['tranches', 'tranche(s)'], ['gousses', 'gousse(s)'], ['boîte', 'boîte(s)'], ['sachet', 'sachet(s)'], ['pincée', 'pincée(s)'], ['verre', 'verre(s)']];
 function drawIdea(){
   const tik = F.kind === 'tiktok';
   modalEl.innerHTML = `<div class="overlay" data-act="bg"><div class="sheet" role="dialog" aria-modal="true">
@@ -556,12 +563,17 @@ function drawIdea(){
       <div class="field"><label for="f-nom">Nom du plat</label><input class="inp" id="f-nom" maxlength="70" placeholder="${tik ? 'ex. Pâtes crémeuses au poulet' : 'ex. Le gratin de mamie'}" value="${esc(F.nom)}"></div>
       <div class="row">
         <div class="field" style="flex:1;min-width:140px"><label for="f-cat">Catégorie</label><select class="inp" id="f-cat">${['Plat', 'Entrée', 'Petit-déj', 'Snack', 'Dessert'].map(c => `<option${c === F.cat ? ' selected' : ''}>${c}</option>`).join('')}</select></div>
-        <div class="field" style="width:120px"><label for="f-temps">Temps (min)</label><input class="inp" id="f-temps" inputmode="numeric" maxlength="3" value="${esc(F.temps)}" placeholder="20"></div>
+        <div class="field" style="width:110px"><label for="f-temps">Temps (min)</label><input class="inp" id="f-temps" inputmode="numeric" maxlength="3" value="${esc(F.temps)}" placeholder="20"></div>
       </div>
-      <div class="field"><label for="f-ingq">Ingrédients</label><small>Touche ceux de la recette : ça sert pour « Mon frigo » et la liste de courses.</small>
-        <div class="mine" id="f-chosen">${F.ings.map(k => `<span class="ing">${esc(ingEmo(k))} ${esc(ingName(k))}<button type="button" class="x" data-act="f-un" data-k="${esc(k)}" aria-label="Retirer ${esc(ingName(k))}">×</button></span>`).join('')}</div>
-        <input class="inp" id="f-ingq" type="search" placeholder="Chercher (ex. poulet, crème…)"><div class="pick" id="f-ingres"></div></div>
-      <div class="field"><label for="f-extra">Autres ingrédients (facultatif)</label><input class="inp" id="f-extra" placeholder="ex. sauce sriracha, graines de sésame" value="${esc(F.extra)}"></div>
+      <div class="field"><label>Pour combien de personnes ?</label>
+        <div class="portions" style="align-self:flex-start"><button type="button" data-act="f-pers" data-v="-1" aria-label="Une personne de moins">−</button><b aria-live="polite">${F.pers}</b><button type="button" data-act="f-pers" data-v="1" aria-label="Une personne de plus">+</button><span class="count">pers.</span></div>
+        <small>Les quantités ci-dessous sont pour ${F.pers} personne${F.pers > 1 ? 's' : ''}. Dans la recette, tu pourras changer le nombre et tout se recalcule.</small></div>
+      <div class="field"><label for="f-ingq">Ingrédients</label><small>Cherche et touche les ingrédients, puis mets la quantité si tu veux (facultatif).</small>
+        ${F.ings.length ? `<ul class="qrows">${F.ings.map((i, n) => `<li><span class="qn">${i.k ? esc(ingEmo(i.k)) + ' ' + esc(ingName(i.k)) : '🍽️ ' + esc(i.t)}</span>
+          <input class="inp qv" data-i="${n}" inputmode="decimal" maxlength="6" placeholder="Qté" value="${esc(i.q)}" aria-label="Quantité de ${esc(i.k ? ingName(i.k) : i.t)}">
+          <select class="inp qu" data-i="${n}" aria-label="Unité">${UNITS.map(([v, t]) => `<option value="${esc(v)}"${v === i.u ? ' selected' : ''}>${t}</option>`).join('')}${i.u && !UNITS.some(([v]) => v === i.u) ? `<option selected>${esc(i.u)}</option>` : ''}</select>
+          <button type="button" class="x" data-act="f-un" data-i="${n}" aria-label="Retirer">×</button></li>`).join('')}</ul>` : ''}
+        <input class="inp" id="f-ingq" type="search" placeholder="Chercher (ex. poulet, crème, sriracha…)"><div class="pick" id="f-ingres"></div></div>
       <div class="field"><label for="f-etapes">${tik ? 'Notes ou étapes (facultatif)' : 'Étapes'}</label><textarea class="inp" id="f-etapes" placeholder="Une étape par ligne. Mets « 10 min » pour avoir un minuteur.">${esc(F.etapes)}</textarea></div>
       <p class="msg" id="f-msg" role="status"></p>
       <button class="btn" type="submit">${F.id ? 'Enregistrer' : 'Ajouter à mes recettes'}</button>
@@ -579,14 +591,16 @@ function ingSearch(q, exclude){
   };
   Object.entries(ING).forEach(([k, v]) => consider(k, v));
   Object.entries(EXT).forEach(([k, v]) => consider(k, v));
-  return out.sort((a, b) => a[2] - b[2] || a[1].nom.length - b[1].nom.length).slice(0, 20).map(([k, v]) => [k, v]);
+  return out.sort((a, b) => a[2] - b[2] || (EXT[a[0]] ? 1 : 0) - (EXT[b[0]] ? 1 : 0) || a[1].nom.length - b[1].nom.length).slice(0, 20).map(([k, v]) => [k, v]);
 }
 const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
 function syncIdea(){
   const g = id => document.getElementById(id);
   if (!g('f-nom')) return;
   if (g('f-lien')) F.lien = g('f-lien').value.trim();
-  F.nom = g('f-nom').value; F.cat = g('f-cat').value; F.temps = g('f-temps').value; F.extra = g('f-extra').value; F.etapes = g('f-etapes').value;
+  F.nom = g('f-nom').value; F.cat = g('f-cat').value; F.temps = g('f-temps').value; F.etapes = g('f-etapes').value;
+  document.querySelectorAll('.qrows .qv').forEach(x => { F.ings[+x.dataset.i].q = x.value.trim(); });
+  document.querySelectorAll('.qrows .qu').forEach(x => { F.ings[+x.dataset.i].u = x.value; });
 }
 
 /* ---------- événements ---------- */
@@ -698,8 +712,11 @@ document.addEventListener('click', e => {
     else toast('Appuie longuement dans le champ puis « Coller ».');
     return;
   }
-  if (a === 'f-add'){ syncIdea(); if (!F.ings.includes(b.dataset.k)) F.ings.push(b.dataset.k); drawIdea(); const q = document.getElementById('f-ingq'); if (q) q.focus(); return; }
-  if (a === 'f-un'){ syncIdea(); F.ings = F.ings.filter(k => k !== b.dataset.k); drawIdea(); return; }
+  if (a === 'f-add'){ syncIdea(); const k = b.dataset.k, t = b.dataset.t;
+    if (k ? !F.ings.some(i => i.k === k) : !F.ings.some(i => i.t === t)) F.ings.push({k: k || null, t: t || null, q: '', u: k && /^(oeuf|pomme|banane|oignon|citron|avocat|tomate|carotte|courgette|poivron|aubergine)$/.test(k) ? '' : 'g'});
+    drawIdea(); const q = document.querySelectorAll('.qrows .qv'); if (q.length) q[q.length - 1].focus(); return; }
+  if (a === 'f-un'){ syncIdea(); F.ings.splice(+b.dataset.i, 1); drawIdea(); return; }
+  if (a === 'f-pers'){ syncIdea(); F.pers = Math.min(20, Math.max(1, F.pers + +b.dataset.v)); drawIdea(); return; }
   // courses
   if (a === 'del-c'){ S.courses = S.courses.filter(c => c.id !== b.dataset.id); save(); render(); return; }
   if (a === 'clear-got'){ S.courses = S.courses.filter(c => !c.got); save(); render(); return; }
@@ -730,7 +747,9 @@ document.addEventListener('input', e => {
       + (t.length >= 2 && !exact ? `<button class="ing" data-act="have" data-k="${esc('u:' + cap(t.slice(0, 40)))}" aria-pressed="${have.has('u:' + cap(t.slice(0, 40)))}">➕ Ajouter « ${esc(t.slice(0, 40))} »</button>` : '');
   }
   if (el.id === 'f-ingq'){
-    document.getElementById('f-ingres').innerHTML = ingSearch(el.value, new Set(F.ings)).map(([k, v]) => `<button type="button" class="ing" data-act="f-add" data-k="${esc(k)}">${esc(v.emo)} ${esc(v.nom)}</button>`).join('') || (el.value.trim().length >= 2 ? '<span class="count">Pas dans la liste : ajoute-le dans « Autres ingrédients ».</span>' : '');
+    const t = el.value.trim(), res = ingSearch(t, new Set(F.ings.map(i => i.k).filter(Boolean)));
+    document.getElementById('f-ingres').innerHTML = res.map(([k, v]) => `<button type="button" class="ing" data-act="f-add" data-k="${esc(k)}">${esc(v.emo)} ${esc(v.nom)}</button>`).join('')
+      + (t.length >= 2 && !res.some(([k, v]) => norm(v.nom).startsWith(norm(t))) ? `<button type="button" class="ing" data-act="f-add" data-t="${esc(cap(t.slice(0, 40)))}">➕ Ajouter « ${esc(t.slice(0, 40))} »</button>` : '');
   }
 });
 document.addEventListener('submit', e => {
@@ -751,10 +770,10 @@ document.addEventListener('submit', e => {
     if (F.kind === 'tiktok' && !F.lien) return msg('Colle le lien de la vidéo TikTok.');
     if (F.nom.trim().length < 2) return msg('Donne un nom au plat.');
     const t = parseInt(F.temps, 10);
-    const extra = F.extra.split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
-    if (!F.ings.length && !extra.length && F.kind !== 'tiktok') return msg('Ajoute au moins un ingrédient.');
-    const rec = {id: F.id || 'm-' + rid(), nom: F.nom.trim(), emo: F.emo || (F.kind === 'tiktok' ? '🎬' : '🍽️'), cat: F.cat, temps: t > 0 ? t : null, diff: null, cout: null, pers: 2,
-      tags: F.kind === 'tiktok' ? ['tiktok'] : [], ing: [...F.ings.map(k => ({k, q: null, u: ''})), ...extra.map(x => ({t: x, q: null, u: ''}))],
+    if (!F.ings.length && F.kind !== 'tiktok') return msg('Ajoute au moins un ingrédient.');
+    const qnum = v => { const x = parseFloat(String(v).replace(',', '.')); return x > 0 ? x : null; };
+    const rec = {id: F.id || 'm-' + rid(), nom: F.nom.trim(), emo: F.emo || (F.kind === 'tiktok' ? '🎬' : '🍽️'), cat: F.cat, temps: t > 0 ? t : null, diff: null, cout: null, pers: F.pers,
+      tags: F.kind === 'tiktok' ? ['tiktok'] : [], ing: F.ings.map(i => { const q = qnum(i.q); return i.k ? {k: i.k, q, u: q ? i.u : ''} : {t: i.t, q, u: q ? i.u : ''}; }),
       etapes: F.etapes.split('\n').map(x => x.trim()).filter(Boolean), lien: F.kind === 'tiktok' ? F.lien : null};
     if (F.id){ const i = S.mes.findIndex(m => m.id === F.id); S.mes[i] = rec; } else S.mes.push(rec);
     save(); const wasEdit = !!F.id; F = null; modalEl.innerHTML = '';
