@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cuisine MGM">
-<script>window.__APP_VER__="2026.12.07-0902";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>window.__APP_VER__="2026.12.07-0919";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -389,23 +389,26 @@ function frigoHTML(){ const RAW = frigoKeys();
   const almost = allRecipes().map(r => ({r, m: match(r)})).filter(x => x.m.got && x.m.miss.length > 0 && x.m.miss.length <= 2).sort((a, b) => a.m.miss.length - b.m.miss.length || b.m.pct - a.m.pct);
   return `
     <div><p class="eyebrow">Anti-gaspi</p><h1 class="title">Mon <span>frigo</span></h1></div>
+    <section class="sec" aria-labelledby="h-add">
+      <h2 id="h-add">Ajouter au frigo</h2>
+      <input class="inp" id="ing-q" type="search" placeholder="Chercher un aliment (ex. tournedos, comté…)" aria-label="Chercher un ingrédient" autocomplete="off">
+      <div class="pick" id="ing-res"></div>
+    </section>
+    <div id="peux"${mine.length ? '' : ' hidden'}>${mine.length ? `<button class="btn" style="width:100%" data-act="cook-frigo">🍳 ${can.length ? `Tu peux cuisiner ${can.length} recette${can.length > 1 ? 's' : ''}` : 'Voir ce que je peux cuisiner'}${almost.length ? ` (+${almost.length} presque)` : ''} →</button>` : ''}</div>
     <section class="sec" id="sec-mine" aria-labelledby="h-mine">
       <h2 id="h-mine">J’ai (${mine.length})</h2>
       ${mine.length ? `<div class="mine">${mine.map(f => `<span class="ing${f.urg ? ' urg' : ''}">${esc(ingEmo(f.k))} ${esc(ingName(f.k))}
           <button class="x" data-act="urg" data-k="${esc(f.k)}" aria-pressed="${!!f.urg}" aria-label="${f.urg ? 'Plus urgent' : 'À finir vite'} : ${esc(ingName(f.k))}" title="À finir vite">${f.urg ? '⏰' : '🕒'}</button>
           <button class="x" data-act="unhave" data-k="${esc(f.k)}" aria-label="Retirer ${esc(ingName(f.k))}">×</button></span>`).join('')}</div>
         <p class="count">Touche 🕒 sur ce qui doit être fini vite : ces recettes passent en premier.</p>
-        <div class="row"><button class="btn" data-act="cook-frigo">🍳 Ce que je peux cuisiner</button><button class="btn light" data-act="vider-frigo">Tout vider</button></div>`
-        : `<p class="count">Rien pour l’instant. Coche ce que tu as ci-dessous 👇</p>`}
+        <div class="row"><button class="btn light" data-act="vider-frigo">Tout vider</button></div>`
+        : `<p class="count">Rien pour l’instant. Cherche un aliment juste au-dessus, ou coche par rayon en dessous 👇</p>`}
     </section>
-    <section class="sec" aria-labelledby="h-add">
-      <h2 id="h-add">Ajouter au frigo</h2>
-      <input class="inp" id="ing-q" type="search" placeholder="Chercher un aliment (ex. tournedos, comté…)" aria-label="Chercher un ingrédient" autocomplete="off">
-      <div class="pick" id="ing-res"></div>
+    <section class="sec" aria-labelledby="h-ray">
+      <h2 id="h-ray">Ou coche par rayon</h2>
       ${Object.entries(cats).map(([cat, items]) => `<details class="cat" data-cat="${esc(cat)}"${OPEN_CATS.has(cat) ? ' open' : ''}><summary>${esc(cat)} <span class="count">${items.filter(([k]) => RAW.has(k)).length || ''}</span></summary>
         <div class="pick">${items.map(([k, v]) => `<button class="ing" data-act="have" data-k="${esc(k)}" aria-pressed="${RAW.has(k)}">${esc(v.emo)} ${esc(v.nom)}</button>`).join('')}</div></details>`).join('')}
-    </section>
-    <section class="sec" id="peux">${mine.length ? `<button class="btn" style="width:100%" data-act="cook-frigo">🍳 ${can.length ? `Tu peux cuisiner ${can.length} recette${can.length > 1 ? 's' : ''}` : 'Voir ce que je peux cuisiner'}${almost.length ? ` (+${almost.length} presque)` : ''} →</button>` : ''}</section>`;
+    </section>`;
 }
 const SUCRE_K = new Set(['sucre', 'chocolat', 'cacao', 'confiture', 'miel', 'vanille', 'fruits_rouges', 'banane']);
 const estSucre = r => r.cat === 'Dessert' || (r.tags || []).includes('sucré') || ((r.cat === 'Petit-déj' || r.cat === 'Snack') && r.ing.some(i => SUCRE_K.has(i.k) || SUCRE_K.has((EXT[i.k] || {}).eq)));
