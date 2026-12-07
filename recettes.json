@@ -439,6 +439,109 @@
 "nom": "Sel & poivre",
 "cat": "Épicerie",
 "emo": "🧂"
+},
+"boeuf_braiser": {
+"nom": "Bœuf à braiser (paleron, joue…)",
+"cat": "Viandes & poissons",
+"emo": "🥩"
+},
+"veau": {
+"nom": "Veau",
+"cat": "Viandes & poissons",
+"emo": "🥩"
+},
+"agneau": {
+"nom": "Agneau",
+"cat": "Viandes & poissons",
+"emo": "🍖"
+},
+"moules": {
+"nom": "Moules",
+"cat": "Viandes & poissons",
+"emo": "🦪"
+},
+"emmental": {
+"nom": "Emmental (tranches ou bloc)",
+"cat": "Frais",
+"emo": "🧀",
+"aussi": [
+"fromage_rape"
+]
+},
+"mascarpone": {
+"nom": "Mascarpone",
+"cat": "Frais",
+"emo": "🧀"
+},
+"haricots_verts": {
+"nom": "Haricots verts",
+"cat": "Légumes & fruits",
+"emo": "🫛"
+},
+"petits_pois": {
+"nom": "Petits pois",
+"cat": "Légumes & fruits",
+"emo": "🫛"
+},
+"endive": {
+"nom": "Endives",
+"cat": "Légumes & fruits",
+"emo": "🥬"
+},
+"navet": {
+"nom": "Navets",
+"cat": "Légumes & fruits",
+"emo": "🥔"
+},
+"thym": {
+"nom": "Thym / laurier",
+"cat": "Légumes & fruits",
+"emo": "🌿"
+},
+"pate_lasagne": {
+"nom": "Feuilles de lasagnes",
+"cat": "Féculents",
+"emo": "🍝"
+},
+"haricots_blancs": {
+"nom": "Haricots blancs",
+"cat": "Féculents",
+"emo": "🫘"
+},
+"vin_rouge": {
+"nom": "Vin rouge",
+"cat": "Épicerie",
+"emo": "🍷"
+},
+"vin_blanc": {
+"nom": "Vin blanc",
+"cat": "Épicerie",
+"emo": "🍷"
+},
+"biere": {
+"nom": "Bière",
+"cat": "Épicerie",
+"emo": "🍺"
+},
+"chapelure": {
+"nom": "Chapelure",
+"cat": "Épicerie",
+"emo": "🍞"
+},
+"biscuits": {
+"nom": "Biscuits (boudoirs, petits-beurre)",
+"cat": "Épicerie",
+"emo": "🍪"
+},
+"cafe": {
+"nom": "Café",
+"cat": "Épicerie",
+"emo": "☕"
+},
+"cacahuetes": {
+"nom": "Cacahuètes",
+"cat": "Épicerie",
+"emo": "🥜"
 }
 },
 "base": [
@@ -497,7 +600,95 @@
 "Hors du feu, mélange la crème, le jaune d’œuf et le fromage râpé.",
 "Égoutte les pâtes, ajoute les lardons et la sauce, mélange bien et poivre."
 ],
+"desc": "",
+"var": [
+{
+"nom": "⚡ Simple (à la crème)",
+"temps": 20,
+"diff": "Facile",
+"cout": 1.5,
+"ing": [
+{
+"k": "pates",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "lardons",
+"q": 150.0,
+"u": "g"
+},
+{
+"k": "creme",
+"q": 15.0,
+"u": "cl"
+},
+{
+"k": "oeuf",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "fromage_rape",
+"q": 40.0,
+"u": "g"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire les pâtes dans une grande casserole d’eau salée (8 à 10 min).",
+"Pendant ce temps, fais dorer les lardons à la poêle sans matière grasse, 5 min.",
+"Hors du feu, mélange la crème, le jaune d’œuf et le fromage râpé.",
+"Égoutte les pâtes, ajoute les lardons et la sauce, mélange bien et poivre."
+],
 "desc": ""
+},
+{
+"nom": "👨‍🍳 Travaillée (à l’italienne)",
+"temps": 20,
+"diff": "Moyen",
+"cout": 2.0,
+"ing": [
+{
+"k": "pates",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "lardons",
+"q": 150.0,
+"u": "g"
+},
+{
+"k": "oeuf",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "parmesan",
+"q": 60.0,
+"u": "g"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire les spaghetti dans l’eau salée et garde une tasse d’eau de cuisson.",
+"Fais dorer les lardons (ou de la pancetta / du guanciale) jusqu’à ce qu’ils soient croustillants.",
+"Fouette 1 œuf entier + 2 jaunes avec le parmesan râpé et beaucoup de poivre.",
+"Hors du feu, mets les pâtes égouttées dans la poêle des lardons, verse le mélange œuf-parmesan et 3 c. à soupe d’eau de cuisson.",
+"Mélange vite : la sauce doit devenir crémeuse sans cuire les œufs. Pas de crème !"
+],
+"desc": "La vraie version italienne, sans crème : œufs, parmesan et eau de cuisson."
+}
+]
 },
 {
 "id": 2,
@@ -683,13 +874,101 @@
 "nom": "Spaghetti bolognaise",
 "emo": "🍝",
 "cat": "Plat",
-"temps": 35,
+"temps": 25,
 "diff": "Facile",
-"cout": 2.2,
+"cout": 2.0,
 "pers": 2,
 "tags": [
 "pas cher"
 ],
+"ing": [
+{
+"k": "pates",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "boeuf_hache",
+"q": 250.0,
+"u": "g"
+},
+{
+"k": "sauce_tomate",
+"q": 40.0,
+"u": "cl"
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais revenir l’oignon dans l’huile, 3 min.",
+"Ajoute la viande et fais-la dorer en l’émiettant, 5 min.",
+"Ajoute la sauce tomate et laisse mijoter 10 min pendant que les pâtes cuisent."
+],
+"desc": "",
+"var": [
+{
+"nom": "⚡ Express",
+"temps": 25,
+"diff": "Facile",
+"cout": 2.0,
+"ing": [
+{
+"k": "pates",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "boeuf_hache",
+"q": 250.0,
+"u": "g"
+},
+{
+"k": "sauce_tomate",
+"q": 40.0,
+"u": "cl"
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais revenir l’oignon dans l’huile, 3 min.",
+"Ajoute la viande et fais-la dorer en l’émiettant, 5 min.",
+"Ajoute la sauce tomate et laisse mijoter 10 min pendant que les pâtes cuisent."
+],
+"desc": ""
+},
+{
+"nom": "👨‍🍳 Mijotée",
+"temps": 90,
+"diff": "Facile",
+"cout": 2.4,
 "ing": [
 {
 "k": "pates",
@@ -722,6 +1001,21 @@
 "u": "gousse"
 },
 {
+"k": "vin_rouge",
+"q": 10.0,
+"u": "cl"
+},
+{
+"k": "thym",
+"q": 1.0,
+"u": "branche"
+},
+{
+"k": "parmesan",
+"q": 30.0,
+"u": "g"
+},
+{
 "k": "huile",
 "q": null,
 "u": ""
@@ -733,12 +1027,15 @@
 }
 ],
 "etapes": [
-"Émince l’oignon, l’ail et râpe la carotte. Fais-les revenir 5 min dans l’huile.",
-"Ajoute la viande et fais-la dorer en l’émiettant, 5 min.",
-"Ajoute les tomates, sale, poivre et laisse mijoter 20 min à feu doux.",
-"Fais cuire les spaghetti et sers-les avec la sauce."
+"Hache finement l’oignon, la carotte et l’ail, fais-les fondre 8 min dans l’huile.",
+"Ajoute la viande et fais-la bien dorer.",
+"Verse le vin rouge et laisse-le s’évaporer.",
+"Ajoute les tomates, le thym, un verre d’eau, et laisse mijoter 1 h à feu très doux, à moitié couvert.",
+"Sers avec les spaghetti et du parmesan râpé."
 ],
-"desc": ""
+"desc": "Une longue cuisson pour une sauce bien plus riche."
+}
+]
 },
 {
 "id": 6,
@@ -1420,9 +1717,9 @@
 "nom": "Croque-monsieur",
 "emo": "🥪",
 "cat": "Plat",
-"temps": 15,
-"diff": "Facile",
-"cout": 1.0,
+"temps": 8,
+"diff": "Très facile",
+"cout": 0.8,
 "pers": 2,
 "tags": [
 "rapide",
@@ -1441,23 +1738,114 @@
 "u": "tranches"
 },
 {
+"k": "emmental",
+"q": 4.0,
+"u": "tranches"
+},
+{
+"k": "beurre",
+"q": 15.0,
+"u": "g"
+}
+],
+"etapes": [
+"Beurre légèrement l’extérieur des tranches de pain de mie (ou pas, si l’appareil n’accroche pas).",
+"Mets une tranche d’emmental, le jambon, une autre tranche d’emmental, puis referme.",
+"Passe 4 à 5 min à l’appareil à croque, jusqu’à ce que ce soit bien doré."
+],
+"desc": "",
+"var": [
+{
+"nom": "⚡ Simple",
+"temps": 8,
+"diff": "Très facile",
+"cout": 0.8,
+"ing": [
+{
+"k": "pain_mie",
+"q": 4.0,
+"u": "tranches"
+},
+{
+"k": "jambon",
+"q": 2.0,
+"u": "tranches"
+},
+{
+"k": "emmental",
+"q": 4.0,
+"u": "tranches"
+},
+{
+"k": "beurre",
+"q": 15.0,
+"u": "g"
+}
+],
+"etapes": [
+"Beurre légèrement l’extérieur des tranches de pain de mie (ou pas, si l’appareil n’accroche pas).",
+"Mets une tranche d’emmental, le jambon, une autre tranche d’emmental, puis referme.",
+"Passe 4 à 5 min à l’appareil à croque, jusqu’à ce que ce soit bien doré."
+],
+"desc": "Juste pain de mie, emmental, jambon, et l’appareil à croque."
+},
+{
+"nom": "👨‍🍳 Travaillé",
+"temps": 25,
+"diff": "Facile",
+"cout": 1.2,
+"ing": [
+{
+"k": "pain_mie",
+"q": 4.0,
+"u": "tranches"
+},
+{
+"k": "jambon",
+"q": 2.0,
+"u": "tranches"
+},
+{
+"k": "emmental",
+"q": 4.0,
+"u": "tranches"
+},
+{
 "k": "fromage_rape",
 "q": 60.0,
 "u": "g"
 },
 {
 "k": "beurre",
+"q": 35.0,
+"u": "g"
+},
+{
+"k": "farine",
 "q": 20.0,
 "u": "g"
+},
+{
+"k": "lait",
+"q": 20.0,
+"u": "cl"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
 }
 ],
 "etapes": [
-"Préchauffe le four à 200 °C (ou utilise un appareil à croque).",
-"Beurre les tranches de pain de mie.",
-"Garnis de jambon et de fromage, referme.",
-"Enfourne 10 min jusqu’à ce que ce soit doré."
+"Béchamel : fais fondre 20 g de beurre, ajoute la farine, mélange 1 min, puis verse le lait petit à petit en fouettant jusqu’à ce que ça épaississe (3 à 4 min). Sel, poivre, une pincée de muscade.",
+"Préchauffe le four à 210 °C (ou le gril).",
+"Monte les croques comme la version simple : pain de mie, emmental, jambon, emmental, pain de mie.",
+"Étale une bonne couche de béchamel sur le dessus et couvre d’emmental râpé.",
+"Enfourne 10 min, puis 2 min sous le gril pour que le dessus soit bien gratiné."
 ],
-"desc": ""
+"desc": "Le même intérieur, avec une béchamel et de l’emmental râpé gratiné par-dessus."
+}
+]
 },
 {
 "id": 19,
@@ -1516,7 +1904,7 @@
 "nom": "Burgers maison",
 "emo": "🍔",
 "cat": "Plat",
-"temps": 25,
+"temps": 20,
 "diff": "Facile",
 "cout": 2.5,
 "pers": 2,
@@ -1533,9 +1921,9 @@
 "u": "g"
 },
 {
-"k": "fromage_rape",
-"q": 40.0,
-"u": "g"
+"k": "emmental",
+"q": 2.0,
+"u": "tranches"
 },
 {
 "k": "tomate",
@@ -1546,11 +1934,6 @@
 "k": "salade",
 "q": 2.0,
 "u": "feuilles"
-},
-{
-"k": "oignon",
-"q": 1.0,
-"u": ""
 },
 {
 "k": "ketchup",
@@ -1564,12 +1947,143 @@
 }
 ],
 "etapes": [
-"Forme 2 steaks avec la viande, sale et poivre.",
-"Fais-les cuire 3 min de chaque côté à la poêle, ajoute le fromage à la fin.",
-"Toaste les pains coupés en deux.",
-"Monte : pain, sauce, salade, steak, tomate, oignon, pain."
+"Forme 2 steaks, sale et poivre.",
+"Cuis-les 3 min de chaque côté, pose le fromage dessus à la fin.",
+"Toaste les pains et monte : sauce, salade, steak, tomate."
+],
+"desc": "",
+"var": [
+{
+"nom": "⚡ Simple",
+"temps": 20,
+"diff": "Facile",
+"cout": 2.5,
+"ing": [
+{
+"k": "pain_burger",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "boeuf_hache",
+"q": 250.0,
+"u": "g"
+},
+{
+"k": "emmental",
+"q": 2.0,
+"u": "tranches"
+},
+{
+"k": "tomate",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "salade",
+"q": 2.0,
+"u": "feuilles"
+},
+{
+"k": "ketchup",
+"q": 2.0,
+"u": "c. à soupe"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Forme 2 steaks, sale et poivre.",
+"Cuis-les 3 min de chaque côté, pose le fromage dessus à la fin.",
+"Toaste les pains et monte : sauce, salade, steak, tomate."
 ],
 "desc": ""
+},
+{
+"nom": "👨‍🍳 Travaillé",
+"temps": 40,
+"diff": "Moyen",
+"cout": 3.2,
+"ing": [
+{
+"k": "pain_burger",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "boeuf_hache",
+"q": 300.0,
+"u": "g"
+},
+{
+"k": "emmental",
+"q": 2.0,
+"u": "tranches"
+},
+{
+"k": "lardons",
+"q": 80.0,
+"u": "g"
+},
+{
+"k": "oignon",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "tomate",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "salade",
+"q": 2.0,
+"u": "feuilles"
+},
+{
+"k": "mayonnaise",
+"q": 2.0,
+"u": "c. à soupe"
+},
+{
+"k": "ketchup",
+"q": 1.0,
+"u": "c. à soupe"
+},
+{
+"k": "moutarde",
+"q": 1.0,
+"u": "c. à café"
+},
+{
+"k": "sucre",
+"q": 1.0,
+"u": "c. à café"
+},
+{
+"k": "beurre",
+"q": 15.0,
+"u": "g"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Oignons confits : fais fondre les oignons émincés 15 min dans le beurre avec le sucre.",
+"Sauce : mayonnaise, ketchup, moutarde, un peu de cornichon haché si tu en as.",
+"Fais griller les lardons (ou du bacon).",
+"Forme des steaks un peu plus larges que le pain, saisis-les 2 à 3 min de chaque côté à feu vif, fromage dessus à la fin.",
+"Toaste les pains au beurre. Monte : sauce, salade, steak-fromage, bacon, oignons confits, tomate."
+],
+"desc": "Oignons confits, bacon et sauce maison."
+}
+]
 },
 {
 "id": 21,
@@ -4827,6 +5341,2622 @@
 "Mélange les flocons, les œufs, le lait, le fromage et l’oignon haché. Laisse gonfler 5 min.",
 "Forme des petites galettes et fais-les dorer à la poêle dans l’huile, 3 min de chaque côté.",
 "Sers avec une salade ou une sauce yaourt."
+],
+"desc": ""
+},
+{
+"id": 83,
+"nom": "Bœuf bourguignon",
+"emo": "🍷",
+"cat": "Plat",
+"temps": 180,
+"diff": "Moyen",
+"cout": 4.5,
+"pers": 4,
+"tags": [
+"four"
+],
+"ing": [
+{
+"k": "boeuf_braiser",
+"q": 1000.0,
+"u": "g"
+},
+{
+"k": "vin_rouge",
+"q": 75.0,
+"u": "cl"
+},
+{
+"k": "lardons",
+"q": 150.0,
+"u": "g"
+},
+{
+"k": "carotte",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "oignon",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "champignon",
+"q": 250.0,
+"u": "g"
+},
+{
+"k": "ail",
+"q": 2.0,
+"u": "gousses"
+},
+{
+"k": "farine",
+"q": 2.0,
+"u": "c. à soupe"
+},
+{
+"k": "thym",
+"q": 1.0,
+"u": "branche"
+},
+{
+"k": "bouillon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Coupe le bœuf en gros cubes (5 cm) et sèche-les avec du papier.",
+"Dans une cocotte, fais dorer la viande en plusieurs fois dans l’huile, 5 min par fournée, puis réserve-la.",
+"Fais revenir les lardons, les oignons émincés et les carottes en rondelles, 5 min.",
+"Remets la viande, saupoudre de farine et mélange 1 min.",
+"Verse le vin, ajoute l’ail, le thym, le cube de bouillon et de l’eau à hauteur. Porte à frémissement.",
+"Couvre et laisse mijoter à feu très doux 2 h 30 (ou 1 h en cocotte-minute).",
+"Fais dorer les champignons à la poêle et ajoute-les 15 min avant la fin. Sers avec des pâtes ou des pommes de terre."
+],
+"desc": "Encore meilleur réchauffé le lendemain."
+},
+{
+"id": 84,
+"nom": "Blanquette de veau",
+"emo": "🥘",
+"cat": "Plat",
+"temps": 120,
+"diff": "Moyen",
+"cout": 4.0,
+"pers": 4,
+"tags": [],
+"ing": [
+{
+"k": "veau",
+"q": 900.0,
+"u": "g"
+},
+{
+"k": "carotte",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "champignon",
+"q": 250.0,
+"u": "g"
+},
+{
+"k": "bouillon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "thym",
+"q": 1.0,
+"u": "branche"
+},
+{
+"k": "creme",
+"q": 20.0,
+"u": "cl"
+},
+{
+"k": "oeuf",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "beurre",
+"q": 40.0,
+"u": "g"
+},
+{
+"k": "farine",
+"q": 40.0,
+"u": "g"
+},
+{
+"k": "citron",
+"q": 0.5,
+"u": ""
+},
+{
+"k": "riz",
+"q": 300.0,
+"u": "g"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Mets le veau en morceaux dans une cocotte, couvre d’eau froide, porte à ébullition 2 min puis jette l’eau (ça enlève l’écume).",
+"Remets la viande avec les carottes, l’oignon, le thym et le bouillon, couvre d’eau et laisse cuire 1 h 30 à petit feu.",
+"Fais cuire le riz et poêle les champignons au beurre.",
+"Dans une casserole, fais fondre 40 g de beurre, ajoute la farine puis 50 cl du bouillon de cuisson en fouettant.",
+"Hors du feu, ajoute la crème, le jaune d’œuf et le jus de citron.",
+"Verse la sauce sur la viande et les champignons, réchauffe sans faire bouillir et sers avec le riz."
+],
+"desc": ""
+},
+{
+"id": 85,
+"nom": "Pot-au-feu",
+"emo": "🥕",
+"cat": "Plat",
+"temps": 210,
+"diff": "Facile",
+"cout": 3.5,
+"pers": 4,
+"tags": [],
+"ing": [
+{
+"k": "boeuf_braiser",
+"q": 1200.0,
+"u": "g"
+},
+{
+"k": "carotte",
+"q": 5.0,
+"u": ""
+},
+{
+"k": "navet",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "poireau",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "pomme_de_terre",
+"q": 6.0,
+"u": ""
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "thym",
+"q": 1.0,
+"u": "branche"
+},
+{
+"k": "bouillon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "moutarde",
+"q": 1.0,
+"u": "pot"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Mets la viande dans une grande marmite, couvre d’eau froide et porte à ébullition. Enlève l’écume.",
+"Ajoute l’oignon, le thym, le bouillon et du sel. Laisse cuire 2 h à petit feu.",
+"Ajoute les carottes, les navets et les poireaux coupés en gros morceaux, cuis 40 min.",
+"Ajoute les pommes de terre épluchées et cuis encore 25 min.",
+"Sers la viande et les légumes avec de la moutarde et du gros sel. Garde le bouillon pour une soupe."
+],
+"desc": ""
+},
+{
+"id": 86,
+"nom": "Coq au vin (version poulet)",
+"emo": "🍗",
+"cat": "Plat",
+"temps": 90,
+"diff": "Moyen",
+"cout": 3.5,
+"pers": 4,
+"tags": [],
+"ing": [
+{
+"k": "poulet",
+"q": 1200.0,
+"u": "g"
+},
+{
+"k": "vin_rouge",
+"q": 50.0,
+"u": "cl"
+},
+{
+"k": "lardons",
+"q": 150.0,
+"u": "g"
+},
+{
+"k": "champignon",
+"q": 250.0,
+"u": "g"
+},
+{
+"k": "carotte",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "oignon",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "ail",
+"q": 2.0,
+"u": "gousses"
+},
+{
+"k": "farine",
+"q": 1.0,
+"u": "c. à soupe"
+},
+{
+"k": "thym",
+"q": 1.0,
+"u": "branche"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais dorer les morceaux de poulet (des cuisses, c’est l’idéal) dans l’huile, 8 min, puis réserve.",
+"Fais revenir les lardons, les oignons et les carottes, 5 min.",
+"Remets le poulet, saupoudre de farine, mélange, puis verse le vin. Ajoute l’ail et le thym.",
+"Couvre et laisse mijoter 50 min à feu doux.",
+"Ajoute les champignons poêlés 10 min avant la fin. Sers avec des pâtes fraîches ou une purée."
+],
+"desc": ""
+},
+{
+"id": 87,
+"nom": "Poulet basquaise",
+"emo": "🫑",
+"cat": "Plat",
+"temps": 60,
+"diff": "Facile",
+"cout": 2.5,
+"pers": 4,
+"tags": [],
+"ing": [
+{
+"k": "poulet",
+"q": 1000.0,
+"u": "g"
+},
+{
+"k": "poivron",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "tomates_concassees",
+"q": 400.0,
+"u": "g"
+},
+{
+"k": "oignon",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "ail",
+"q": 2.0,
+"u": "gousses"
+},
+{
+"k": "chorizo",
+"q": 80.0,
+"u": "g"
+},
+{
+"k": "cumin",
+"q": 1.0,
+"u": "c. à café"
+},
+{
+"k": "riz",
+"q": 300.0,
+"u": "g"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais dorer les morceaux de poulet dans l’huile, 8 min, puis réserve.",
+"Fais revenir les oignons, les poivrons en lanières et le chorizo, 8 min.",
+"Ajoute l’ail, les tomates, le paprika et le poulet. Couvre et laisse cuire 35 min.",
+"Sers avec du riz."
+],
+"desc": ""
+},
+{
+"id": 88,
+"nom": "Poulet rôti et pommes de terre",
+"emo": "🍗",
+"cat": "Plat",
+"temps": 90,
+"diff": "Facile",
+"cout": 2.8,
+"pers": 4,
+"tags": [
+"four"
+],
+"ing": [
+{
+"k": "poulet",
+"q": 1500.0,
+"u": "g"
+},
+{
+"k": "pomme_de_terre",
+"q": 1000.0,
+"u": "g"
+},
+{
+"k": "ail",
+"q": 4.0,
+"u": "gousses"
+},
+{
+"k": "thym",
+"q": 2.0,
+"u": "branches"
+},
+{
+"k": "beurre",
+"q": 30.0,
+"u": "g"
+},
+{
+"k": "citron",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Préchauffe le four à 200 °C.",
+"Frotte le poulet entier avec le beurre, sel, poivre, et glisse le citron coupé et 2 gousses d’ail à l’intérieur.",
+"Mets les pommes de terre en quartiers autour avec l’huile, le thym et le reste de l’ail.",
+"Enfourne 1 h 15 en arrosant le poulet avec son jus toutes les 20 min.",
+"Laisse reposer 10 min sous du papier alu avant de découper."
+],
+"desc": ""
+},
+{
+"id": 89,
+"nom": "Lasagnes à la bolognaise",
+"emo": "🍝",
+"cat": "Plat",
+"temps": 90,
+"diff": "Moyen",
+"cout": 2.5,
+"pers": 6,
+"tags": [
+"four"
+],
+"ing": [
+{
+"k": "pate_lasagne",
+"q": 12.0,
+"u": "feuilles"
+},
+{
+"k": "boeuf_hache",
+"q": 500.0,
+"u": "g"
+},
+{
+"k": "tomates_concassees",
+"q": 800.0,
+"u": "g"
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "carotte",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "ail",
+"q": 2.0,
+"u": "gousses"
+},
+{
+"k": "lait",
+"q": 75.0,
+"u": "cl"
+},
+{
+"k": "beurre",
+"q": 60.0,
+"u": "g"
+},
+{
+"k": "farine",
+"q": 60.0,
+"u": "g"
+},
+{
+"k": "fromage_rape",
+"q": 120.0,
+"u": "g"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais revenir l’oignon, la carotte râpée et l’ail dans l’huile, 5 min. Ajoute la viande et fais-la dorer.",
+"Ajoute les tomates, sale, poivre et laisse mijoter 20 min.",
+"Béchamel : fais fondre le beurre, ajoute la farine, puis le lait petit à petit en fouettant jusqu’à ce que ça épaississe (5 min). Ajoute une pincée de muscade.",
+"Préchauffe le four à 180 °C. Dans un plat : un peu de sauce, des feuilles, de la bolognaise, de la béchamel. Recommence 3 fois.",
+"Finis par la béchamel et le fromage râpé. Enfourne 40 min."
+],
+"desc": ""
+},
+{
+"id": 90,
+"nom": "Moussaka",
+"emo": "🍆",
+"cat": "Plat",
+"temps": 90,
+"diff": "Moyen",
+"cout": 2.8,
+"pers": 4,
+"tags": [
+"four"
+],
+"ing": [
+{
+"k": "aubergine",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "boeuf_hache",
+"q": 400.0,
+"u": "g"
+},
+{
+"k": "tomates_concassees",
+"q": 400.0,
+"u": "g"
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "ail",
+"q": 2.0,
+"u": "gousses"
+},
+{
+"k": "cumin",
+"q": 1.0,
+"u": "c. à café"
+},
+{
+"k": "lait",
+"q": 50.0,
+"u": "cl"
+},
+{
+"k": "beurre",
+"q": 40.0,
+"u": "g"
+},
+{
+"k": "farine",
+"q": 40.0,
+"u": "g"
+},
+{
+"k": "fromage_rape",
+"q": 80.0,
+"u": "g"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Coupe les aubergines en tranches, badigeonne-les d’huile et fais-les rôtir 20 min au four à 200 °C.",
+"Fais revenir l’oignon, l’ail et la viande, ajoute les tomates et la cannelle ou le cumin. Laisse mijoter 15 min.",
+"Prépare une béchamel avec le beurre, la farine et le lait.",
+"Dans un plat : aubergines, viande, aubergines, puis béchamel et fromage.",
+"Enfourne 35 min à 180 °C."
+],
+"desc": ""
+},
+{
+"id": 91,
+"nom": "Endives au jambon",
+"emo": "🥬",
+"cat": "Plat",
+"temps": 60,
+"diff": "Facile",
+"cout": 2.0,
+"pers": 4,
+"tags": [
+"four"
+],
+"ing": [
+{
+"k": "endive",
+"q": 8.0,
+"u": ""
+},
+{
+"k": "jambon",
+"q": 8.0,
+"u": "tranches"
+},
+{
+"k": "lait",
+"q": 50.0,
+"u": "cl"
+},
+{
+"k": "beurre",
+"q": 40.0,
+"u": "g"
+},
+{
+"k": "farine",
+"q": 40.0,
+"u": "g"
+},
+{
+"k": "fromage_rape",
+"q": 100.0,
+"u": "g"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire les endives 20 min dans l’eau bouillante salée, puis presse-les bien pour enlever l’eau.",
+"Prépare une béchamel avec le beurre, la farine et le lait.",
+"Roule chaque endive dans une tranche de jambon et mets-les dans un plat.",
+"Nappe de béchamel, couvre de fromage et enfourne 25 min à 200 °C."
+],
+"desc": ""
+},
+{
+"id": 92,
+"nom": "Gratin de courgettes",
+"emo": "🥒",
+"cat": "Plat",
+"temps": 50,
+"diff": "Facile",
+"cout": 1.5,
+"pers": 4,
+"tags": [
+"four",
+"végé"
+],
+"ing": [
+{
+"k": "courgette",
+"q": 4.0,
+"u": ""
+},
+{
+"k": "oeuf",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "creme",
+"q": 20.0,
+"u": "cl"
+},
+{
+"k": "fromage_rape",
+"q": 100.0,
+"u": "g"
+},
+{
+"k": "ail",
+"q": 1.0,
+"u": "gousse"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Coupe les courgettes en rondelles et fais-les revenir 10 min à la poêle avec l’ail et l’huile.",
+"Mélange les œufs, la crème, la moitié du fromage, sel et poivre.",
+"Mets les courgettes dans un plat, verse le mélange et le reste du fromage.",
+"Enfourne 30 min à 180 °C."
+],
+"desc": ""
+},
+{
+"id": 93,
+"nom": "Gratin de chou-fleur",
+"emo": "🥦",
+"cat": "Plat",
+"temps": 50,
+"diff": "Facile",
+"cout": 1.4,
+"pers": 4,
+"tags": [
+"four",
+"végé"
+],
+"ing": [
+{
+"k": "chou_fleur",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "lait",
+"q": 50.0,
+"u": "cl"
+},
+{
+"k": "beurre",
+"q": 40.0,
+"u": "g"
+},
+{
+"k": "farine",
+"q": 40.0,
+"u": "g"
+},
+{
+"k": "fromage_rape",
+"q": 100.0,
+"u": "g"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire les bouquets de chou-fleur 10 min dans l’eau salée et égoutte-les bien.",
+"Prépare une béchamel avec le beurre, la farine et le lait.",
+"Mets le chou-fleur dans un plat, nappe de béchamel et couvre de fromage.",
+"Enfourne 25 min à 200 °C."
+],
+"desc": ""
+},
+{
+"id": 94,
+"nom": "Risotto aux champignons",
+"emo": "🍄",
+"cat": "Plat",
+"temps": 35,
+"diff": "Moyen",
+"cout": 2.0,
+"pers": 3,
+"tags": [
+"végé"
+],
+"ing": [
+{
+"k": "riz",
+"q": 250.0,
+"u": "g"
+},
+{
+"k": "champignon",
+"q": 300.0,
+"u": "g"
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "vin_blanc",
+"q": 10.0,
+"u": "cl"
+},
+{
+"k": "bouillon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "parmesan",
+"q": 60.0,
+"u": "g"
+},
+{
+"k": "beurre",
+"q": 30.0,
+"u": "g"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Prépare 1 L de bouillon chaud avec le cube.",
+"Fais revenir l’oignon dans l’huile, ajoute le riz (rond, type arborio) et remue 2 min jusqu’à ce qu’il devienne transparent.",
+"Verse le vin blanc et laisse-le s’évaporer.",
+"Ajoute le bouillon louche par louche, en remuant, en attendant qu’il soit absorbé à chaque fois (18 min).",
+"Pendant ce temps, fais dorer les champignons à la poêle.",
+"Hors du feu, ajoute le beurre, le parmesan et les champignons. Mélange et sers tout de suite."
+],
+"desc": ""
+},
+{
+"id": 95,
+"nom": "Moules-frites",
+"emo": "🦪",
+"cat": "Plat",
+"temps": 40,
+"diff": "Facile",
+"cout": 3.5,
+"pers": 2,
+"tags": [
+"four"
+],
+"ing": [
+{
+"k": "moules",
+"q": 1500.0,
+"u": "g"
+},
+{
+"k": "vin_blanc",
+"q": 15.0,
+"u": "cl"
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "ail",
+"q": 2.0,
+"u": "gousses"
+},
+{
+"k": "persil",
+"q": 1.0,
+"u": "bouquet"
+},
+{
+"k": "creme",
+"q": 10.0,
+"u": "cl"
+},
+{
+"k": "beurre",
+"q": 20.0,
+"u": "g"
+},
+{
+"k": "pomme_de_terre",
+"q": 800.0,
+"u": "g"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Frites au four : coupe les pommes de terre en bâtonnets, mélange avec l’huile et le sel, enfourne 35 min à 220 °C en les retournant à mi-cuisson.",
+"Rince les moules et jette celles qui sont cassées ou restent ouvertes.",
+"Dans une grande casserole, fais fondre le beurre avec l’oignon et l’ail, 3 min.",
+"Ajoute les moules et le vin blanc, couvre et cuis 6 min à feu vif en secouant la casserole.",
+"Ajoute la crème et le persil, mélange. Jette les moules restées fermées."
+],
+"desc": ""
+},
+{
+"id": 96,
+"nom": "Tajine de poulet citron-olives",
+"emo": "🫒",
+"cat": "Plat",
+"temps": 60,
+"diff": "Facile",
+"cout": 2.6,
+"pers": 4,
+"tags": [],
+"ing": [
+{
+"k": "poulet",
+"q": 1000.0,
+"u": "g"
+},
+{
+"k": "citron",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "olives",
+"q": 150.0,
+"u": "g"
+},
+{
+"k": "oignon",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "ail",
+"q": 2.0,
+"u": "gousses"
+},
+{
+"k": "cumin",
+"q": 2.0,
+"u": "c. à café"
+},
+{
+"k": "bouillon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "semoule",
+"q": 300.0,
+"u": "g"
+},
+{
+"k": "persil",
+"q": 1.0,
+"u": "bouquet"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais dorer le poulet dans l’huile avec les oignons émincés, 8 min.",
+"Ajoute l’ail, les épices (cumin, curcuma, gingembre si tu en as), le bouillon et 30 cl d’eau.",
+"Couvre et laisse mijoter 35 min.",
+"Ajoute les olives et le citron en quartiers, cuis encore 10 min.",
+"Sers avec la semoule et du persil."
+],
+"desc": ""
+},
+{
+"id": 97,
+"nom": "Couscous poulet-merguez",
+"emo": "🍲",
+"cat": "Plat",
+"temps": 75,
+"diff": "Moyen",
+"cout": 3.0,
+"pers": 4,
+"tags": [],
+"ing": [
+{
+"k": "poulet",
+"q": 600.0,
+"u": "g"
+},
+{
+"k": "saucisse",
+"q": 4.0,
+"u": "merguez"
+},
+{
+"k": "semoule",
+"q": 400.0,
+"u": "g"
+},
+{
+"k": "carotte",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "courgette",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "navet",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "pois_chiches",
+"q": 1.0,
+"u": "boîte"
+},
+{
+"k": "tomates_concassees",
+"q": 400.0,
+"u": "g"
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "cumin",
+"q": 2.0,
+"u": "c. à café"
+},
+{
+"k": "bouillon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais dorer le poulet et l’oignon dans une grande marmite, 8 min.",
+"Ajoute les tomates, les épices (ras el hanout si tu en as), le bouillon et 1,5 L d’eau. Cuis 20 min.",
+"Ajoute les carottes et les navets, cuis 15 min, puis les courgettes et les pois chiches, 15 min.",
+"Fais griller les merguez à la poêle.",
+"Prépare la semoule : même volume d’eau bouillante salée, couvre 5 min, ajoute un peu de beurre et égrène à la fourchette."
+],
+"desc": ""
+},
+{
+"id": 98,
+"nom": "Petit salé aux lentilles",
+"emo": "🫘",
+"cat": "Plat",
+"temps": 60,
+"diff": "Facile",
+"cout": 2.2,
+"pers": 4,
+"tags": [
+"pas cher"
+],
+"ing": [
+{
+"k": "lentilles",
+"q": 400.0,
+"u": "g"
+},
+{
+"k": "lardons",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "saucisse",
+"q": 4.0,
+"u": ""
+},
+{
+"k": "carotte",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "thym",
+"q": 1.0,
+"u": "branche"
+},
+{
+"k": "bouillon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais revenir les lardons et l’oignon dans une cocotte, 5 min.",
+"Ajoute les lentilles rincées, les carottes en rondelles, le thym, le bouillon et 1,2 L d’eau.",
+"Ajoute les saucisses et laisse cuire 40 min à couvert.",
+"Sale à la fin seulement (sinon les lentilles restent dures)."
+],
+"desc": ""
+},
+{
+"id": 99,
+"nom": "Cassoulet express",
+"emo": "🫘",
+"cat": "Plat",
+"temps": 50,
+"diff": "Facile",
+"cout": 2.5,
+"pers": 4,
+"tags": [
+"four"
+],
+"ing": [
+{
+"k": "haricots_blancs",
+"q": 2.0,
+"u": "boîtes"
+},
+{
+"k": "saucisse",
+"q": 4.0,
+"u": "saucisses de Toulouse"
+},
+{
+"k": "lardons",
+"q": 150.0,
+"u": "g"
+},
+{
+"k": "tomates_concassees",
+"q": 400.0,
+"u": "g"
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "ail",
+"q": 2.0,
+"u": "gousses"
+},
+{
+"k": "chapelure",
+"q": 3.0,
+"u": "c. à soupe"
+},
+{
+"k": "thym",
+"q": 1.0,
+"u": "branche"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais dorer les saucisses coupées en morceaux et les lardons, 8 min.",
+"Ajoute l’oignon, l’ail, les tomates et le thym, cuis 5 min.",
+"Ajoute les haricots égouttés et mélange.",
+"Verse dans un plat, couvre de chapelure et enfourne 25 min à 180 °C."
+],
+"desc": ""
+},
+{
+"id": 100,
+"nom": "Navarin d’agneau",
+"emo": "🍖",
+"cat": "Plat",
+"temps": 100,
+"diff": "Moyen",
+"cout": 4.5,
+"pers": 4,
+"tags": [],
+"ing": [
+{
+"k": "agneau",
+"q": 1000.0,
+"u": "g"
+},
+{
+"k": "carotte",
+"q": 4.0,
+"u": ""
+},
+{
+"k": "navet",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "petits_pois",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "pomme_de_terre",
+"q": 6.0,
+"u": ""
+},
+{
+"k": "oignon",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "ail",
+"q": 2.0,
+"u": "gousses"
+},
+{
+"k": "tomates_concassees",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "farine",
+"q": 1.0,
+"u": "c. à soupe"
+},
+{
+"k": "thym",
+"q": 1.0,
+"u": "branche"
+},
+{
+"k": "bouillon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais dorer l’agneau en morceaux (épaule ou collier) dans l’huile, puis ajoute les oignons.",
+"Saupoudre de farine, ajoute l’ail, les tomates, le thym, le bouillon et de l’eau à hauteur. Cuis 45 min à couvert.",
+"Ajoute les carottes, les navets et les pommes de terre, cuis 30 min.",
+"Ajoute les petits pois 10 min avant la fin."
+],
+"desc": ""
+},
+{
+"id": 101,
+"nom": "Carbonade flamande",
+"emo": "🍺",
+"cat": "Plat",
+"temps": 180,
+"diff": "Facile",
+"cout": 4.0,
+"pers": 4,
+"tags": [],
+"ing": [
+{
+"k": "boeuf_braiser",
+"q": 1000.0,
+"u": "g"
+},
+{
+"k": "biere",
+"q": 50.0,
+"u": "cl"
+},
+{
+"k": "oignon",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "pain",
+"q": 2.0,
+"u": "tranches"
+},
+{
+"k": "moutarde",
+"q": 2.0,
+"u": "c. à soupe"
+},
+{
+"k": "sucre",
+"q": 1.0,
+"u": "c. à soupe"
+},
+{
+"k": "thym",
+"q": 1.0,
+"u": "branche"
+},
+{
+"k": "beurre",
+"q": 30.0,
+"u": "g"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais dorer la viande en cubes dans le beurre, puis réserve.",
+"Fais fondre les oignons émincés 10 min avec le sucre.",
+"Remets la viande, verse la bière, ajoute le thym.",
+"Tartine le pain de moutarde et pose-le sur le dessus (il épaissit la sauce).",
+"Couvre et laisse mijoter 2 h 30 à feu très doux. Sers avec des frites."
+],
+"desc": ""
+},
+{
+"id": 102,
+"nom": "Bœuf sauté aux oignons (wok)",
+"emo": "🥢",
+"cat": "Plat",
+"temps": 25,
+"diff": "Facile",
+"cout": 3.0,
+"pers": 2,
+"tags": [
+"rapide"
+],
+"ing": [
+{
+"k": "steak",
+"q": 300.0,
+"u": "g"
+},
+{
+"k": "oignon",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "sauce_soja",
+"q": 3.0,
+"u": "c. à soupe"
+},
+{
+"k": "ail",
+"q": 1.0,
+"u": "gousse"
+},
+{
+"k": "sucre",
+"q": 1.0,
+"u": "c. à café"
+},
+{
+"k": "riz",
+"q": 150.0,
+"u": "g"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire le riz.",
+"Coupe le bœuf en fines lamelles et fais-le mariner 10 min dans la sauce soja, l’ail et le sucre.",
+"Fais sauter les oignons émincés à feu vif 3 min dans l’huile.",
+"Ajoute le bœuf et sa marinade, saisis 2 min à feu très vif. Sers aussitôt sur le riz."
+],
+"desc": ""
+},
+{
+"id": 103,
+"nom": "Poulet teriyaki",
+"emo": "🍱",
+"cat": "Plat",
+"temps": 25,
+"diff": "Facile",
+"cout": 2.2,
+"pers": 2,
+"tags": [
+"rapide"
+],
+"ing": [
+{
+"k": "poulet",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "sauce_soja",
+"q": 4.0,
+"u": "c. à soupe"
+},
+{
+"k": "miel",
+"q": 2.0,
+"u": "c. à soupe"
+},
+{
+"k": "ail",
+"q": 1.0,
+"u": "gousse"
+},
+{
+"k": "riz",
+"q": 150.0,
+"u": "g"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire le riz.",
+"Coupe le poulet en morceaux et fais-le dorer 6 min à la poêle dans l’huile.",
+"Ajoute la sauce soja, le miel, l’ail et 3 c. à soupe d’eau.",
+"Laisse réduire 3 min jusqu’à ce que la sauce nappe le poulet. Ajoute des graines de sésame si tu en as."
+],
+"desc": ""
+},
+{
+"id": 104,
+"nom": "Pad thaï au poulet",
+"emo": "🍜",
+"cat": "Plat",
+"temps": 30,
+"diff": "Moyen",
+"cout": 2.6,
+"pers": 2,
+"tags": [],
+"ing": [
+{
+"k": "nouilles",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "poulet",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "oeuf",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "cacahuetes",
+"q": 40.0,
+"u": "g"
+},
+{
+"k": "sauce_soja",
+"q": 3.0,
+"u": "c. à soupe"
+},
+{
+"k": "sucre",
+"q": 1.0,
+"u": "c. à soupe"
+},
+{
+"k": "citron",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "oignon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "ail",
+"q": 1.0,
+"u": "gousse"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais tremper ou cuire les nouilles de riz selon le paquet, égoutte.",
+"Fais sauter le poulet en lamelles avec l’oignon et l’ail, 5 min.",
+"Pousse sur le côté, brouille les œufs.",
+"Ajoute les nouilles, la sauce soja, le sucre et le jus d’un demi-citron. Mélange 2 min.",
+"Sers avec les cacahuètes concassées et un quartier de citron."
+],
+"desc": ""
+},
+{
+"id": 105,
+"nom": "French tacos maison",
+"emo": "🌮",
+"cat": "Plat",
+"temps": 30,
+"diff": "Facile",
+"cout": 2.5,
+"pers": 2,
+"tags": [
+"tiktok"
+],
+"ing": [
+{
+"k": "tortilla",
+"q": 2.0,
+"u": "grandes"
+},
+{
+"k": "poulet",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "pomme_de_terre",
+"q": 400.0,
+"u": "g"
+},
+{
+"k": "fromage_rape",
+"q": 80.0,
+"u": "g"
+},
+{
+"k": "creme",
+"q": 15.0,
+"u": "cl"
+},
+{
+"k": "mayonnaise",
+"q": 2.0,
+"u": "c. à soupe"
+},
+{
+"k": "ketchup",
+"q": 1.0,
+"u": "c. à soupe"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Frites au four : bâtonnets de pommes de terre, huile, sel, 30 min à 220 °C.",
+"Fais dorer le poulet en morceaux avec des épices (curry ou paprika), 8 min.",
+"Sauce fromagère : fais chauffer la crème avec la moitié du fromage jusqu’à ce que ça fonde.",
+"Sur chaque tortilla : sauce fromagère, poulet, frites, fromage, sauce mayo-ketchup.",
+"Plie en carré et fais dorer 2 min de chaque côté à la poêle (ou à l’appareil à panini)."
+],
+"desc": ""
+},
+{
+"id": 106,
+"nom": "Escalopes panées (milanaises)",
+"emo": "🍗",
+"cat": "Plat",
+"temps": 25,
+"diff": "Facile",
+"cout": 2.0,
+"pers": 2,
+"tags": [
+"rapide"
+],
+"ing": [
+{
+"k": "poulet",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "oeuf",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "farine",
+"q": 3.0,
+"u": "c. à soupe"
+},
+{
+"k": "chapelure",
+"q": 6.0,
+"u": "c. à soupe"
+},
+{
+"k": "parmesan",
+"q": 20.0,
+"u": "g"
+},
+{
+"k": "citron",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Aplatis les escalopes (poulet, dinde ou veau) entre deux feuilles de papier.",
+"Passe-les dans la farine, puis l’œuf battu, puis la chapelure mélangée au parmesan.",
+"Fais-les dorer 3 à 4 min de chaque côté dans l’huile chaude.",
+"Sers avec du citron, des pâtes ou une salade."
+],
+"desc": ""
+},
+{
+"id": 107,
+"nom": "Nuggets maison",
+"emo": "🍗",
+"cat": "Plat",
+"temps": 30,
+"diff": "Facile",
+"cout": 1.8,
+"pers": 3,
+"tags": [
+"four"
+],
+"ing": [
+{
+"k": "poulet",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "oeuf",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "farine",
+"q": 3.0,
+"u": "c. à soupe"
+},
+{
+"k": "chapelure",
+"q": 8.0,
+"u": "c. à soupe"
+},
+{
+"k": "cumin",
+"q": 1.0,
+"u": "c. à café"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Préchauffe le four à 210 °C.",
+"Coupe le poulet en morceaux, sale et poivre.",
+"Passe-les dans la farine, l’œuf battu puis la chapelure avec le paprika.",
+"Pose-les sur une plaque, arrose d’un filet d’huile et enfourne 18 min en les retournant à mi-cuisson."
+],
+"desc": ""
+},
+{
+"id": 108,
+"nom": "Kebab maison",
+"emo": "🥙",
+"cat": "Plat",
+"temps": 30,
+"diff": "Facile",
+"cout": 2.5,
+"pers": 2,
+"tags": [],
+"ing": [
+{
+"k": "poulet",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "pain",
+"q": 2.0,
+"u": "pitas ou naans"
+},
+{
+"k": "yaourt",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "ail",
+"q": 1.0,
+"u": "gousse"
+},
+{
+"k": "tomate",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "salade",
+"q": 2.0,
+"u": "feuilles"
+},
+{
+"k": "oignon",
+"q": 0.5,
+"u": ""
+},
+{
+"k": "cumin",
+"q": 2.0,
+"u": "c. à café"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Coupe le poulet en fines lamelles, mélange avec le cumin, le paprika, l’huile, le sel. Laisse 10 min.",
+"Sauce blanche : yaourt, ail râpé, sel, poivre (et un peu de mayo si tu veux).",
+"Fais dorer le poulet à feu vif 6 min.",
+"Garnis le pain chaud : salade, tomate, oignon, poulet, sauce blanche."
+],
+"desc": ""
+},
+{
+"id": 109,
+"nom": "Pâtes au saumon et à la crème",
+"emo": "🍝",
+"cat": "Plat",
+"temps": 20,
+"diff": "Facile",
+"cout": 2.8,
+"pers": 2,
+"tags": [
+"rapide"
+],
+"ing": [
+{
+"k": "pates",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "saumon",
+"q": 150.0,
+"u": "g"
+},
+{
+"k": "creme",
+"q": 20.0,
+"u": "cl"
+},
+{
+"k": "citron",
+"q": 0.5,
+"u": ""
+},
+{
+"k": "persil",
+"q": 1.0,
+"u": "pincée"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire les pâtes.",
+"Coupe le saumon (frais ou fumé) en dés.",
+"Fais chauffer la crème avec le zeste et un peu de jus de citron, ajoute le saumon 2 min (pour du fumé : hors du feu).",
+"Mélange avec les pâtes et le persil, poivre bien."
+],
+"desc": ""
+},
+{
+"id": 110,
+"nom": "Quiche saumon-épinards",
+"emo": "🥧",
+"cat": "Plat",
+"temps": 50,
+"diff": "Facile",
+"cout": 2.6,
+"pers": 4,
+"tags": [
+"four"
+],
+"ing": [
+{
+"k": "pate_brisee",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "saumon",
+"q": 150.0,
+"u": "g"
+},
+{
+"k": "epinard",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "oeuf",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "creme",
+"q": 20.0,
+"u": "cl"
+},
+{
+"k": "fromage_rape",
+"q": 50.0,
+"u": "g"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Préchauffe le four à 180 °C et étale la pâte dans un moule.",
+"Fais tomber les épinards 3 min à la poêle et presse-les.",
+"Répartis le saumon en dés et les épinards sur la pâte.",
+"Bats les œufs, la crème, le fromage, sel et poivre, verse sur la garniture.",
+"Enfourne 35 min."
+],
+"desc": ""
+},
+{
+"id": 111,
+"nom": "Cake salé jambon-olives",
+"emo": "🍞",
+"cat": "Snack",
+"temps": 55,
+"diff": "Facile",
+"cout": 1.2,
+"pers": 6,
+"tags": [
+"four"
+],
+"ing": [
+{
+"k": "farine",
+"q": 150.0,
+"u": "g"
+},
+{
+"k": "oeuf",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "lait",
+"q": 10.0,
+"u": "cl"
+},
+{
+"k": "huile",
+"q": 8.0,
+"u": "cl"
+},
+{
+"k": "levure",
+"q": 1.0,
+"u": "sachet"
+},
+{
+"k": "jambon",
+"q": 150.0,
+"u": "g"
+},
+{
+"k": "olives",
+"q": 100.0,
+"u": "g"
+},
+{
+"k": "fromage_rape",
+"q": 100.0,
+"u": "g"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Préchauffe le four à 180 °C.",
+"Mélange la farine et la levure, ajoute les œufs, puis le lait et l’huile.",
+"Ajoute le jambon en dés, les olives et le fromage.",
+"Verse dans un moule à cake beurré et enfourne 45 min (la lame d’un couteau doit ressortir sèche)."
+],
+"desc": ""
+},
+{
+"id": 112,
+"nom": "Salade César",
+"emo": "🥗",
+"cat": "Entrée",
+"temps": 25,
+"diff": "Facile",
+"cout": 2.5,
+"pers": 2,
+"tags": [
+"rapide"
+],
+"ing": [
+{
+"k": "salade",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "poulet",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "pain",
+"q": 2.0,
+"u": "tranches"
+},
+{
+"k": "parmesan",
+"q": 40.0,
+"u": "g"
+},
+{
+"k": "mayonnaise",
+"q": 3.0,
+"u": "c. à soupe"
+},
+{
+"k": "citron",
+"q": 0.5,
+"u": ""
+},
+{
+"k": "ail",
+"q": 1.0,
+"u": "gousse"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais dorer le poulet à la poêle, 10 min, puis coupe-le en lamelles.",
+"Coupe le pain en cubes et fais-les griller dans l’huile avec l’ail.",
+"Sauce : mayonnaise, jus de citron, parmesan râpé, poivre et un peu d’eau.",
+"Mélange la salade avec la sauce, ajoute le poulet, les croûtons et des copeaux de parmesan."
+],
+"desc": ""
+},
+{
+"id": 113,
+"nom": "Salade niçoise",
+"emo": "🥗",
+"cat": "Entrée",
+"temps": 25,
+"diff": "Facile",
+"cout": 2.0,
+"pers": 2,
+"tags": [],
+"ing": [
+{
+"k": "salade",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "thon",
+"q": 1.0,
+"u": "boîte"
+},
+{
+"k": "oeuf",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "tomate",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "haricots_verts",
+"q": 150.0,
+"u": "g"
+},
+{
+"k": "olives",
+"q": 10.0,
+"u": ""
+},
+{
+"k": "oignon",
+"q": 0.5,
+"u": ""
+},
+{
+"k": "vinaigre",
+"q": 1.0,
+"u": "c. à soupe"
+},
+{
+"k": "huile",
+"q": null,
+"u": ""
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire les œufs 9 min (durs) et les haricots verts 8 min dans l’eau salée, refroidis-les.",
+"Coupe les tomates et les œufs en quartiers.",
+"Vinaigrette : 1 c. à soupe de vinaigre, 3 d’huile, sel, poivre.",
+"Dispose la salade, les tomates, les haricots, le thon, les œufs, les olives et l’oignon. Arrose de vinaigrette."
+],
+"desc": ""
+},
+{
+"id": 114,
+"nom": "Velouté poireaux-pommes de terre",
+"emo": "🥣",
+"cat": "Entrée",
+"temps": 35,
+"diff": "Facile",
+"cout": 0.8,
+"pers": 4,
+"tags": [
+"végé",
+"pas cher",
+"prix mini"
+],
+"ing": [
+{
+"k": "poireau",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "pomme_de_terre",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "bouillon",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "creme",
+"q": 10.0,
+"u": "cl"
+},
+{
+"k": "beurre",
+"q": 20.0,
+"u": "g"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais fondre les poireaux émincés dans le beurre, 5 min.",
+"Ajoute les pommes de terre en cubes, le bouillon et 1 L d’eau.",
+"Laisse cuire 25 min puis mixe.",
+"Ajoute la crème, sale et poivre."
+],
+"desc": ""
+},
+{
+"id": 115,
+"nom": "Haricots verts sautés à l’ail",
+"emo": "🫛",
+"cat": "Entrée",
+"temps": 15,
+"diff": "Facile",
+"cout": 0.9,
+"pers": 2,
+"tags": [
+"végé",
+"rapide",
+"prix mini"
+],
+"ing": [
+{
+"k": "haricots_verts",
+"q": 300.0,
+"u": "g"
+},
+{
+"k": "ail",
+"q": 2.0,
+"u": "gousses"
+},
+{
+"k": "beurre",
+"q": 15.0,
+"u": "g"
+},
+{
+"k": "persil",
+"q": 1.0,
+"u": "pincée"
+},
+{
+"k": "sel",
+"q": null,
+"u": ""
+}
+],
+"etapes": [
+"Fais cuire les haricots verts 7 min dans l’eau bouillante salée, égoutte.",
+"Fais revenir l’ail haché dans le beurre 1 min, ajoute les haricots et fais-les sauter 3 min.",
+"Ajoute le persil, sale et poivre. Parfait avec une viande ou un poisson."
+],
+"desc": ""
+},
+{
+"id": 116,
+"nom": "Tarte aux pommes",
+"emo": "🥧",
+"cat": "Dessert",
+"temps": 50,
+"diff": "Facile",
+"cout": 0.8,
+"pers": 6,
+"tags": [
+"four",
+"pas cher"
+],
+"ing": [
+{
+"k": "pate_brisee",
+"q": 1.0,
+"u": ""
+},
+{
+"k": "pomme",
+"q": 5.0,
+"u": ""
+},
+{
+"k": "sucre",
+"q": 50.0,
+"u": "g"
+},
+{
+"k": "beurre",
+"q": 20.0,
+"u": "g"
+},
+{
+"k": "vanille",
+"q": 1.0,
+"u": "sachet"
+}
+],
+"etapes": [
+"Préchauffe le four à 190 °C et étale la pâte dans un moule.",
+"Épluche les pommes et coupe-les en fines lamelles.",
+"Dispose-les en rosace sur la pâte, saupoudre de sucre et de sucre vanillé, parsème de petits morceaux de beurre.",
+"Enfourne 35 min jusqu’à ce que les pommes soient dorées."
+],
+"desc": ""
+},
+{
+"id": 117,
+"nom": "Tiramisu classique",
+"emo": "☕",
+"cat": "Dessert",
+"temps": 25,
+"diff": "Moyen",
+"cout": 1.5,
+"pers": 6,
+"tags": [],
+"ing": [
+{
+"k": "mascarpone",
+"q": 250.0,
+"u": "g"
+},
+{
+"k": "oeuf",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "sucre",
+"q": 75.0,
+"u": "g"
+},
+{
+"k": "biscuits",
+"q": 24.0,
+"u": "boudoirs"
+},
+{
+"k": "cafe",
+"q": 30.0,
+"u": "cl"
+},
+{
+"k": "cacao",
+"q": 2.0,
+"u": "c. à soupe"
+}
+],
+"etapes": [
+"Sépare les blancs des jaunes. Fouette les jaunes avec le sucre jusqu’à ce que ça blanchisse, puis ajoute le mascarpone.",
+"Monte les blancs en neige ferme avec une pincée de sel et incorpore-les délicatement.",
+"Trempe rapidement les biscuits dans le café froid.",
+"Dans un plat : une couche de biscuits, une couche de crème, et recommence.",
+"Mets au frigo au moins 6 h. Saupoudre de cacao avant de servir."
+],
+"desc": ""
+},
+{
+"id": 118,
+"nom": "Crème brûlée",
+"emo": "🍮",
+"cat": "Dessert",
+"temps": 60,
+"diff": "Moyen",
+"cout": 1.2,
+"pers": 4,
+"tags": [
+"four"
+],
+"ing": [
+{
+"k": "creme",
+"q": 50.0,
+"u": "cl"
+},
+{
+"k": "oeuf",
+"q": 5.0,
+"u": "jaunes"
+},
+{
+"k": "sucre",
+"q": 80.0,
+"u": "g"
+},
+{
+"k": "vanille",
+"q": 1.0,
+"u": "sachet"
+}
+],
+"etapes": [
+"Préchauffe le four à 100 °C.",
+"Fouette les jaunes avec 60 g de sucre et la vanille, puis ajoute la crème.",
+"Verse dans des ramequins et enfourne 50 min (le centre doit encore trembler un peu).",
+"Laisse refroidir puis mets 3 h au frigo.",
+"Juste avant de servir, saupoudre de sucre et caramélise au chalumeau ou sous le gril du four, 2 min."
+],
+"desc": ""
+},
+{
+"id": 119,
+"nom": "Clafoutis aux cerises",
+"emo": "🍒",
+"cat": "Dessert",
+"temps": 50,
+"diff": "Facile",
+"cout": 1.0,
+"pers": 6,
+"tags": [
+"four"
+],
+"ing": [
+{
+"k": "fruits_rouges",
+"q": 500.0,
+"u": "g"
+},
+{
+"k": "oeuf",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "farine",
+"q": 80.0,
+"u": "g"
+},
+{
+"k": "sucre",
+"q": 80.0,
+"u": "g"
+},
+{
+"k": "lait",
+"q": 30.0,
+"u": "cl"
+},
+{
+"k": "beurre",
+"q": 20.0,
+"u": "g"
+}
+],
+"etapes": [
+"Préchauffe le four à 180 °C et beurre un plat.",
+"Fouette les œufs et le sucre, ajoute la farine puis le lait.",
+"Mets les cerises (ou d’autres fruits) dans le plat et verse la pâte.",
+"Enfourne 35 min. Mange tiède ou froid."
+],
+"desc": ""
+},
+{
+"id": 120,
+"nom": "Brownie",
+"emo": "🍫",
+"cat": "Dessert",
+"temps": 40,
+"diff": "Facile",
+"cout": 0.7,
+"pers": 8,
+"tags": [
+"four"
+],
+"ing": [
+{
+"k": "chocolat",
+"q": 200.0,
+"u": "g"
+},
+{
+"k": "beurre",
+"q": 150.0,
+"u": "g"
+},
+{
+"k": "sucre",
+"q": 150.0,
+"u": "g"
+},
+{
+"k": "oeuf",
+"q": 3.0,
+"u": ""
+},
+{
+"k": "farine",
+"q": 70.0,
+"u": "g"
+},
+{
+"k": "cacahuetes",
+"q": 50.0,
+"u": "g"
+}
+],
+"etapes": [
+"Préchauffe le four à 180 °C.",
+"Fais fondre le chocolat et le beurre ensemble.",
+"Ajoute le sucre, puis les œufs un par un, puis la farine.",
+"Ajoute les noix ou les cacahuètes concassées.",
+"Verse dans un moule carré et enfourne 20 min : le centre doit rester fondant."
+],
+"desc": ""
+},
+{
+"id": 121,
+"nom": "Panna cotta aux fruits rouges",
+"emo": "🍓",
+"cat": "Dessert",
+"temps": 20,
+"diff": "Facile",
+"cout": 1.2,
+"pers": 4,
+"tags": [],
+"ing": [
+{
+"k": "creme",
+"q": 50.0,
+"u": "cl"
+},
+{
+"k": "sucre",
+"q": 50.0,
+"u": "g"
+},
+{
+"k": "vanille",
+"q": 1.0,
+"u": "sachet"
+},
+{
+"k": "fruits_rouges",
+"q": 200.0,
+"u": "g"
+}
+],
+"etapes": [
+"Fais tremper 3 feuilles de gélatine dans l’eau froide (ou utilise 2 g d’agar-agar).",
+"Fais chauffer la crème avec le sucre et la vanille sans faire bouillir.",
+"Hors du feu, ajoute la gélatine essorée et mélange.",
+"Verse dans des verres et mets au frigo 4 h.",
+"Mixe les fruits rouges avec un peu de sucre pour le coulis et verse-le dessus."
+],
+"desc": ""
+},
+{
+"id": 122,
+"nom": "Gaufres",
+"emo": "🧇",
+"cat": "Petit-déj",
+"temps": 30,
+"diff": "Facile",
+"cout": 0.4,
+"pers": 4,
+"tags": [
+"pas cher",
+"prix mini"
+],
+"ing": [
+{
+"k": "farine",
+"q": 250.0,
+"u": "g"
+},
+{
+"k": "oeuf",
+"q": 2.0,
+"u": ""
+},
+{
+"k": "lait",
+"q": 40.0,
+"u": "cl"
+},
+{
+"k": "beurre",
+"q": 60.0,
+"u": "g"
+},
+{
+"k": "sucre",
+"q": 30.0,
+"u": "g"
+},
+{
+"k": "levure",
+"q": 1.0,
+"u": "sachet"
+}
+],
+"etapes": [
+"Mélange la farine, le sucre et la levure.",
+"Ajoute les œufs, puis le lait petit à petit, puis le beurre fondu.",
+"Laisse reposer 15 min si tu as le temps.",
+"Fais cuire dans le gaufrier chaud et huilé, 3 à 4 min par gaufre."
+],
+"desc": ""
+},
+{
+"id": 123,
+"nom": "Croque-madame",
+"emo": "🍳",
+"cat": "Plat",
+"temps": 20,
+"diff": "Facile",
+"cout": 1.3,
+"pers": 2,
+"tags": [
+"rapide",
+"four"
+],
+"ing": [
+{
+"k": "pain_mie",
+"q": 4.0,
+"u": "tranches"
+},
+{
+"k": "jambon",
+"q": 2.0,
+"u": "tranches"
+},
+{
+"k": "emmental",
+"q": 4.0,
+"u": "tranches"
+},
+{
+"k": "beurre",
+"q": 20.0,
+"u": "g"
+},
+{
+"k": "oeuf",
+"q": 2.0,
+"u": ""
+}
+],
+"etapes": [
+"Fais ton croque-monsieur comme d’habitude (appareil à croque ou four, 10 min).",
+"Pendant ce temps, fais cuire 2 œufs au plat.",
+"Pose un œuf sur chaque croque. Sel, poivre."
 ],
 "desc": ""
 }

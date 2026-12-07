@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cuisine MGM">
-<script>window.__APP_VER__="2026.12.07-0120";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>window.__APP_VER__="2026.12.07-0132";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -224,9 +224,19 @@ const allRecipesAll = () => [...S.mes.map(m => ({...m, perso: true})), ...RECIPE
 const allRecipes = () => allRecipesAll().filter(r => !S.hidden.has(String(r.id)));
 const byId = id => allRecipesAll().find(r => String(r.id) === String(id));
 // ce que j'ai, + l'équivalent pour les recettes (ex. tournedos → steak)
-const frigoSet = () => { const s = new Set(); S.frigo.forEach(f => { s.add(f.k); const e = EXT[f.k]; if (e && e.eq) s.add(e.eq); }); return s; };
+const frigoSet = () => {
+  const s = new Set(), add = k => { if (!k || s.has(k)) return; s.add(k); ((ING[k] || {}).aussi || []).forEach(add); };
+  S.frigo.forEach(f => { add(f.k); const e = EXT[f.k]; if (e && e.eq) add(e.eq); });
+  return s;
+};
 const frigoKeys = () => new Set(S.frigo.map(f => f.k));
+// version d'une recette (simple / travaillée…)
+const withVar = (r, v) => r.var && r.var[v] ? {...r, ...r.var[v], var: null, nom: r.nom, varNom: r.var[v].nom, desc: r.var[v].desc || r.desc} : r;
 function match(r){
+  if (r.var && r.var.length > 1){ const ms = r.var.map((v, i) => match1(withVar(r, i))); return ms.reduce((a, b) => b.pct > a.pct ? b : a); }
+  return match1(r);
+}
+function match1(r){
   const have = frigoSet(), need = r.ing.filter(i => i.k && !BASE.has(i.k)).map(i => i.k);
   const uniq = [...new Set(need)], got = uniq.filter(k => have.has(k)), miss = uniq.filter(k => !have.has(k));
   const urg = new Set(S.frigo.filter(f => f.urg).flatMap(f => [f.k, (EXT[f.k] || {}).eq]).filter(Boolean));
@@ -247,7 +257,7 @@ function searchRecipes(q){
     let score = 0;
     for (const w0 of words){
       const w = w0.replace(/s$/, ''), syn = SYN[w0] || SYN[w];
-      const hit = h.includes(w) || (syn && h.includes(syn.replace(/_/g, ' '))) || (syn && r.ing.some(i => i.k === syn));
+      const hit = new RegExp('(^|[^a-z0-9])' + w).test(h) || (syn && h.includes(syn.replace(/_/g, ' '))) || (syn && r.ing.some(i => i.k === syn));
       if (!hit) return null;
       score += name.includes(w) ? 3 : 1;
     }
@@ -447,7 +457,7 @@ function fmtQ(q, u){
 }
 function openRecipe(id){
   const r = byId(id); if (!r) return;
-  CUR = {r, pers: r.pers || 2, cook: false, done: new Set()};
+  CUR = {base: r, v: 0, r: withVar(r, 0), pers: r.pers || 2, cook: false, done: new Set()};
   drawRecipe();
 }
 function drawRecipe(){
@@ -458,6 +468,7 @@ function drawRecipe(){
     <div class="hero" aria-hidden="true">${esc(r.emo || '🍽️')}</div>
     <div class="sh-body">
       <div><p class="eyebrow">${esc(r.cat || '')}${(r.tags || []).includes('tiktok') ? ' · 🔥 Tendance TikTok' : ''}${r.lien ? ' · 🎬 Idée TikTok' : ''}</p><h1>${esc(r.nom)}</h1></div>
+      ${CUR.base && CUR.base.var && CUR.base.var.length > 1 ? `<div class="seg" role="group" aria-label="Version de la recette" style="grid-template-columns:repeat(${CUR.base.var.length},1fr)">${CUR.base.var.map((v, i) => `<button data-act="var" data-v="${i}" aria-pressed="${CUR.v === i}">${esc(v.nom)}</button>`).join('')}</div>` : ''}
       ${r.lien ? `<a class="btn" style="text-align:center;text-decoration:none;background:#111;color:#fff" href="${esc(r.lien)}" target="_blank" rel="noopener">🎬 Revoir la vidéo</a>` : ''}
       <div class="facts"><div class="fact"><b>${r.temps ? r.temps + ' min' : '—'}</b><span>Temps</span></div><div class="fact"><b>${r.cout ? EUR(r.cout * pers).replace(',00', '') : '—'}</b><span>Pour ${pers} pers.</span></div><div class="fact"><b>${esc(r.diff || '—')}</b><span>Niveau</span></div></div>
       ${r.desc ? `<p>${esc(r.desc)}</p>` : ''}
@@ -645,6 +656,7 @@ document.addEventListener('click', e => {
   if (a === 'ck-reset'){ CK.gout = 'tout'; CK.type = 'tout'; LS.set('ck', CK); render(); return; }
   if (a === 'cook-frigo'){ setTab('cuisiner'); return; }
   // recette
+  if (a === 'var'){ CUR.v = +b.dataset.v; CUR.r = withVar(CUR.base, CUR.v); CUR.done = new Set(); drawRecipe(); return; }
   if (a === 'hide'){
     const id = String(CUR.r.id);
     if (S.hidden.has(id)){ S.hidden.delete(id); save(); toast('Recette réaffichée'); drawRecipe(); return; }
