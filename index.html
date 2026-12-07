@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cuisine MGM">
-<script>window.__APP_VER__="2026.12.07-0936";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>window.__APP_VER__="2026.12.07-0941";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -150,6 +150,7 @@ details.cat .pick{padding:6px 0 4px}
 .ings li:first-child{border-top:0}
 .ings .q{margin-left:auto;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ings .have{color:var(--good);font-weight:800;width:18px;text-align:center}
+.ings .via{color:var(--muted);font-size:12.5px;font-weight:500}
 .ings .no{color:var(--muted);width:18px;text-align:center}
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:s}
 .steps li{display:flex;gap:12px;background:var(--surface);border-radius:16px;padding:12px;counter-increment:s;align-items:flex-start}
@@ -257,6 +258,17 @@ const frigoSet = () => {
   return s;
 };
 const frigoKeys = () => new Set(S.frigo.map(f => f.k));
+// true si j'ai exactement cet ingrédient, le nom de ce qui le remplace (ex. « Bacon » pour des lardons), sinon null
+function viaFrigo(k){
+  if (S.frigo.some(f => f.k === k)) return true;
+  const ex = EXT[k]; if (ex && ex.eq && S.frigo.some(f => f.k === ex.eq)) return ingName(ex.eq);
+  for (const f of S.frigo){
+    const set = new Set(), add = x => { if (!x || set.has(x)) return; set.add(x); ((ING[x] || {}).aussi || []).forEach(add); };
+    add(f.k); const e = EXT[f.k]; if (e && e.eq) add(e.eq);
+    if (set.has(k) || (ex && ex.eq && set.has(ex.eq))) return ingName(f.k);
+  }
+  return null;
+}
 // version d'une recette (simple / travaillée…)
 const withVar = (r, v) => r.var && r.var[v] ? {...r, ...r.var[v], var: null, nom: r.nom, varNom: r.var[v].nom, desc: r.var[v].desc || r.desc} : r;
 function match(r){
@@ -515,7 +527,10 @@ function drawRecipe(){
       <section class="sec">
         <div class="top" style="align-items:center"><h2>Ingrédients</h2>
           <div class="portions"><button data-act="pers" data-v="-1" aria-label="Une personne de moins">−</button><b aria-live="polite">${pers}</b><button data-act="pers" data-v="1" aria-label="Une personne de plus">+</button><span class="count">pers.</span></div></div>
-        <ul class="ings">${r.ing.map(i => `<li>${i.k && !BASE.has(i.k) ? ((have.has(i.k) || (EXT[i.k] && have.has(EXT[i.k].eq))) ? '<span class="have" aria-label="Tu l’as">✓</span>' : '<span class="no" aria-hidden="true">·</span>') : '<span class="no" aria-hidden="true">·</span>'}<span>${esc(i.k ? ingName(i.k) : i.t)}</span><span class="q">${esc(i.q != null ? fmtQ(i.q * k, i.u) : (i.u || ''))}</span></li>`).join('')}</ul>
+        <ul class="ings">${r.ing.map(i => { const via = i.k ? viaFrigo(i.k) : null, nom = esc(i.k ? ingName(i.k) : i.t);
+          const ico = i.k && BASE.has(i.k) ? '<span class="have" aria-label="Toujours dans le placard">✓</span>' : via ? '<span class="have" aria-label="Tu l’as">✓</span>' : '<span class="no" aria-hidden="true">·</span>';
+          const sous = i.k && BASE.has(i.k) ? '<small class="via">compté d’office (toujours dans le placard)</small>' : via && via !== true ? `<small class="via">ce que tu as : ${esc(via)}</small>` : '';
+          return `<li>${ico}<span>${nom}${sous ? '<br>' + sous : ''}</span><span class="q">${esc(i.q != null ? fmtQ(i.q * k, i.u) : (i.u || ''))}</span></li>`; }).join('')}</ul>
         ${S.frigo.length && m.n ? `<p class="count">${m.miss.length ? `Tu as ${m.got} ingrédient${m.got > 1 ? 's' : ''} sur ${m.n}.` : '✅ Tu as tout ce qu’il faut !'}</p>` : ''}
         ${m.miss.length ? `<button class="btn light" data-act="add-missing">🛒 Ajouter ${S.frigo.length ? 'ce qui manque' : 'les ingrédients'} aux courses</button>` : ''}
       </section>
