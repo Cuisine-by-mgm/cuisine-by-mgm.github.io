@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cuisine MGM">
-<script>window.__APP_VER__="2026.12.07-0106";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>window.__APP_VER__="2026.12.07-0110";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -103,10 +103,11 @@ details.cat summary::-webkit-details-marker{display:none}
 details.cat .pick{padding:6px 0 4px}
 /* barre d'onglets */
 .tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:15}
-.tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--muted);padding:4px 10px;min-width:64px;position:relative}
+.tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:700;color:var(--muted);padding:4px 2px;flex:1;min-width:0;white-space:nowrap;position:relative}
 .tabbar button span.i{font-size:22px;line-height:1}
+@media (max-width:370px){.tabbar button{font-size:10px;letter-spacing:-.2px}}
 .tabbar button[aria-current="page"]{color:var(--accent)}
-.tabbar .dot{position:absolute;top:0;right:12px;background:var(--accent);color:var(--on-accent);font-size:11px;border-radius:999px;padding:0 6px;font-weight:800}
+.tabbar .dot{position:absolute;top:0;left:calc(50% + 6px);background:var(--accent);color:var(--on-accent);font-size:11px;border-radius:999px;padding:0 6px;font-weight:800}
 /* fiche recette */
 .overlay{position:fixed;inset:0;background:rgba(15,10,8,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--bg);width:100%;max-width:620px;max-height:94%;overflow:auto;overflow-x:hidden;border-radius:24px 24px 0 0;padding:0 0 calc(24px + env(safe-area-inset-bottom))}
@@ -173,6 +174,7 @@ textarea.inp{min-height:90px;resize:vertical}
 <nav class="tabbar" aria-label="Navigation">
   <button data-tab="recettes" aria-current="page"><span class="i" aria-hidden="true">🔎</span>Recettes</button>
   <button data-tab="frigo"><span class="i" aria-hidden="true">🧊</span>Mon frigo<span class="dot" id="dot-frigo" hidden></span></button>
+  <button data-tab="cuisiner"><span class="i" aria-hidden="true">🍳</span>Je cuisine<span class="dot" id="dot-cuisiner" hidden></span></button>
   <button data-tab="moi"><span class="i" aria-hidden="true">⭐</span>Mes recettes</button>
   <button data-tab="courses"><span class="i" aria-hidden="true">🛒</span>Courses<span class="dot" id="dot-courses" hidden></span></button>
 </nav>
@@ -266,6 +268,8 @@ function dots(){
   const df = document.getElementById('dot-frigo'), dc = document.getElementById('dot-courses');
   df.textContent = S.frigo.length; df.hidden = !S.frigo.length;
   const n = S.courses.filter(c => !c.got).length; dc.textContent = n; dc.hidden = !n;
+  const dk = document.getElementById('dot-cuisiner'), k = S.frigo.length ? allRecipes().filter(r => { const m = match(r); return m.got && !m.miss.length; }).length : 0;
+  dk.textContent = k; dk.hidden = !k; dk.style.background = '#2b8a3e'; dk.style.color = '#fff';
 }
 function meta(r){
   const p = [];
@@ -340,7 +344,7 @@ function frigoHTML(){
           <button class="x" data-act="urg" data-k="${esc(f.k)}" aria-pressed="${!!f.urg}" aria-label="${f.urg ? 'Plus urgent' : 'À finir vite'} : ${esc(ingName(f.k))}" title="À finir vite">${f.urg ? '⏰' : '🕒'}</button>
           <button class="x" data-act="unhave" data-k="${esc(f.k)}" aria-label="Retirer ${esc(ingName(f.k))}">×</button></span>`).join('')}</div>
         <p class="count">Touche 🕒 sur ce qui doit être fini vite : ces recettes passent en premier.</p>
-        <div class="row"><button class="btn" data-act="cook-frigo">👇 Ce que je peux cuisiner</button><button class="btn light" data-act="vider-frigo">Tout vider</button></div>`
+        <div class="row"><button class="btn" data-act="cook-frigo">🍳 Ce que je peux cuisiner</button><button class="btn light" data-act="vider-frigo">Tout vider</button></div>`
         : `<p class="count">Rien pour l’instant. Coche ce que tu as ci-dessous 👇</p>`}
     </section>
     <section class="sec" aria-labelledby="h-add">
@@ -350,13 +354,23 @@ function frigoHTML(){
       ${Object.entries(cats).map(([cat, items]) => `<details class="cat" data-cat="${esc(cat)}"${OPEN_CATS.has(cat) ? ' open' : ''}><summary>${esc(cat)} <span class="count">${items.filter(([k]) => have.has(k)).length || ''}</span></summary>
         <div class="pick">${items.map(([k, v]) => `<button class="ing" data-act="have" data-k="${esc(k)}" aria-pressed="${have.has(k)}">${esc(v.emo)} ${esc(v.nom)}</button>`).join('')}</div></details>`).join('')}
     </section>
-    <section class="sec" id="peux" aria-labelledby="h-can">
-      <h2 id="h-can">🍳 Ce que je peux cuisiner</h2>
-      ${!mine.length ? `<p class="count">Coche ce que tu as dans ton frigo et tes placards : les recettes possibles s’afficheront ici.</p>`
-        : `${can.length ? `<p class="count">✅ Tu as tout pour ${can.length} recette${can.length > 1 ? 's' : ''} (sel et huile comptés d’office).</p><div class="list">${can.sort((a, b) => b.m.urg - a.m.urg).map(x => cardHTML(x.r)).join('')}</div>` : `<p class="count">😕 Rien de complet pour l’instant.</p>`}
-          ${almost.length ? `<h2 style="margin-top:14px">🛒 Il manque 1 ou 2 trucs (${almost.length})</h2><div class="list">${almost.slice(0, 15).map(x => cardHTML(x.r)).join('')}</div>` : ''}
-          <p class="hint">Glisse une recette → pour ⭐ favori, ← pour 🙈 masquer</p>`}
-    </section>`;
+    <section class="sec" id="peux">${mine.length ? `<button class="btn" style="width:100%" data-act="cook-frigo">🍳 ${can.length ? `Tu peux cuisiner ${can.length} recette${can.length > 1 ? 's' : ''}` : 'Voir ce que je peux cuisiner'}${almost.length ? ` (+${almost.length} presque)` : ''} →</button>` : ''}</section>`;
+}
+function renderCuisiner(){
+  const mine = S.frigo;
+  const all = allRecipes().map(r => ({r, m: match(r)}));
+  const can = all.filter(x => x.m.got && x.m.miss.length === 0).sort((a, b) => b.m.urg - a.m.urg || (a.r.temps || 99) - (b.r.temps || 99));
+  const almost = all.filter(x => x.m.got && x.m.miss.length > 0 && x.m.miss.length <= 2).sort((a, b) => b.m.urg - a.m.urg || a.m.miss.length - b.m.miss.length || b.m.pct - a.m.pct);
+  const urg = mine.filter(f => f.urg).map(f => ingName(f.k).toLowerCase());
+  app.innerHTML = `
+    <div><p class="eyebrow">Avec ce que j’ai</p><h1 class="title">Je peux <span>cuisiner</span></h1></div>
+    ${!mine.length ? `<div class="empty"><b>Ton frigo est vide</b>Coche ce que tu as dans ton frigo et tes placards, et les recettes possibles apparaîtront ici.</div><button class="btn" data-tab-go="frigo">🧊 Remplir mon frigo</button>`
+      : `<p class="count">Avec tes ${mine.length} ingrédient${mine.length > 1 ? 's' : ''} (sel et huile comptés d’office)${urg.length ? `, en commençant par ce qui contient : ${esc(urg.join(', '))} ⏰` : ''}.</p>
+        <section class="sec"><h2>✅ J’ai tout (${can.length})</h2>
+          ${can.length ? `<div class="list">${can.map(x => cardHTML(x.r)).join('')}</div>` : `<p class="count">Rien de complet pour l’instant. Regarde juste en dessous, il manque peut-être un seul truc.</p>`}</section>
+        ${almost.length ? `<section class="sec"><h2>🛒 Il manque 1 ou 2 trucs (${almost.length})</h2><div class="list">${almost.map(x => cardHTML(x.r)).join('')}</div></section>` : ''}
+        <p class="hint">Glisse une recette → pour ⭐ favori, ← pour 🙈 masquer</p>
+        <button class="btn light" data-tab-go="frigo">🧊 Modifier mon frigo</button>`}`;
 }
 function renderMoi(){
   const favs = allRecipes().filter(r => S.favs.has(String(r.id)));
@@ -389,6 +403,7 @@ function render(){
   dots();
   if (S.tab === 'recettes') renderRecettes();
   else if (S.tab === 'frigo') renderFrigo();
+  else if (S.tab === 'cuisiner') renderCuisiner();
   else if (S.tab === 'moi') renderMoi();
   else renderCourses();
 }
@@ -571,6 +586,7 @@ function ask(titre, sous, oui){
   document.addEventListener('pointercancel', e => { if (sw && e.pointerId === pid && mode !== 'h') reset(); else end(e); });
 })();
 document.addEventListener('click', e => {
+  const tg = e.target.closest('[data-tab-go]'); if (tg){ setTab(tg.dataset.tabGo); return; }
   const tb = e.target.closest('[data-tab]'); if (tb && !e.target.closest('[data-act]')){ if (modalEl.innerHTML) closeModal(); setTab(tb.dataset.tab); return; }
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act;
@@ -586,7 +602,7 @@ document.addEventListener('click', e => {
   if (a === 'unhave'){ S.frigo = S.frigo.filter(f => f.k !== b.dataset.k); save(); refreshFrigo(); return; }
   if (a === 'urg'){ const f = S.frigo.find(x => x.k === b.dataset.k); if (f){ f.urg = !f.urg; save(); refreshFrigo(); } return; }
   if (a === 'vider-frigo'){ S.frigo = []; save(); render(); toast('Frigo vidé'); return; }
-  if (a === 'cook-frigo'){ const el = document.getElementById('peux'); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
+  if (a === 'cook-frigo'){ setTab('cuisiner'); return; }
   // recette
   if (a === 'hide'){
     const id = String(CUR.r.id);
