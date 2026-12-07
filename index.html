@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cuisine MGM">
-<script>window.__APP_VER__="2026.12.07-0853";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>window.__APP_VER__="2026.12.07-0857";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -465,6 +465,13 @@ function render(){
 let CUR = null, wake = null;
 function fmtQ(q, u){
   if (q == null) return u || '';
+  // poids et volumes : 1500 g · 1,5 kg (pas de fractions)
+  const dec = x => String(Math.round(x * 100) / 100).replace('.', ',');
+  const g = u === 'g' ? q : u === 'kg' ? q * 1000 : null, ml = u === 'ml' ? q : u === 'cl' ? q * 10 : u === 'L' ? q * 1000 : null;
+  if (g != null && g >= 1000){ const gg = Math.round(g / 10) * 10; return `${gg} g · ${dec(gg / 1000)} kg`; }
+  if (u === 'kg') return `${Math.round(g / 5) * 5} g`;
+  if (ml != null && ml >= 1000){ const mm = Math.round(ml / 10) * 10; return `${mm / 10} cl · ${dec(mm / 1000)} L`; }
+  if (u === 'L') return `${dec(q * 100)} cl`;
   const r = Math.round(q * 4) / 4, w = Math.floor(r), f = r - w;
   const fr = f === 0.25 ? '¼' : f === 0.5 ? '½' : f === 0.75 ? '¾' : '';
   let n = (w ? String(w) : (fr ? '' : '0')) + fr;
