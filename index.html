@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cuisine MGM">
-<script>window.__APP_VER__="2026.12.07-0110";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>window.__APP_VER__="2026.12.07-0120";try{var t=JSON.parse(localStorage.getItem('cuisine:theme')||'"auto"');if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -56,6 +56,12 @@ h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance}
 .count{font-size:14px;color:var(--muted);margin:0}
 button,a,summary,.card{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .list{display:flex;flex-direction:column;gap:10px}
+.ckm{display:flex;flex-direction:column;gap:8px}
+.ckbtn{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:16px;padding:13px 16px;font-weight:800;font-size:15.5px;text-align:left}
+.ckbtn span{color:var(--accent);font-size:18px}
+.ckpanel{background:var(--surface);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ckpanel .eyebrow{margin:0}
+.ckpanel .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;overflow:visible}
 .sw{position:relative;border-radius:18px;overflow:hidden}
 .sec .card{background:var(--bg)}
 .sw .bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-weight:800;font-size:15px;opacity:0}
@@ -200,7 +206,7 @@ let toastT;
 function toast(m){ const t = document.getElementById('toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2600); }
 
 /* ---------- données ---------- */
-let ING = {}, BASE = new Set(), RECIPES = [];
+let ING = {}, BASE = new Set(), RECIPES = [], EXT = {};
 const S = {
   tab: 'recettes', q: LS.get('q', ''), filtre: 'tout',
   frigo: LS.get('frigo', []),          // [{k, urg}]
@@ -211,15 +217,19 @@ const S = {
   moiTab: 'favs',
 };
 const save = () => { LS.set('frigo', S.frigo); LS.set('favs', [...S.favs]); LS.set('hidden', [...S.hidden]); LS.set('mes', S.mes); LS.set('courses', S.courses); };
-const ingName = k => (ING[k] || {nom: k}).nom;
+const ingInfo = k => ING[k] || EXT[k] || (String(k).startsWith('u:') ? {nom: k.slice(2), emo: '🍽️'} : {nom: k, emo: ''});
+const ingName = k => ingInfo(k).nom;
+const ingEmo = k => ingInfo(k).emo || '';
 const allRecipesAll = () => [...S.mes.map(m => ({...m, perso: true})), ...RECIPES];
 const allRecipes = () => allRecipesAll().filter(r => !S.hidden.has(String(r.id)));
 const byId = id => allRecipesAll().find(r => String(r.id) === String(id));
-const frigoSet = () => new Set(S.frigo.map(f => f.k));
+// ce que j'ai, + l'équivalent pour les recettes (ex. tournedos → steak)
+const frigoSet = () => { const s = new Set(); S.frigo.forEach(f => { s.add(f.k); const e = EXT[f.k]; if (e && e.eq) s.add(e.eq); }); return s; };
+const frigoKeys = () => new Set(S.frigo.map(f => f.k));
 function match(r){
   const have = frigoSet(), need = r.ing.filter(i => i.k && !BASE.has(i.k)).map(i => i.k);
   const uniq = [...new Set(need)], got = uniq.filter(k => have.has(k)), miss = uniq.filter(k => !have.has(k));
-  const urg = new Set(S.frigo.filter(f => f.urg).map(f => f.k));
+  const urg = new Set(S.frigo.filter(f => f.urg).flatMap(f => [f.k, (EXT[f.k] || {}).eq]).filter(Boolean));
   return {n: uniq.length, got: got.length, miss, pct: uniq.length ? got.length / uniq.length : 0, urg: got.filter(k => urg.has(k)).length};
 }
 
@@ -232,7 +242,7 @@ function searchRecipes(q){
   const words = norm(q).split(/[^a-z0-9]+/).filter(w => w.length >= 2 && !['de', 'la', 'le', 'les', 'des', 'du', 'au', 'aux', 'et', 'avec', 'en', 'un', 'une'].includes(w));
   const list = allRecipes();
   if (!words.length) return list;
-  return list.map(r => {
+  const res = list.map(r => {
     const h = haystack(r), name = norm(r.nom);
     let score = 0;
     for (const w0 of words){
@@ -243,6 +253,9 @@ function searchRecipes(q){
     }
     return {r, score};
   }).filter(Boolean).sort((a, b) => b.score - a.score).map(x => x.r);
+  if (res.length) return res;
+  const qn = norm(q).trim(), eqs = new Set(Object.values(EXT).filter(v => v.eq && norm(v.nom).includes(qn)).map(v => v.eq));
+  return eqs.size ? list.filter(r => r.ing.some(i => eqs.has(i.k))) : res;
 }
 const FILTRES = [
   ['tout', 'Tout'], ['frigo', '🧊 Avec mon frigo'], ['mini', '🪙 Prix mini'], ['tiktok', '🔥 Tendance TikTok'], ['rapide', '⚡ Rapide'], ['pas cher', '💰 Pas cher'], ['végé', '🌱 Végé'],
@@ -320,14 +333,14 @@ function renderFrigo(light){
   if (light === true){
     const tmp = document.createElement('div'); tmp.innerHTML = frigoHTML();
     ['sec-mine', 'peux'].forEach(id => { const n = tmp.querySelector('#' + id), o = document.getElementById(id); if (n && o) o.replaceWith(n); });
-    const have = frigoSet();
+    const have = frigoKeys();
     app.querySelectorAll('.ing[data-act="have"]').forEach(b => b.setAttribute('aria-pressed', have.has(b.dataset.k)));
     app.querySelectorAll('details.cat').forEach(d => { const c = d.querySelectorAll('.ing[aria-pressed="true"]').length; d.querySelector('summary .count').textContent = c || ''; });
     return;
   }
   app.innerHTML = frigoHTML();
 }
-function frigoHTML(){
+function frigoHTML(){ const RAW = frigoKeys();
   document.querySelectorAll('details.cat[data-cat]').forEach(d => { if (d.open) OPEN_CATS.add(d.dataset.cat); else OPEN_CATS.delete(d.dataset.cat); });
   LS.set('openCats', [...OPEN_CATS]);
   const mine = S.frigo, have = frigoSet();
@@ -340,7 +353,7 @@ function frigoHTML(){
     <div><p class="eyebrow">Anti-gaspi</p><h1 class="title">Mon <span>frigo</span></h1></div>
     <section class="sec" id="sec-mine" aria-labelledby="h-mine">
       <h2 id="h-mine">J’ai (${mine.length})</h2>
-      ${mine.length ? `<div class="mine">${mine.map(f => `<span class="ing${f.urg ? ' urg' : ''}">${esc((ING[f.k] || {}).emo || '')} ${esc(ingName(f.k))}
+      ${mine.length ? `<div class="mine">${mine.map(f => `<span class="ing${f.urg ? ' urg' : ''}">${esc(ingEmo(f.k))} ${esc(ingName(f.k))}
           <button class="x" data-act="urg" data-k="${esc(f.k)}" aria-pressed="${!!f.urg}" aria-label="${f.urg ? 'Plus urgent' : 'À finir vite'} : ${esc(ingName(f.k))}" title="À finir vite">${f.urg ? '⏰' : '🕒'}</button>
           <button class="x" data-act="unhave" data-k="${esc(f.k)}" aria-label="Retirer ${esc(ingName(f.k))}">×</button></span>`).join('')}</div>
         <p class="count">Touche 🕒 sur ce qui doit être fini vite : ces recettes passent en premier.</p>
@@ -349,25 +362,39 @@ function frigoHTML(){
     </section>
     <section class="sec" aria-labelledby="h-add">
       <h2 id="h-add">Ajouter au frigo</h2>
-      <input class="inp" id="ing-q" type="search" placeholder="Chercher un ingrédient (ex. courgette)" aria-label="Chercher un ingrédient" autocomplete="off">
+      <input class="inp" id="ing-q" type="search" placeholder="Chercher un aliment (ex. tournedos, comté…)" aria-label="Chercher un ingrédient" autocomplete="off">
       <div class="pick" id="ing-res"></div>
-      ${Object.entries(cats).map(([cat, items]) => `<details class="cat" data-cat="${esc(cat)}"${OPEN_CATS.has(cat) ? ' open' : ''}><summary>${esc(cat)} <span class="count">${items.filter(([k]) => have.has(k)).length || ''}</span></summary>
-        <div class="pick">${items.map(([k, v]) => `<button class="ing" data-act="have" data-k="${esc(k)}" aria-pressed="${have.has(k)}">${esc(v.emo)} ${esc(v.nom)}</button>`).join('')}</div></details>`).join('')}
+      ${Object.entries(cats).map(([cat, items]) => `<details class="cat" data-cat="${esc(cat)}"${OPEN_CATS.has(cat) ? ' open' : ''}><summary>${esc(cat)} <span class="count">${items.filter(([k]) => RAW.has(k)).length || ''}</span></summary>
+        <div class="pick">${items.map(([k, v]) => `<button class="ing" data-act="have" data-k="${esc(k)}" aria-pressed="${RAW.has(k)}">${esc(v.emo)} ${esc(v.nom)}</button>`).join('')}</div></details>`).join('')}
     </section>
     <section class="sec" id="peux">${mine.length ? `<button class="btn" style="width:100%" data-act="cook-frigo">🍳 ${can.length ? `Tu peux cuisiner ${can.length} recette${can.length > 1 ? 's' : ''}` : 'Voir ce que je peux cuisiner'}${almost.length ? ` (+${almost.length} presque)` : ''} →</button>` : ''}</section>`;
 }
+const SUCRE_K = new Set(['sucre', 'chocolat', 'cacao', 'confiture', 'miel', 'vanille', 'fruits_rouges', 'banane']);
+const estSucre = r => r.cat === 'Dessert' || (r.tags || []).includes('sucré') || ((r.cat === 'Petit-déj' || r.cat === 'Snack') && r.ing.some(i => SUCRE_K.has(i.k) || SUCRE_K.has((EXT[i.k] || {}).eq)));
+const CK = Object.assign({gout: 'tout', type: 'tout'}, LS.get('ck', {}));
+let ckOpen = false;
+const GOUTS = [['tout', '🍽️ Les deux'], ['sale', '🧂 Salé'], ['sucre', '🍫 Sucré']];
+const TYPES = [['tout', 'Tout'], ['Entrée', '🥗 Entrée'], ['Plat', '🍲 Plat'], ['Dessert', '🍰 Dessert'], ['Petit-déj', '🥞 Petit-déj'], ['Snack', '🥪 Snack']];
+const ckOk = r => (CK.gout === 'tout' || (CK.gout === 'sucre') === estSucre(r)) && (CK.type === 'tout' || r.cat === CK.type);
 function renderCuisiner(){
   const mine = S.frigo;
   const all = allRecipes().map(r => ({r, m: match(r)}));
+  const nTot = all.filter(x => x.m.got && x.m.miss.length <= 2).length;
+  const lbl = [CK.gout !== 'tout' ? GOUTS.find(g => g[0] === CK.gout)[1] : '', CK.type !== 'tout' ? TYPES.find(t => t[0] === CK.type)[1] : ''].filter(Boolean).join(' · ') || '🍽️ Sucré ou salé, entrée, plat, dessert…';
+  const menu = `<div class="ckm"><button class="ckbtn" data-act="ck-open" aria-expanded="${ckOpen}">${esc(lbl)}<span aria-hidden="true">${ckOpen ? '▴' : '▾'}</span></button>
+    ${ckOpen ? `<div class="ckpanel"><p class="eyebrow">J’ai envie de…</p><div class="chips">${GOUTS.map(([v, t]) => `<button class="chip" data-act="ck" data-k="gout" data-v="${v}" aria-pressed="${CK.gout === v}">${t}</button>`).join('')}</div>
+      <p class="eyebrow">Pour…</p><div class="chips">${TYPES.map(([v, t]) => `<button class="chip" data-act="ck" data-k="type" data-v="${v}" aria-pressed="${CK.type === v}">${t}</button>`).join('')}</div>
+      <button class="btn" data-act="ck-open">Voir les recettes</button></div>` : ''}</div>`;
+  all.splice(0, all.length, ...all.filter(x => ckOk(x.r)));
   const can = all.filter(x => x.m.got && x.m.miss.length === 0).sort((a, b) => b.m.urg - a.m.urg || (a.r.temps || 99) - (b.r.temps || 99));
   const almost = all.filter(x => x.m.got && x.m.miss.length > 0 && x.m.miss.length <= 2).sort((a, b) => b.m.urg - a.m.urg || a.m.miss.length - b.m.miss.length || b.m.pct - a.m.pct);
   const urg = mine.filter(f => f.urg).map(f => ingName(f.k).toLowerCase());
   app.innerHTML = `
     <div><p class="eyebrow">Avec ce que j’ai</p><h1 class="title">Je peux <span>cuisiner</span></h1></div>
     ${!mine.length ? `<div class="empty"><b>Ton frigo est vide</b>Coche ce que tu as dans ton frigo et tes placards, et les recettes possibles apparaîtront ici.</div><button class="btn" data-tab-go="frigo">🧊 Remplir mon frigo</button>`
-      : `<p class="count">Avec tes ${mine.length} ingrédient${mine.length > 1 ? 's' : ''} (sel et huile comptés d’office)${urg.length ? `, en commençant par ce qui contient : ${esc(urg.join(', '))} ⏰` : ''}.</p>
+      : `${menu}<p class="count">Avec tes ${mine.length} ingrédient${mine.length > 1 ? 's' : ''} (sel et huile comptés d’office)${urg.length ? `, en commençant par ce qui contient : ${esc(urg.join(', '))} ⏰` : ''}.</p>
         <section class="sec"><h2>✅ J’ai tout (${can.length})</h2>
-          ${can.length ? `<div class="list">${can.map(x => cardHTML(x.r)).join('')}</div>` : `<p class="count">Rien de complet pour l’instant. Regarde juste en dessous, il manque peut-être un seul truc.</p>`}</section>
+          ${can.length ? `<div class="list">${can.map(x => cardHTML(x.r)).join('')}</div>` : `<p class="count">${CK.gout !== 'tout' || CK.type !== 'tout' ? `Rien de complet dans ce choix (${nTot} recette${nTot > 1 ? 's' : ''} possibles en tout). <button class="btn link" data-act="ck-reset">Tout afficher</button>` : 'Rien de complet pour l’instant. Regarde juste en dessous, il manque peut-être un seul truc.'}</p>`}</section>
         ${almost.length ? `<section class="sec"><h2>🛒 Il manque 1 ou 2 trucs (${almost.length})</h2><div class="list">${almost.map(x => cardHTML(x.r)).join('')}</div></section>` : ''}
         <p class="hint">Glisse une recette → pour ⭐ favori, ← pour 🙈 masquer</p>
         <button class="btn light" data-tab-go="frigo">🧊 Modifier mon frigo</button>`}`;
@@ -511,7 +538,7 @@ function drawIdea(){
         <div class="field" style="width:120px"><label for="f-temps">Temps (min)</label><input class="inp" id="f-temps" inputmode="numeric" maxlength="3" value="${esc(F.temps)}" placeholder="20"></div>
       </div>
       <div class="field"><label for="f-ingq">Ingrédients</label><small>Touche ceux de la recette : ça sert pour « Mon frigo » et la liste de courses.</small>
-        <div class="mine" id="f-chosen">${F.ings.map(k => `<span class="ing">${esc((ING[k] || {}).emo || '')} ${esc(ingName(k))}<button type="button" class="x" data-act="f-un" data-k="${esc(k)}" aria-label="Retirer ${esc(ingName(k))}">×</button></span>`).join('')}</div>
+        <div class="mine" id="f-chosen">${F.ings.map(k => `<span class="ing">${esc(ingEmo(k))} ${esc(ingName(k))}<button type="button" class="x" data-act="f-un" data-k="${esc(k)}" aria-label="Retirer ${esc(ingName(k))}">×</button></span>`).join('')}</div>
         <input class="inp" id="f-ingq" type="search" placeholder="Chercher (ex. poulet, crème…)"><div class="pick" id="f-ingres"></div></div>
       <div class="field"><label for="f-extra">Autres ingrédients (facultatif)</label><input class="inp" id="f-extra" placeholder="ex. sauce sriracha, graines de sésame" value="${esc(F.extra)}"></div>
       <div class="field"><label for="f-etapes">${tik ? 'Notes ou étapes (facultatif)' : 'Étapes'}</label><textarea class="inp" id="f-etapes" placeholder="Une étape par ligne. Mets « 10 min » pour avoir un minuteur.">${esc(F.etapes)}</textarea></div>
@@ -520,9 +547,20 @@ function drawIdea(){
     </form></div></div>`;
 }
 function ingSearch(q, exclude){
-  const w = norm(q).trim(); if (w.length < 2) return [];
-  return Object.entries(ING).filter(([k, v]) => !BASE.has(k) && !exclude.has(k) && (norm(v.nom).includes(w) || k.includes(w.replace(/ /g, '_')))).slice(0, 12);
+  const w = norm(q).trim().replace(/\s+/g, ' '); if (w.length < 2) return [];
+  const words = w.split(' ').map(x => x.replace(/s$/, '')).filter(Boolean);
+  const seen = new Set(), out = [];
+  const consider = (k, v) => {
+    if (BASE.has(k) || exclude.has(k)) return;
+    const n = norm(v.nom), n1 = n.replace(/s\b/g, ''); if (seen.has(n1)) return;
+    const toks = n.split(/[^a-z0-9]+/); if (!words.every(x => toks.some(t => t.startsWith(x)))) return;
+    seen.add(n1); out.push([k, v, n.startsWith(w) ? 0 : n.split(/[^a-z]+/).some(t => t.startsWith(words[0])) ? 1 : 2]);
+  };
+  Object.entries(ING).forEach(([k, v]) => consider(k, v));
+  Object.entries(EXT).forEach(([k, v]) => consider(k, v));
+  return out.sort((a, b) => a[2] - b[2] || a[1].nom.length - b[1].nom.length).slice(0, 20).map(([k, v]) => [k, v]);
 }
+const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
 function syncIdea(){
   const g = id => document.getElementById(id);
   if (!g('f-nom')) return;
@@ -602,6 +640,9 @@ document.addEventListener('click', e => {
   if (a === 'unhave'){ S.frigo = S.frigo.filter(f => f.k !== b.dataset.k); save(); refreshFrigo(); return; }
   if (a === 'urg'){ const f = S.frigo.find(x => x.k === b.dataset.k); if (f){ f.urg = !f.urg; save(); refreshFrigo(); } return; }
   if (a === 'vider-frigo'){ S.frigo = []; save(); render(); toast('Frigo vidé'); return; }
+  if (a === 'ck-open'){ ckOpen = !ckOpen; render(); return; }
+  if (a === 'ck'){ CK[b.dataset.k] = b.dataset.v; LS.set('ck', CK); render(); return; }
+  if (a === 'ck-reset'){ CK.gout = 'tout'; CK.type = 'tout'; LS.set('ck', CK); render(); return; }
   if (a === 'cook-frigo'){ setTab('cuisiner'); return; }
   // recette
   if (a === 'hide'){
@@ -661,8 +702,10 @@ document.addEventListener('input', e => {
     if (cnt) cnt.textContent = res.length + ' recette' + (res.length > 1 ? 's' : '') + (S.q ? ' pour « ' + S.q + ' »' : '');
   }
   if (el.id === 'ing-q'){
-    const have = frigoSet();
-    document.getElementById('ing-res').innerHTML = ingSearch(el.value, new Set()).map(([k, v]) => `<button class="ing" data-act="have" data-k="${esc(k)}" aria-pressed="${have.has(k)}">${esc(v.emo)} ${esc(v.nom)}</button>`).join('') || (el.value.trim().length >= 2 ? '<span class="count">Pas trouvé : essaie un autre mot.</span>' : '');
+    const have = frigoKeys(), t = el.value.trim(), res = ingSearch(t, new Set());
+    const exact = res.some(([k, v]) => norm(v.nom).startsWith(norm(t)));
+    document.getElementById('ing-res').innerHTML = res.map(([k, v]) => `<button class="ing" data-act="have" data-k="${esc(k)}" aria-pressed="${have.has(k)}">${esc(v.emo)} ${esc(v.nom)}</button>`).join('')
+      + (t.length >= 2 && !exact ? `<button class="ing" data-act="have" data-k="${esc('u:' + cap(t.slice(0, 40)))}" aria-pressed="${have.has('u:' + cap(t.slice(0, 40)))}">➕ Ajouter « ${esc(t.slice(0, 40))} »</button>` : '');
   }
   if (el.id === 'f-ingq'){
     document.getElementById('f-ingres').innerHTML = ingSearch(el.value, new Set(F.ings)).map(([k, v]) => `<button type="button" class="ing" data-act="f-add" data-k="${esc(k)}">${esc(v.emo)} ${esc(v.nom)}</button>`).join('') || (el.value.trim().length >= 2 ? '<span class="count">Pas dans la liste : ajoute-le dans « Autres ingrédients ».</span>' : '');
@@ -701,6 +744,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && modalEl.in
 
 /* ---------- démarrage ---------- */
 window.__dbg = {get S(){ return S; }, get R(){ return RECIPES; }, match, searchRecipes};
+fetch('aliments.json?v=' + APP_VER).then(r => r.json()).then(a => { a.forEach(([nom, emo, cat, eq]) => { EXT['x:' + norm(nom).replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')] = {nom, emo, cat, eq}; }); if (S.tab === 'frigo' || S.tab === 'cuisiner') render(); }).catch(() => {});
 fetch('recettes.json?v=' + APP_VER).then(r => r.json()).then(d => {
   ING = d.ingredients; BASE = new Set(d.base); RECIPES = d.recettes;
   // partage depuis TikTok (Android) : l'appli s'ouvre avec le lien
